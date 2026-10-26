@@ -3,9 +3,18 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import MediaFrame from "./MediaFrame";
-import { HERO_MEDIA } from "@/data/projects";
+import { HERO_MEDIA, PROJECTS } from "@/data/projects";
 import { onReady } from "@/lib/ready";
 import { scrollToHash } from "@/lib/motion";
+
+/* The film strip under the headline. Real stills from the work already in the
+   portfolio — four of them, flanking the showreel frame, so the first thing
+   on the page is the work rather than a stock image of a camera. Shorts only:
+   they share the 9:16 of the frame in the middle, so the strip reads as one
+   run of film rather than a row of mismatched boxes. */
+const STRIP = PROJECTS.filter(
+  (p) => p.size === "short" && p.thumbnail && !p.placeholder
+).slice(0, 4);
 
 export default function Hero() {
   const rootRef = useRef(null);
@@ -205,76 +214,104 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="hero" id="top" ref={rootRef}>
-      <div className="hero__grid">
-        <div className="hero__copy">
-          <p className="label hero__fade">CREATIVE PRODUCTION STUDIO</p>
+    <section className="hero hero--reel" id="top" ref={rootRef}>
+      <div className="hero__stack">
+        <p className="label hero__fade">CREATIVE PRODUCTION STUDIO</p>
 
-          <h1 className="hero__title">
-            <span className="line-mask hero__line">
-              <span>WE PLANT THE SHOT.</span>
+        <h1 className="hero__title">
+          <span className="line-mask hero__line">
+            <span>WE PLANT THE SHOT.</span>
+          </span>
+          <span className="line-mask hero__line">
+            <span>
+              YOU WATCH IT <em className="accent">MOVE.</em>
             </span>
-            <span className="line-mask hero__line">
-              <span>
-                YOU WATCH IT <em className="accent">MOVE.</em>
-              </span>
-            </span>
-          </h1>
+          </span>
+        </h1>
 
-          <p className="hero__sub hero__fade">
-            PARANTI MEDIA IS A CREATIVE PRODUCTION STUDIO CRAFTING CINEMATIC
-            STORIES, BRAND EXPERIENCES AND CONTENT THAT PEOPLE REMEMBER.
-          </p>
+        {/* The strip rides up under the headline so the two overlap slightly,
+            the way a contact sheet sits over a title card. */}
+        <div className="hero__strip" aria-label="Selected work">
+          {STRIP.slice(0, 2).map((p) => (
+            <figure className="hero__cell hero__fade" key={p.id}>
+              <MediaFrame
+                src={p.thumbnail}
+                label={p.category}
+                alt={`${p.name} — ${p.category}`}
+                ratio="9 / 16"
+                sizes="(max-width: 768px) 38vw, 12vw"
+                zoom
+              />
+            </figure>
+          ))}
 
-          <div className="hero__actions hero__fade">
-            <a
-              href="#work"
-              className="btn btn--solid"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToHash("#work");
-              }}
-              data-cursor="EXPLORE"
-            >
-              <span>SEE OUR WORK</span>
-              <span className="arrow" aria-hidden="true">
-                →
-              </span>
-            </a>
-            <a
-              href="#contact"
-              className="btn"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToHash("#contact");
-              }}
-              data-cursor="EXPLORE"
-            >
-              <span>START A PROJECT</span>
-              <span className="arrow" aria-hidden="true">
-                →
-              </span>
-            </a>
-          </div>
+          <figure className="hero__cell hero__cell--film">
+            <MediaFrame
+              src={HERO_MEDIA.image}
+              video={HERO_MEDIA.video}
+              videoMobile={HERO_MEDIA.videoMobile}
+              poster={HERO_MEDIA.poster}
+              label={HERO_MEDIA.label}
+              alt="Paranti Media showreel loop"
+              ratio="9 / 16"
+              sizes="(max-width: 768px) 56vw, 18vw"
+              priority
+              zoom
+            />
+            <figcaption className="hero__panelmeta mono">
+              <span>PARANTI IDENT / 001</span>
+              <span>THE STORY BEHIND THE SHOT.</span>
+            </figcaption>
+          </figure>
+
+          {STRIP.slice(2, 4).map((p) => (
+            <figure className="hero__cell hero__fade" key={p.id}>
+              <MediaFrame
+                src={p.thumbnail}
+                label={p.category}
+                alt={`${p.name} — ${p.category}`}
+                ratio="9 / 16"
+                sizes="(max-width: 768px) 38vw, 12vw"
+                zoom
+              />
+            </figure>
+          ))}
         </div>
 
-        <div className="hero__panel">
-          <MediaFrame
-            src={HERO_MEDIA.image}
-            video={HERO_MEDIA.video}
-            videoMobile={HERO_MEDIA.videoMobile}
-            poster={HERO_MEDIA.poster}
-            label={HERO_MEDIA.label}
-            alt="Paranti Media showreel loop"
-            ratio="9 / 16"
-            sizes="(max-width: 768px) 100vw, 34vw"
-            priority
-            zoom
-          />
-          <div className="hero__panelmeta mono">
-            <span>PARANTI IDENT / 001</span>
-            <span>THE STORY BEHIND THE SHOT.</span>
-          </div>
+        <p className="hero__sub hero__fade">
+          PARANTI MEDIA IS A CREATIVE PRODUCTION STUDIO CRAFTING CINEMATIC
+          STORIES, BRAND EXPERIENCES AND CONTENT THAT PEOPLE REMEMBER.
+        </p>
+
+        <div className="hero__actions hero__fade">
+          <a
+            href="#work"
+            className="btn btn--solid"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToHash("#work");
+            }}
+            data-cursor="EXPLORE"
+          >
+            <span>SEE OUR WORK</span>
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <a
+            href="#contact"
+            className="btn"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToHash("#contact");
+            }}
+            data-cursor="EXPLORE"
+          >
+            <span>START A PROJECT</span>
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
         </div>
       </div>
 

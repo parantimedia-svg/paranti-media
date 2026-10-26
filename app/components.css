@@ -35,7 +35,7 @@
    sections it passes. Cheaper to composite, too. */
 .nav.is-scrolled {
   background: var(--cream);
-  box-shadow: 0 1px 0 var(--cream-line), 0 14px 34px rgba(22, 19, 15, 0.06);
+  box-shadow: 0 1px 0 var(--cream-line), 0 14px 34px rgba(16, 16, 16, 0.06);
 }
 
 .nav.is-open {
@@ -165,7 +165,7 @@
   align-items: baseline;
   gap: 16px;
   padding: clamp(10px, 2vw, 18px) 0;
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(38px, 12vw, 84px);
   line-height: 1.04;
   transform: translateY(105%);
@@ -541,8 +541,8 @@
   width: clamp(64px, 7vw, 96px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(243, 234, 211, 0.55);
-  background: rgba(22, 19, 15, 0.28);
+  border: 1px solid rgba(246, 240, 232, 0.55);
+  background: rgba(16, 16, 16, 0.28);
   backdrop-filter: blur(2px);
   transition: background-color 0.45s var(--ease-out),
     border-color 0.45s, transform 0.5s var(--ease-out);
@@ -652,10 +652,10 @@
   z-index: -1;
   background: radial-gradient(
       90% 80% at 74% 26%,
-      rgba(225, 84, 30, 0.42) 0%,
+      rgba(240, 100, 50, 0.42) 0%,
       transparent 62%
     ),
-    linear-gradient(180deg, rgba(243, 234, 211, 0.07), transparent 45%);
+    linear-gradient(180deg, rgba(246, 240, 232, 0.07), transparent 45%);
   opacity: 0;
   transition: opacity 0.6s var(--ease-out);
 }
@@ -708,10 +708,10 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(17, 14, 11, 0.6) 0%,
-    rgba(17, 14, 11, 0) 28%,
-    rgba(17, 14, 11, 0) 38%,
-    rgba(17, 14, 11, 0.94) 100%
+    rgba(15, 15, 15, 0.6) 0%,
+    rgba(15, 15, 15, 0) 28%,
+    rgba(15, 15, 15, 0) 38%,
+    rgba(15, 15, 15, 0.94) 100%
   );
 }
 
@@ -727,7 +727,7 @@
   right: 0.06em;
   bottom: -0.16em;
   z-index: -1;
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(70px, 7vw, 124px);
   line-height: 1;
   color: var(--cream);
@@ -772,7 +772,7 @@
 
 .sheet__title {
   display: block;
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(20px, 1.9vw, 34px);
   line-height: 0.95;
   opacity: 0.8;
@@ -1145,7 +1145,7 @@
   gap: 6px;
   padding: clamp(16px, 2vw, 26px);
   color: var(--cream);
-  background: linear-gradient(to top, rgba(22, 19, 15, 0.88), transparent);
+  background: linear-gradient(to top, rgba(16, 16, 16, 0.88), transparent);
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
@@ -1158,7 +1158,7 @@
 }
 
 .work__name {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(22px, 2.2vw, 38px);
   line-height: 1;
 }
@@ -1179,8 +1179,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(243, 234, 211, 0.55);
-  background: rgba(22, 19, 15, 0.38);
+  border: 1px solid rgba(246, 240, 232, 0.55);
+  background: rgba(16, 16, 16, 0.38);
   transition: background-color 0.45s var(--ease-out),
     border-color 0.45s var(--ease-out), transform 0.45s var(--ease-out);
 }
@@ -1308,8 +1308,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  border: 1px solid rgba(243, 234, 211, 0.6);
-  background: rgba(22, 19, 15, 0.4);
+  border: 1px solid rgba(246, 240, 232, 0.6);
+  background: rgba(16, 16, 16, 0.4);
   transform: translate(-50%, -50%);
   transition: background-color 0.45s var(--ease-out),
     border-color 0.45s var(--ease-out), transform 0.45s var(--ease-out);
@@ -1404,7 +1404,7 @@
 }
 
 .about__step {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(20px, 2vw, 34px);
   line-height: 1;
 }
@@ -1466,7 +1466,7 @@
 }
 
 .about__founder {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(24px, 2.4vw, 40px);
   line-height: 1.02;
   transition: color 0.35s;
@@ -1496,7 +1496,7 @@
 }
 
 .why__main {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(44px, 8vw, 142px);
   line-height: 0.88;
   margin: clamp(14px, 1.8vw, 24px) 0 clamp(16px, 2vw, 26px);
@@ -1522,7 +1522,7 @@
   display: flex;
   align-items: baseline;
   gap: clamp(12px, 2vw, 28px);
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(36px, 7.2vw, 126px);
   line-height: 1.02;
   transition: color 0.4s var(--ease-out);
@@ -1625,7 +1625,7 @@
 }
 
 .trust__quote blockquote p {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(24px, 2.5vw, 44px);
   line-height: 1.08;
   text-transform: uppercase;
@@ -1722,7 +1722,7 @@
 }
 
 .process__title {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(28px, 3.4vw, 60px);
   line-height: 1;
 }
@@ -1760,7 +1760,7 @@
   display: inline-flex;
   align-items: center;
   gap: clamp(20px, 3vw, 48px);
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(40px, 6vw, 112px);
   line-height: 1;
   white-space: nowrap;
@@ -1855,7 +1855,7 @@
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-bottom-color: rgba(243, 234, 211, 0.35);
+  border-bottom-color: rgba(246, 240, 232, 0.35);
 }
 
 .field input:focus,
@@ -1925,7 +1925,7 @@
 .contact__wire {
   margin-top: clamp(22px, 2.6vw, 34px);
   padding: 14px 18px;
-  border: 1px dashed rgba(243, 234, 211, 0.24);
+  border: 1px dashed rgba(246, 240, 232, 0.24);
   opacity: 0.6;
   max-width: 74ch;
   line-height: 1.9;
@@ -1960,7 +1960,7 @@
 }
 
 .footer__name {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(26px, 2.4vw, 42px);
   line-height: 1;
 }
@@ -2045,8 +2045,8 @@
   height: 7px;
   transform: translateX(-50%);
   border-radius: 0 0 4px 4px;
-  background: rgba(243, 234, 211, 0.4);
-  box-shadow: 0 2px 14px 2px rgba(243, 234, 211, 0.18);
+  background: rgba(246, 240, 232, 0.4);
+  box-shadow: 0 2px 14px 2px rgba(246, 240, 232, 0.18);
 }
 
 /* The cone. Clipped to a trapezoid so it has the hard sides of a real spot,
@@ -2064,9 +2064,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(243, 234, 211, 0.15) 0%,
-    rgba(243, 234, 211, 0.07) 55%,
-    rgba(225, 84, 30, 0.06) 100%
+    rgba(246, 240, 232, 0.15) 0%,
+    rgba(246, 240, 232, 0.07) 55%,
+    rgba(240, 100, 50, 0.06) 100%
   );
 }
 
@@ -2077,7 +2077,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(243, 234, 211, 0.55);
+  background: rgba(246, 240, 232, 0.55);
   opacity: 0;
 }
 .footer__beam i:nth-child(1) { left: 42%; animation-delay: 0s; }
@@ -2094,8 +2094,8 @@
   border-radius: 50%;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    rgba(243, 234, 211, 0.2) 0%,
-    rgba(225, 84, 30, 0.08) 46%,
+    rgba(246, 240, 232, 0.2) 0%,
+    rgba(240, 100, 50, 0.08) 46%,
     transparent 72%
   );
 }
@@ -2120,7 +2120,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(243, 234, 211, 0.34),
+    rgba(246, 240, 232, 0.34),
     transparent
   );
 }
@@ -2135,7 +2135,7 @@
   max-width: none;
   aspect-ratio: 116 / 434;
   transform: translateX(-50%);
-  color: rgba(243, 234, 211, 0.82);
+  color: rgba(246, 240, 232, 0.82);
   filter: blur(4px);
 }
 
@@ -2293,7 +2293,7 @@
 
 .case__results strong {
   display: block;
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-weight: 400;
   font-size: clamp(34px, 4vw, 66px);
   line-height: 1;
@@ -2313,7 +2313,7 @@
   position: fixed;
   inset: 0;
   z-index: 9996;
-  background: rgba(22, 19, 15, 0.96);
+  background: rgba(16, 16, 16, 0.96);
   display: grid;
   place-items: center;
   padding: clamp(20px, 5vw, 70px);
@@ -2661,7 +2661,7 @@
      and the sticky stage below would stop sticking. The stage clips itself. */
   /* Lift the ordinary ink one step darker so the firelight has somewhere to
      fall from. */
-  background: #0d0b09;
+  background: #0c0c0c;
 }
 
 /* Content rides above every environment layer. */
@@ -2713,11 +2713,11 @@
   opacity: calc(var(--enter) * 0.97);
   background: radial-gradient(
       120% 80% at 50% 120%,
-      rgba(225, 84, 30, 0.16) 0%,
-      rgba(225, 84, 30, 0.05) 34%,
+      rgba(240, 100, 50, 0.16) 0%,
+      rgba(240, 100, 50, 0.05) 34%,
       transparent 62%
     ),
-    linear-gradient(180deg, #0d0b09 0%, #12100c 55%, #0a0908 100%);
+    linear-gradient(180deg, #0c0c0c 0%, #121212 55%, #090909 100%);
 }
 
 /* ---- the dark ---------------------------------------------------------- */
@@ -2837,8 +2837,8 @@
   background: radial-gradient(
     54% 50% at 50% 50%,
     rgba(255, 186, 132, 0.34) 0%,
-    rgba(225, 84, 30, 0.16) 34%,
-    rgba(225, 84, 30, 0.05) 58%,
+    rgba(240, 100, 50, 0.16) 34%,
+    rgba(240, 100, 50, 0.05) 58%,
     transparent 78%
   );
 }
@@ -2849,7 +2849,7 @@
   background: radial-gradient(
     50% 50% at 50% 50%,
     rgba(255, 168, 88, 0.16) 0%,
-    rgba(225, 84, 30, 0.07) 46%,
+    rgba(240, 100, 50, 0.07) 46%,
     transparent 74%
   );
 }
@@ -2897,12 +2897,12 @@
   background: radial-gradient(
     50% 50% at 50% 50%,
     #ffb184 0%,
-    #e1541e 44%,
-    rgba(225, 84, 30, 0.55) 72%,
+    #f06432 44%,
+    rgba(240, 100, 50, 0.55) 72%,
     transparent 100%
   );
-  box-shadow: 0 0 12px 3px rgba(225, 84, 30, 0.46),
-    0 0 44px 15px rgba(225, 84, 30, 0.14);
+  box-shadow: 0 0 12px 3px rgba(240, 100, 50, 0.46),
+    0 0 44px 15px rgba(240, 100, 50, 0.14);
   animation: recBreathe 4.6s var(--ease-inout) infinite;
 }
 
@@ -2930,7 +2930,7 @@
   bottom: 0;
   height: 34%;
   opacity: var(--enter);
-  background: linear-gradient(180deg, transparent 0%, #0a0908 82%);
+  background: linear-gradient(180deg, transparent 0%, #090909 82%);
 }
 
 @keyframes darkBreathe {
@@ -2997,8 +2997,8 @@
 .contact__submit .btn--solid:hover:not(:disabled) {
   transform: translateY(-1px) scale(1.015);
   filter: brightness(1.08);
-  box-shadow: 0 0 0 1px rgba(225, 84, 30, 0.5),
-    0 10px 34px -10px rgba(225, 84, 30, 0.72);
+  box-shadow: 0 0 0 1px rgba(240, 100, 50, 0.5),
+    0 10px 34px -10px rgba(240, 100, 50, 0.72);
 }
 
 /* ---- lighter world on small screens ------------------------------------ */
@@ -3353,8 +3353,8 @@
     50% 50% at 50% 50%,
     rgba(255, 226, 182, 0.52) 0%,
     rgba(255, 172, 96, 0.3) 20%,
-    rgba(225, 84, 30, 0.16) 42%,
-    rgba(225, 84, 30, 0.05) 62%,
+    rgba(240, 100, 50, 0.16) 42%,
+    rgba(240, 100, 50, 0.05) 62%,
     transparent 78%
   );
 }
@@ -3418,7 +3418,7 @@
 .cworld__bird {
   position: absolute;
   left: 0;
-  color: #0b0908;
+  color: #0a0a0a;
   opacity: calc(
     clamp(0, calc((var(--travel) - 0.06) / 0.18), 1) *
       (1 - var(--night) * 0.96) * var(--cb-alpha, 0.5)
@@ -3516,7 +3516,7 @@
   transform-origin: 50% 100%;
 }
 .cworld__ridge path {
-  fill: #0b0908;
+  fill: #0a0a0a;
 }
 
 /* ---- the shadow --------------------------------------------------------- */
@@ -3710,17 +3710,17 @@
 
   background: radial-gradient(
       42% 62% at 26% 60%,
-      rgba(22, 19, 15, var(--cloud-alpha, 0.06)) 0%,
+      rgba(16, 16, 16, var(--cloud-alpha, 0.06)) 0%,
       transparent 72%
     ),
     radial-gradient(
       38% 72% at 52% 44%,
-      rgba(22, 19, 15, calc(var(--cloud-alpha, 0.06) * 1.15)) 0%,
+      rgba(16, 16, 16, calc(var(--cloud-alpha, 0.06) * 1.15)) 0%,
       transparent 74%
     ),
     radial-gradient(
       46% 56% at 76% 62%,
-      rgba(22, 19, 15, calc(var(--cloud-alpha, 0.06) * 0.85)) 0%,
+      rgba(16, 16, 16, calc(var(--cloud-alpha, 0.06) * 0.85)) 0%,
       transparent 72%
     );
 }
@@ -3828,12 +3828,12 @@
   inset: -12%;
   background: radial-gradient(
       54% 46% at 26% 18%,
-      rgba(22, 19, 15, 0.055) 0%,
+      rgba(16, 16, 16, 0.055) 0%,
       transparent 68%
     ),
     radial-gradient(
       46% 56% at 80% 72%,
-      rgba(22, 19, 15, 0.045) 0%,
+      rgba(16, 16, 16, 0.045) 0%,
       transparent 70%
     );
   transform: translate3d(
@@ -3870,9 +3870,9 @@
   opacity: calc(0.045 + var(--pm-glow, 0.5) * 0.055);
   background: radial-gradient(
     50% 50% at 50% 50%,
-    rgba(225, 84, 30, 0.5) 0%,
-    rgba(225, 84, 30, 0.2) 32%,
-    rgba(225, 84, 30, 0.06) 54%,
+    rgba(240, 100, 50, 0.5) 0%,
+    rgba(240, 100, 50, 0.2) 32%,
+    rgba(240, 100, 50, 0.06) 54%,
     transparent 72%
   );
 }
@@ -3883,7 +3883,7 @@
   background: radial-gradient(
     50% 50% at 50% 50%,
     rgba(255, 156, 88, 0.44) 0%,
-    rgba(225, 84, 30, 0.16) 36%,
+    rgba(240, 100, 50, 0.16) 36%,
     transparent 70%
   );
 }
@@ -3903,7 +3903,7 @@
     104deg,
     transparent 0%,
     rgba(255, 164, 96, 0.26) 42%,
-    rgba(225, 84, 30, 0.14) 60%,
+    rgba(240, 100, 50, 0.14) 60%,
     transparent 100%
   );
   transform: translate3d(calc(var(--pm-leak, 0.4) * 128vw - 32vw), 0, 0)
@@ -3926,7 +3926,7 @@
   background: radial-gradient(
     46% 50% at 50% 50%,
     rgba(255, 178, 120, 0.5) 0%,
-    rgba(225, 84, 30, 0.15) 40%,
+    rgba(240, 100, 50, 0.15) 40%,
     transparent 74%
   );
   transform: translate3d(0, calc(var(--pm-ly, 40vh) - 7.5vh), 0);
@@ -4062,8 +4062,8 @@
   border-radius: 50%;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    rgba(225, 84, 30, 0.34) 0%,
-    rgba(225, 84, 30, 0.12) 34%,
+    rgba(240, 100, 50, 0.34) 0%,
+    rgba(240, 100, 50, 0.12) 34%,
     transparent 70%
   );
 }
@@ -4139,8 +4139,8 @@
   height: 210%;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    rgba(243, 234, 211, 0.26) 0%,
-    rgba(243, 234, 211, 0.08) 38%,
+    rgba(246, 240, 232, 0.26) 0%,
+    rgba(246, 240, 232, 0.08) 38%,
     transparent 72%
   );
 }
@@ -4204,7 +4204,7 @@
   pointer-events: none;
   display: grid;
   place-items: center;
-  background: #060504;
+  background: #060606;
   opacity: 0;
   animation: signoffFrame 4.2s var(--ease-inout) forwards;
 }
@@ -4220,7 +4220,7 @@
 }
 
 .signoff__name {
-  font-family: var(--font-bebas), sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(34px, 6vw, 84px);
   line-height: 1;
   letter-spacing: 0.06em;
@@ -4329,13 +4329,13 @@
   inset: 0 1.5%;
   background: radial-gradient(
       52% 46% at calc(var(--pm-lx, 50vw) * 0.6 + 24%) 26%,
-      rgba(225, 84, 30, 0.07) 0%,
-      rgba(225, 84, 30, 0.02) 40%,
+      rgba(240, 100, 50, 0.07) 0%,
+      rgba(240, 100, 50, 0.02) 40%,
       transparent 70%
     ),
     radial-gradient(
       70% 50% at 12% 96%,
-      rgba(22, 19, 15, 0.05) 0%,
+      rgba(16, 16, 16, 0.05) 0%,
       transparent 68%
     );
   opacity: calc(0.7 + var(--pm-glow, 0.5) * 0.3);
@@ -4349,12 +4349,12 @@
   background: radial-gradient(
       60% 44% at 50% 0%,
       rgba(255, 164, 96, 0.07) 0%,
-      rgba(225, 84, 30, 0.025) 42%,
+      rgba(240, 100, 50, 0.025) 42%,
       transparent 74%
     ),
     radial-gradient(
       80% 60% at 50% 120%,
-      rgba(225, 84, 30, 0.05) 0%,
+      rgba(240, 100, 50, 0.05) 0%,
       transparent 70%
     );
   opacity: calc(0.62 + var(--pm-glow, 0.5) * 0.38);
@@ -4365,12 +4365,12 @@
 .services::before {
   background: radial-gradient(
       44% 60% at calc(20% + var(--pm-leak, 0.4) * 60%) 40%,
-      rgba(225, 84, 30, 0.05) 0%,
+      rgba(240, 100, 50, 0.05) 0%,
       transparent 66%
     ),
     radial-gradient(
       50% 70% at calc(88% - var(--pm-leak, 0.4) * 40%) 74%,
-      rgba(22, 19, 15, 0.04) 0%,
+      rgba(16, 16, 16, 0.04) 0%,
       transparent 70%
     );
 }
@@ -4379,12 +4379,12 @@
 .work::before {
   background: radial-gradient(
       64% 38% at calc(var(--pm-leak, 0.4) * 100%) 22%,
-      rgba(225, 84, 30, 0.055) 0%,
+      rgba(240, 100, 50, 0.055) 0%,
       transparent 68%
     ),
     radial-gradient(
       54% 44% at 74% 88%,
-      rgba(22, 19, 15, 0.045) 0%,
+      rgba(16, 16, 16, 0.045) 0%,
       transparent 70%
     );
 }
@@ -4394,7 +4394,7 @@
 .about::before {
   background: radial-gradient(
     58% 46% at 62% 22%,
-    rgba(225, 84, 30, 0.04) 0%,
+    rgba(240, 100, 50, 0.04) 0%,
     transparent 66%
   );
   opacity: calc(0.6 + var(--pm-glow, 0.5) * 0.4);
@@ -4405,14 +4405,14 @@
 .trust::before {
   background: linear-gradient(
       180deg,
-      rgba(22, 19, 15, 0.05) 0%,
+      rgba(16, 16, 16, 0.05) 0%,
       transparent 32%,
       transparent 68%,
-      rgba(22, 19, 15, 0.05) 100%
+      rgba(16, 16, 16, 0.05) 100%
     ),
     radial-gradient(
       70% 50% at calc(var(--pm-leak, 0.4) * 100%) 50%,
-      rgba(225, 84, 30, 0.045) 0%,
+      rgba(240, 100, 50, 0.045) 0%,
       transparent 72%
     );
 }
@@ -4428,12 +4428,12 @@
 .why::before {
   background: radial-gradient(
       50% 56% at 30% 26%,
-      rgba(225, 84, 30, 0.06) 0%,
+      rgba(240, 100, 50, 0.06) 0%,
       transparent 66%
     ),
     radial-gradient(
       60% 50% at 82% 76%,
-      rgba(243, 234, 211, 0.035) 0%,
+      rgba(246, 240, 232, 0.035) 0%,
       transparent 70%
     );
   /* Inset horizontally by more than the animation can travel. whyAir scales
@@ -4456,12 +4456,12 @@
 .process::before {
   background: radial-gradient(
       46% 70% at 18% 30%,
-      rgba(225, 84, 30, 0.06) 0%,
+      rgba(240, 100, 50, 0.06) 0%,
       transparent 64%
     ),
     radial-gradient(
       58% 60% at 88% 70%,
-      rgba(243, 234, 211, 0.035) 0%,
+      rgba(246, 240, 232, 0.035) 0%,
       transparent 68%
     );
   /* --pm-drift reaches ±31px, so this plane travels ±44px. Inset by 6%
@@ -4482,7 +4482,7 @@
   pointer-events: none;
   background: radial-gradient(
     80% 50% at 50% 108%,
-    rgba(225, 84, 30, 0.05) 0%,
+    rgba(240, 100, 50, 0.05) 0%,
     transparent 70%
   );
   /* The slowest of the three planes — this is the depth. */
@@ -4498,7 +4498,7 @@
 .industries::before {
   background: radial-gradient(
       40% 80% at calc(var(--pm-leak, 0.4) * 120% - 10%) 50%,
-      rgba(225, 84, 30, 0.07) 0%,
+      rgba(240, 100, 50, 0.07) 0%,
       transparent 66%
     ),
     linear-gradient(
@@ -4904,5 +4904,219 @@
     [data-offscreen="true"] .contact__grid::before {
       animation-play-state: running !important;
     }
+  }
+}
+
+/* --------------------------------------------- HERO — THE CONTACT SHEET --- */
+/*  The opening is a centred title card with a run of film under it: eyebrow,
+    headline, four stills flanking the showreel frame, the line of copy, the
+    two calls to action. The strip rides up into the headline so the two
+    overlap by a hair, the way a contact sheet sits over a title card rather
+    than politely beneath it.
+
+    It replaces a two-column layout — copy left, one tall frame right — which
+    put a single image against a wall of text. The work now opens the page.
+
+    Everything the old hero did, it still does: the showreel still plays in
+    the middle cell, both calls to action are unchanged, the scroll cue and
+    the viewfinder keep their corners, and the pointer parallax still drives
+    --hx/--hy, now moving the strip instead of the single panel.          */
+.hero--reel .hero__stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(14px, 1.8vw, 26px);
+}
+
+.hero--reel .hero__title {
+  /* Wider than the column the old left-aligned hero sat in, so it takes its
+     own size rather than the section default. */
+  font-size: clamp(34px, 7.4vw, 124px);
+  max-width: 18ch;
+}
+
+.hero--reel .hero__sub {
+  max-width: 54ch;
+  margin-inline: auto;
+}
+
+.hero--reel .hero__actions {
+  justify-content: center;
+}
+
+/* ---- the strip ---------------------------------------------------------- */
+.hero__strip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(6px, 0.7vw, 12px);
+  width: 100%;
+  /* Up into the headline. */
+  margin-top: clamp(-26px, -1.6vw, -10px);
+  /* The camera move, inherited from the old panel: the strip travels a little
+     against the pointer, which is what reads as depth. */
+  transform: translate3d(
+    calc(var(--hx, 0) * -10px),
+    calc(var(--hy, 0) * -6px),
+    0
+  );
+  will-change: transform;
+}
+
+.hero__cell {
+  flex: 0 0 auto;
+  width: clamp(76px, 10.5vw, 168px);
+  margin: 0;
+}
+
+/* The showreel sits in the middle and stands taller than the stills beside
+   it, so the eye lands on the film rather than on the row. */
+.hero__cell--film {
+  width: clamp(124px, 17vw, 268px);
+}
+
+.hero--reel .hero__panelmeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  opacity: 0.45;
+  text-align: left;
+}
+
+/* The two outermost stills are quieter: they are the edge of the run, not
+   the subject of it. */
+.hero__cell:first-child,
+.hero__cell:last-child {
+  opacity: 0.72;
+}
+
+@media (max-width: 900px) {
+  .hero__strip {
+    /* Three cells fit a phone; the rest of the run scrolls. */
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    scroll-snap-type: x proximity;
+  }
+  .hero__strip::-webkit-scrollbar {
+    display: none;
+  }
+  .hero__cell {
+    width: 34vw;
+    scroll-snap-align: center;
+  }
+  .hero__cell--film {
+    width: 52vw;
+  }
+  .hero--reel .hero__panelmeta {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__strip {
+    transform: none;
+  }
+}
+
+/* ---- the hero plays in the dark ----------------------------------------- */
+/*  The opening is obsidian with cream type and one orange call to action:
+    the work is lit, everything around it is not. The cream sections start
+    below it, so the page opens in the dark and comes into the light — which
+    is the same move the closing section makes in reverse.                  */
+.hero--reel {
+  background: var(--ink);
+  color: var(--cream);
+  /* One screen, nothing below the fold: the stack is sized to fit between
+     the nav and the bottom of the window. */
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-top: calc(var(--nav-h) + clamp(8px, 2vh, 28px));
+  padding-bottom: clamp(44px, 7vh, 96px);
+}
+
+.hero--reel .label,
+.hero--reel .hero__sub {
+  color: var(--cream);
+}
+.hero--reel .label {
+  opacity: 0.6;
+}
+.hero--reel .hero__sub {
+  opacity: 0.66;
+}
+
+/* The outline button has to read on obsidian, not on cream. */
+.hero--reel .btn:not(.btn--solid) {
+  color: var(--cream);
+  border-color: var(--ink-line);
+}
+.hero--reel .btn:not(.btn--solid):hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* Sized to sit inside one screen alongside the strip rather than filling it
+   on its own. */
+.hero--reel .hero__title {
+  font-size: clamp(30px, 5.4vw, 92px);
+  max-width: 20ch;
+}
+
+/* One band of film: every cell the same height, the widths doing the varying,
+   the way a contact sheet runs. */
+.hero__strip {
+  align-items: stretch;
+  margin-top: clamp(-20px, -1.2vw, -8px);
+}
+.hero__cell,
+.hero__cell--film {
+  height: clamp(150px, 26svh, 300px);
+}
+.hero__cell .media,
+.hero__cell--film .media {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* The caption belongs under the band, not wedged between two stills. */
+.hero--reel .hero__panelmeta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(clamp(150px, 26svh, 300px) * -1 + 100%);
+  display: none;
+}
+.hero__cell--film {
+  position: relative;
+}
+
+/* At the top of a dark hero the bar is transparent, so its type has to be
+   cream; once it has a cream background of its own, it goes back to ink. */
+.nav:not(.is-scrolled) {
+  color: var(--cream);
+}
+.nav:not(.is-scrolled) .nav__links a,
+.nav:not(.is-scrolled) .nav__cta {
+  color: var(--cream);
+}
+.nav:not(.is-scrolled) .nav__cta {
+  border-color: var(--ink-line);
+}
+.nav:not(.is-scrolled) .nav__burger span {
+  background: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .hero__cell,
+  .hero__cell--film {
+    height: clamp(150px, 24svh, 260px);
   }
 }

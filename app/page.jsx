@@ -53,6 +53,13 @@ export default function Page() {
         <span className="lava__seg lava__seg--top" />
         <span className="lava__seg lava__seg--right" />
         <span className="lava__seg lava__seg--bottom" />
+        {/* The molten front. Separate from the trail so it travels as a round
+            hot spot rather than being stretched along with it. */}
+        <span className="lava__head lava__head--top">
+          <i className="lava__drip" />
+        </span>
+        <span className="lava__head lava__head--right" />
+        <span className="lava__head lava__head--bottom" />
       </div>
       {/* Renders nothing until the hero's viewfinder is pressed. */}
       <DirectorMode />

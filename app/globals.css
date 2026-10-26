@@ -1,22 +1,25 @@
 /* ==========================================================================
    PARANTI MEDIA — GLOBAL STYLES
-   Brand: CREAM #F3EAD3 · INK #16130F · ORANGE #E1541E
-   Type:  Bebas Neue (display) · Inter (body/UI) · IBM Plex Mono (labels)
+   Brand: CREAM #f6f0e8 · INK #101010 · ORANGE #f06432
+   Type:  Space Grotesk (display) · Inter (body/UI) · IBM Plex Mono (labels)
    ========================================================================== */
 
 /* --------------------------------------------------- 1. TOKENS ----------- */
 :root {
-  --cream: #f3ead3;
-  --ink: #16130f;
-  --orange: #e1541e;
+  --cream: #f6f0e8;
+  --ink: #101010;
+  --orange: #f06432;
+  /* The fourth colour of the palette: a step up from obsidian, for surfaces
+     that need to separate from the background without becoming a border. */
+  --charcoal: #242424;
 
   /* Derived tones — all sampled from the three brand colours only. */
-  --cream-deep: #e7dcc2;
-  --cream-line: rgba(22, 19, 15, 0.14);
-  --ink-line: rgba(243, 234, 211, 0.16);
-  --ink-soft: rgba(22, 19, 15, 0.55);
-  --cream-soft: rgba(243, 234, 211, 0.6);
-  --orange-soft: rgba(225, 84, 30, 0.12);
+  --cream-deep: #e8e1d6;
+  --cream-line: rgba(16, 16, 16, 0.14);
+  --ink-line: rgba(246, 240, 232, 0.16);
+  --ink-soft: rgba(16, 16, 16, 0.55);
+  --cream-soft: rgba(246, 240, 232, 0.6);
+  --orange-soft: rgba(240, 100, 50, 0.12);
 
   --gutter: clamp(20px, 5vw, 88px);
   --rail: clamp(34px, 4vw, 62px);
@@ -142,10 +145,14 @@ ol {
 h1,
 h2,
 h3 {
-  font-family: var(--font-bebas), Impact, sans-serif;
-  font-weight: 400;
-  line-height: 0.86;
-  letter-spacing: 0.005em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  /* Space Grotesk carries its weight at 700; the condensed face this
+     replaced only had one. */
+  font-weight: 700;
+  /* It is also a far wider face, so the lines need more room between them
+     and less space inside them than a condensed one wanted. */
+  line-height: 0.95;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
@@ -180,11 +187,13 @@ h3 {
 }
 
 .h-section {
-  font-size: clamp(44px, 8.2vw, 148px);
+  /* Down from 8.2vw: the same words set in a wide face at the old size run
+     past the gutter on every screen between a phone and a laptop. */
+  font-size: clamp(34px, 5.6vw, 104px);
 }
 
 .h-lg {
-  font-size: clamp(34px, 5vw, 88px);
+  font-size: clamp(28px, 3.6vw, 62px);
 }
 
 .lead {
@@ -418,9 +427,9 @@ html[data-descent="inside"] .atmos__light--warm {
 }
 
 /* --------------------------------------------------- 7. LOGO PLATE ------- */
-/*  The supplied parantii.png has a baked-in warm-cream background (#FEF1D7).
+/*  The supplied parantii.png has a baked-in warm-cream background (#f6f0e8).
     `mix-blend-mode: darken` over a brand-cream plate makes that background
-    resolve to exactly #F3EAD3 while leaving the ink figure and the orange
+    resolve to exactly #f6f0e8 while leaving the ink figure and the orange
     "A"s untouched. The image file itself is never modified, recoloured or
     redrawn — this is purely a compositing trick.                             */
 .logo-plate {
@@ -481,7 +490,7 @@ html[data-descent="inside"] .atmos__light--warm {
   background-image:
     repeating-linear-gradient(
       135deg,
-      rgba(243, 234, 211, 0.045) 0 2px,
+      rgba(246, 240, 232, 0.045) 0 2px,
       transparent 2px 9px
     );
   display: flex;
@@ -496,7 +505,7 @@ html[data-descent="inside"] .atmos__light--warm {
   inset: 0;
   background: radial-gradient(
     120% 90% at 30% 20%,
-    rgba(225, 84, 30, 0.16),
+    rgba(240, 100, 50, 0.16),
     transparent 62%
   );
   pointer-events: none;
@@ -536,7 +545,7 @@ html[data-descent="inside"] .atmos__light--warm {
 .ph__brackets {
   position: absolute;
   inset: 14px;
-  border: 1px solid rgba(243, 234, 211, 0.18);
+  border: 1px solid rgba(246, 240, 232, 0.18);
   clip-path: polygon(
     0 0, 26px 0, 26px 1px, 1px 1px, 1px 26px, 0 26px,
     0 100%, 26px 100%, 26px calc(100% - 1px), 1px calc(100% - 1px), 1px calc(100% - 26px), 0 calc(100% - 26px),
@@ -957,31 +966,38 @@ html[data-descent="inside"] .atmos__light--warm {
 }
 
 /* --------------------------------------------------- LAVA EDGE ----------- */
-/*  A molten thread that creeps around the window as you scroll: it starts at
-    the top-left corner, runs the top edge, turns down the right, and closes
-    along the bottom, arriving at the far corner as the page ends. The left
-    edge is not its business — the monopod rail lives there.
+/*  Molten rock creeping around the window as you scroll. It opens at the
+    top-left corner, runs the top edge, turns down the right and closes along
+    the bottom, arriving at the far corner as the page ends. The left edge is
+    not its business — the monopod rail lives there.
 
-    Three bars, not one traced outline. A bar is revealed by scaling it, and
-    scaling is something the compositor does on its own; tracing an outline
-    means animating stroke-dashoffset, which is main-thread work on every
-    frame — the exact cost this site has just spent a long time removing.
+    What makes it read as lava rather than as a progress bar:
 
-    The scroll drives it directly (animation-timeline: scroll()), so the
-    thread is always at the position the scrollbar is at, and cannot drift
-    when the page is busy. Each side owns a third of the page:
+      the head    a white-hot blob at the front, with a bloom around it and a
+                  drop that falls away from it now and then. It is its own
+                  element, travelling by translate, so it stays a round hot
+                  spot instead of being stretched along with the trail.
+      the trail   white-hot at the front, orange behind it, then deep red,
+                  cooling to near-black crust at the tail — the part that has
+                  been exposed longest is the part that has cooled.
+      the heat    a wider, softer wash under the whole trail, breathing
+                  slowly, and an uneven overlay so the line is never the same
+                  brightness twice along its length.
 
-      0% – 33%    the top edge, left to right
-      33% – 66%   the right edge, top to bottom
-      66% – 100%  the bottom edge, right to left
+    THE COST. The trail is revealed by scaling and the head moves by
+    translating, which are both things the compositor does on its own. A
+    traced outline (stroke-dashoffset) or a moving blur would be main-thread
+    work on every frame — the cost this site has just spent a long time
+    removing. Nothing here is animated by JavaScript; the browser advances all
+    of it from the scrollbar, so it cannot drift out of step when the page is
+    busy.
 
-    so the flow is continuous around the corners. The bright end of each
-    gradient is the leading tip: molten where it is arriving, cooling to a
-    dark ember behind it.
+    Each side owns a third of the page: 0–33% the top, 33–66% the right,
+    66–100% the bottom, and the bottom runs right to left so the flow keeps
+    travelling the same way round.                                          */
 
-    Desktop only, and only where the browser can drive it off the scroll.    */
-/*  Nothing at all unless the conditions below are met: no phone, no browser
-    that cannot drive it off the scroll, gets stray markup at the edges. */
+/*  Nothing at all unless the conditions below are met: no phone, and no
+    browser that cannot drive it off the scroll, gets stray markup. */
 .lava {
   display: none;
 }
@@ -996,28 +1012,45 @@ html[data-descent="inside"] .atmos__light--warm {
       pointer-events: none;
     }
 
-    .lava__seg {
+    .lava__seg,
+    .lava__head {
       position: absolute;
-      /* Hairline: the mark is a detail at the edge of the eye, not a border. */
-      --lava-w: 2px;
       display: block;
-      transform: scaleX(0);
       animation-timeline: scroll(root block);
       animation-fill-mode: both;
       animation-timing-function: linear;
       animation-duration: 1ms; /* ignored on a scroll timeline */
     }
 
-    /* The glow is a second, wider wash under the thread rather than a blur:
-       a blur filter would be re-computed every frame it moves. It is a child,
-       so it is carried by the same scale and needs no animation of its own. */
+    /* ---- the trail ----------------------------------------------------- */
+    .lava__seg {
+      --lava-w: 3px;
+      transform: scaleX(0);
+    }
+
+    /* The heat around the rock: wider, much softer, and breathing. Built from
+       a gradient rather than a blur filter, which would be recomputed on every
+       frame it moved. */
+    .lava__seg::before {
+      content: "";
+      position: absolute;
+      inset: -7px 0;
+      background: inherit;
+      opacity: 0.3;
+      animation: lavaBreathe 3.4s var(--ease-inout) infinite;
+    }
+
+    /* Crust: the trail is never evenly bright along its length. */
     .lava__seg::after {
       content: "";
       position: absolute;
-      inset: -5px -0px;
-      background: inherit;
-      opacity: 0.28;
-      filter: none;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(20, 6, 2, 0) 0 34px,
+        rgba(20, 6, 2, 0.45) 52px,
+        rgba(20, 6, 2, 0) 78px 116px
+      );
     }
 
     .lava__seg--top {
@@ -1028,9 +1061,12 @@ html[data-descent="inside"] .atmos__light--warm {
       transform-origin: left center;
       background: linear-gradient(
         90deg,
-        rgba(122, 31, 8, 0.5) 0%,
-        rgba(225, 84, 30, 0.9) 62%,
-        #ffb184 100%
+        rgba(28, 9, 3, 0.85) 0%,
+        rgba(122, 31, 8, 0.92) 34%,
+        rgba(196, 63, 20, 0.96) 62%,
+        #f06432 84%,
+        #ffd4a8 97%,
+        #fff3e0 100%
       );
       animation-name: lavaX;
       animation-range: 0% 33%;
@@ -1045,18 +1081,28 @@ html[data-descent="inside"] .atmos__light--warm {
       transform-origin: center top;
       background: linear-gradient(
         180deg,
-        rgba(122, 31, 8, 0.5) 0%,
-        rgba(225, 84, 30, 0.9) 62%,
-        #ffb184 100%
+        rgba(28, 9, 3, 0.85) 0%,
+        rgba(122, 31, 8, 0.92) 34%,
+        rgba(196, 63, 20, 0.96) 62%,
+        #f06432 84%,
+        #ffd4a8 97%,
+        #fff3e0 100%
       );
       animation-name: lavaY;
       animation-range: 33% 66%;
     }
+    .lava__seg--right::before {
+      inset: 0 -7px;
+    }
     .lava__seg--right::after {
-      inset: 0 -5px;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(20, 6, 2, 0) 0 34px,
+        rgba(20, 6, 2, 0.45) 52px,
+        rgba(20, 6, 2, 0) 78px 116px
+      );
     }
 
-    /* Right to left, so the thread keeps travelling the same way round. */
     .lava__seg--bottom {
       bottom: 0;
       right: 0;
@@ -1065,12 +1111,69 @@ html[data-descent="inside"] .atmos__light--warm {
       transform-origin: right center;
       background: linear-gradient(
         270deg,
-        rgba(122, 31, 8, 0.5) 0%,
-        rgba(225, 84, 30, 0.9) 62%,
-        #ffb184 100%
+        rgba(28, 9, 3, 0.85) 0%,
+        rgba(122, 31, 8, 0.92) 34%,
+        rgba(196, 63, 20, 0.96) 62%,
+        #f06432 84%,
+        #ffd4a8 97%,
+        #fff3e0 100%
       );
       animation-name: lavaX;
       animation-range: 66% 100%;
+    }
+
+    /* ---- the head ------------------------------------------------------ */
+    /*  The molten front itself: white at the core, orange at the edge, with
+        the bloom carried by box-shadow — no blur filter, and nothing here is
+        stretched, because the head travels rather than scaling. */
+    .lava__head {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(
+        closest-side,
+        #fff6e8 0%,
+        #ffd08a 28%,
+        rgba(240, 100, 50, 0.72) 58%,
+        rgba(240, 100, 50, 0) 78%
+      );
+      box-shadow: 0 0 16px 5px rgba(240, 100, 50, 0.42),
+        0 0 40px 14px rgba(240, 100, 50, 0.18);
+      opacity: 0;
+    }
+
+    .lava__head--top {
+      top: -7px;
+      left: -8px;
+      animation-name: lavaHeadX, lavaShow;
+      animation-range: 0% 33%, 0% 33%;
+    }
+    .lava__head--right {
+      top: -8px;
+      right: -7px;
+      animation-name: lavaHeadY, lavaShow;
+      animation-range: 33% 66%, 33% 66%;
+    }
+    .lava__head--bottom {
+      bottom: -7px;
+      right: -8px;
+      animation-name: lavaHeadXBack, lavaShow;
+      animation-range: 66% 100%, 66% 100%;
+    }
+
+    /* One drop, falling away from the head and cooling as it goes. It is the
+       one thing here on a clock rather than on the scroll — rock drips when it
+       drips, not when you scroll. */
+    .lava__drip {
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      width: 4px;
+      height: 6px;
+      margin-left: -2px;
+      border-radius: 50% 50% 55% 55%;
+      background: linear-gradient(180deg, #ffd08a, #f06432 60%, rgba(122, 31, 8, 0));
+      animation: lavaDrip 3.6s var(--ease-out) infinite;
     }
 
     @keyframes lavaX {
@@ -1081,13 +1184,49 @@ html[data-descent="inside"] .atmos__light--warm {
       from { transform: scaleY(0); }
       to { transform: scaleY(1); }
     }
+    @keyframes lavaHeadX {
+      from { transform: translateX(0); }
+      to { transform: translateX(100vw); }
+    }
+    @keyframes lavaHeadXBack {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100vw); }
+    }
+    @keyframes lavaHeadY {
+      from { transform: translateY(0); }
+      to { transform: translateY(100vh); }
+    }
+    /* In as the side begins, out as it hands over to the next one. */
+    @keyframes lavaShow {
+      0% { opacity: 0; }
+      4%, 94% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes lavaBreathe {
+      0%, 100% { opacity: 0.24; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes lavaDrip {
+      0%, 62% { transform: translateY(0) scale(0.6); opacity: 0; }
+      70% { transform: translateY(2px) scale(1); opacity: 0.9; }
+      100% { transform: translateY(26px) scale(0.5); opacity: 0; }
+    }
 
-    /* Nothing creeps for anyone who has asked motion to stop: the frame is
-       simply there, complete and still. */
+    /* Nothing creeps, breathes or drips for anyone who has asked motion to
+       stop: the frame is simply there, complete and still. */
     @media (prefers-reduced-motion: reduce) {
-      .lava__seg {
+      .lava__seg,
+      .lava__head {
         animation: none;
         transform: none;
+        opacity: 1;
+      }
+      .lava__seg::before,
+      .lava__drip {
+        animation: none;
+      }
+      .lava__drip {
+        opacity: 0;
       }
     }
   }

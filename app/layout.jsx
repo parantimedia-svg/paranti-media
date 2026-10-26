@@ -1,4 +1,4 @@
-import { Bebas_Neue, IBM_Plex_Mono, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import { SITE } from "@/data/site";
 import "./globals.css";
 import "./components.css";
@@ -10,11 +10,11 @@ import "./build-a-shot.css";
 
 /* Self-hosted via next/font — same three brand faces, zero render-blocking
    requests to Google and no layout shift. */
-const bebas = Bebas_Neue({
-  weight: "400",
+const display = Space_Grotesk({
+  weight: ["500", "700"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-bebas",
+  variable: "--font-display",
 });
 
 const inter = Inter({
@@ -127,7 +127,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`no-js ${bebas.variable} ${inter.variable} ${plexMono.variable}`}
+      className={`no-js ${display.variable} ${inter.variable} ${plexMono.variable}`}
     >
       <body>
         <script
