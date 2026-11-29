@@ -7,6 +7,11 @@ import "./components.css";
 import "./director.css";
 /* The Build A Shot section. Self-contained, same as above. */
 import "./build-a-shot.css";
+/* The Mughal Floral skin. Everything in it hangs off <html data-mughal>, so
+   it costs the cinematic site nothing until the attribute is set. */
+import "./mughal.css";
+/* The service agreement page at /agreement. */
+import "./agreement.css";
 
 /* Self-hosted via next/font — same three brand faces, zero render-blocking
    requests to Google and no layout shift. */
@@ -125,8 +130,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
+    /* data-mughal is set here, on the server, rather than by a script from a
+       query string — Mughal Floral is the site's design now, not a preview
+       of one. app/mughal.css is still a self-contained skin hanging off this
+       one attribute, so the cinematic version it replaced is a single word
+       away if it is ever wanted back. */
     <html
       lang="en"
+      data-mughal=""
       className={`no-js ${display.variable} ${inter.variable} ${plexMono.variable}`}
     >
       <body>

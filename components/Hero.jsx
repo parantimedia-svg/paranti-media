@@ -3,18 +3,26 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import MediaFrame from "./MediaFrame";
-import { HERO_MEDIA, PROJECTS } from "@/data/projects";
+import { HERO_STRIP } from "@/data/projects";
 import { onReady } from "@/lib/ready";
 import { scrollToHash } from "@/lib/motion";
 
-/* The film strip under the headline. Real stills from the work already in the
-   portfolio — four of them, flanking the showreel frame, so the first thing
-   on the page is the work rather than a stock image of a camera. Shorts only:
-   they share the 9:16 of the frame in the middle, so the strip reads as one
-   run of film rather than a row of mismatched boxes. */
-const STRIP = PROJECTS.filter(
-  (p) => p.size === "short" && p.thumbnail && !p.placeholder
-).slice(0, 4);
+/* The band under the headline: seven frames on a shallow arc, as if the run
+   of film were wrapped round a cylinder — the middle sits highest and the
+   outer frames fall away and tilt with it.
+
+   The stills come from data/projects.js. Until they are supplied the band
+   renders as empty plates, so the composition holds its shape and the frames
+   can be filled in without touching this file. */
+/* The frames are panels on the wall of a cylinder, evenly spaced all the way
+   round it. Thirty-two puts six of them across the window with the outermost
+   turned about a third of a right angle — which is what the reference does.
+   Fewer and the ends of the band go edge-on before the panel cuts them.
+   The rest of the ring faces away and is never drawn.
+
+   This number and --count in "THE BAND IS A CYLINDER" (components.css) are
+   the same number. Change one and the frames stop being evenly spaced. */
+const SLOTS = 32;
 
 export default function Hero() {
   const rootRef = useRef(null);
@@ -215,6 +223,11 @@ export default function Hero() {
 
   return (
     <section className="hero hero--reel" id="top" ref={rootRef}>
+      {/* The heat at the edges: a wash of the brand orange down both sides,
+          deepest at the frame and gone by the time it reaches the type. */}
+      <span className="hero__edge hero__edge--l" aria-hidden="true" />
+      <span className="hero__edge hero__edge--r" aria-hidden="true" />
+
       <div className="hero__stack">
         <p className="label hero__fade">CREATIVE PRODUCTION STUDIO</p>
 
@@ -229,53 +242,46 @@ export default function Hero() {
           </span>
         </h1>
 
-        {/* The strip rides up under the headline so the two overlap slightly,
-            the way a contact sheet sits over a title card. */}
-        <div className="hero__strip" aria-label="Selected work">
-          {STRIP.slice(0, 2).map((p) => (
-            <figure className="hero__cell hero__fade" key={p.id}>
-              <MediaFrame
-                src={p.thumbnail}
-                label={p.category}
-                alt={`${p.name} — ${p.category}`}
-                ratio="9 / 16"
-                sizes="(max-width: 768px) 38vw, 12vw"
-                zoom
-              />
-            </figure>
-          ))}
+        {/* The strip rides up under the headline so the two overlap, the way
+            a contact sheet sits over a title card rather than politely
+            beneath it. */}
+        {/* The run is held inside a panel rather than let loose across the
+            window: a wide slab, bowed like a cylinder, that cuts the frames
+            at its own edges. See "THE BAND IS HELD" in components.css. */}
+        <div className="hero__band">
+          <div className="hero__strip" aria-label="Selected work">
+            {Array.from({ length: SLOTS }, (_, i) => {
+              /* However many stills are supplied, the band fills: it cycles
+                 them. There is no "middle" frame any more — every frame passes
+                 through the middle in its own time. */
+              const still = HERO_STRIP.length
+                ? HERO_STRIP[i % HERO_STRIP.length]
+                : null;
 
-          <figure className="hero__cell hero__cell--film">
-            <MediaFrame
-              src={HERO_MEDIA.image}
-              video={HERO_MEDIA.video}
-              videoMobile={HERO_MEDIA.videoMobile}
-              poster={HERO_MEDIA.poster}
-              label={HERO_MEDIA.label}
-              alt="Paranti Media showreel loop"
-              ratio="9 / 16"
-              sizes="(max-width: 768px) 56vw, 18vw"
-              priority
-              zoom
-            />
-            <figcaption className="hero__panelmeta mono">
-              <span>PARANTI IDENT / 001</span>
-              <span>THE STORY BEHIND THE SHOT.</span>
-            </figcaption>
-          </figure>
-
-          {STRIP.slice(2, 4).map((p) => (
-            <figure className="hero__cell hero__fade" key={p.id}>
-              <MediaFrame
-                src={p.thumbnail}
-                label={p.category}
-                alt={`${p.name} — ${p.category}`}
-                ratio="9 / 16"
-                sizes="(max-width: 768px) 38vw, 12vw"
-                zoom
-              />
-            </figure>
-          ))}
+              return (
+                <figure
+                  className="hero__cell"
+                  key={`slot-${i}`}
+                  style={{ "--i": i }}
+                >
+                  {still ? (
+                    <MediaFrame
+                      src={still.src}
+                      label={still.label}
+                      alt={still.alt || ""}
+                      ratio="4 / 5"
+                      sizes="(max-width: 900px) 40vw, 16vw"
+                      priority={i < 4}
+                      zoom
+                    />
+                  ) : (
+                    /* Waiting on the still: an empty plate, marked as one. */
+                    <span className="hero__plate" aria-hidden="true" />
+                  )}
+                </figure>
+              );
+            })}
+          </div>
         </div>
 
         <p className="hero__sub hero__fade">

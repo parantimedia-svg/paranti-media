@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Logo from "./Logo";
 import { CameraGlyph, PoleGlyph } from "./Figure";
 import { NAV_LINKS, SITE } from "@/data/site";
@@ -105,6 +106,11 @@ export default function Footer() {
 
         <div className="footer__bottom mono">
           <span>© {year} PARANTI MEDIA. ALL RIGHTS RESERVED.</span>
+          {/* A real route, so a real <Link> — the nav links above are
+              anchors on this page and go through scrollToHash instead. */}
+          <Link className="footer__legal" href="/agreement">
+            SERVICE AGREEMENT
+          </Link>
           <span>CREATE. CAPTURE. INSPIRE.</span>
         </div>
       </div>

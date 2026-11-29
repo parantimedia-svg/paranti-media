@@ -89,13 +89,12 @@ export default function Nav() {
               : window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          {/* The white mark while the bar is transparent over the dark hero
-              or the mobile menu is covering the screen; the ink mark once the
-              bar has a cream background of its own. */}
+          {/* The white mark throughout: the bar is transparent over the hero
+              and near-black once scrolled, so it never sits on cream. */}
           <Logo
             size={scrolled ? 60 : 74}
             priority
-            variant={open || !scrolled ? "cream" : "ink"}
+            variant="cream"
           />
         </a>
 

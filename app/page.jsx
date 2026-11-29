@@ -45,7 +45,22 @@ export default function Page() {
       {/* The cinematic atmosphere: dust and moving shadow behind the content,
           the travelling Paranti Light and lens effects over it. */}
       <Atmosphere />
-      <div className="grain" aria-hidden="true" />
+      {/* The grain used to be a full-screen layer here, over the top of the
+          page. It is part of the ground now — see "THE GROUND" in
+          components.css — so it falls on the page rather than on the
+          photographs and the buttons. */}
+      {/* The scrolling vine: the Mughal skin's page border, down both sides.
+          Renders nothing unless that skin is on — see app/mughal.css. */}
+      <span className="vine vine--l" aria-hidden="true" />
+      <span className="vine vine--r" aria-hidden="true" />
+      {/* Four corner marks just inside the glass — the camera's finder
+          bracketing the frame. See "THE VIEWFINDER" in components.css. */}
+      <div className="viewfinder" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       {/* The molten edge: three sides of the window, drawn by the scroll
           itself. No JavaScript — see "LAVA EDGE" in globals.css. The left
           edge is left to the monopod rail. */}

@@ -34,8 +34,12 @@
    blend mode needs, and the bar has to hold ink links legibly over the dark
    sections it passes. Cheaper to composite, too. */
 .nav.is-scrolled {
-  background: var(--cream);
-  box-shadow: 0 1px 0 var(--cream-line), 0 14px 34px rgba(16, 16, 16, 0.06);
+  /* The same near-black as the page, with a hairline under it: the site has
+     one ground now, so a cream slab crossing it would be the only light
+     surface left on the page. */
+  background: rgba(5, 5, 5, 0.92);
+  box-shadow: 0 1px 0 var(--ink-line);
+  color: var(--cream);
 }
 
 .nav.is-open {
@@ -541,8 +545,8 @@
   width: clamp(64px, 7vw, 96px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(246, 240, 232, 0.55);
-  background: rgba(16, 16, 16, 0.28);
+  border: 1px solid rgba(237, 237, 237, 0.55);
+  background: rgba(10, 10, 10, 0.28);
   backdrop-filter: blur(2px);
   transition: background-color 0.45s var(--ease-out),
     border-color 0.45s, transform 0.5s var(--ease-out);
@@ -655,7 +659,7 @@
       rgba(240, 100, 50, 0.42) 0%,
       transparent 62%
     ),
-    linear-gradient(180deg, rgba(246, 240, 232, 0.07), transparent 45%);
+    linear-gradient(180deg, rgba(237, 237, 237, 0.07), transparent 45%);
   opacity: 0;
   transition: opacity 0.6s var(--ease-out);
 }
@@ -1145,7 +1149,7 @@
   gap: 6px;
   padding: clamp(16px, 2vw, 26px);
   color: var(--cream);
-  background: linear-gradient(to top, rgba(16, 16, 16, 0.88), transparent);
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.88), transparent);
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
@@ -1179,8 +1183,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(246, 240, 232, 0.55);
-  background: rgba(16, 16, 16, 0.38);
+  border: 1px solid rgba(237, 237, 237, 0.55);
+  background: rgba(10, 10, 10, 0.38);
   transition: background-color 0.45s var(--ease-out),
     border-color 0.45s var(--ease-out), transform 0.45s var(--ease-out);
 }
@@ -1308,8 +1312,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  border: 1px solid rgba(246, 240, 232, 0.6);
-  background: rgba(16, 16, 16, 0.4);
+  border: 1px solid rgba(237, 237, 237, 0.6);
+  background: rgba(10, 10, 10, 0.4);
   transform: translate(-50%, -50%);
   transition: background-color 0.45s var(--ease-out),
     border-color 0.45s var(--ease-out), transform 0.45s var(--ease-out);
@@ -1855,7 +1859,7 @@
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-bottom-color: rgba(246, 240, 232, 0.35);
+  border-bottom-color: rgba(237, 237, 237, 0.35);
 }
 
 .field input:focus,
@@ -1925,7 +1929,7 @@
 .contact__wire {
   margin-top: clamp(22px, 2.6vw, 34px);
   padding: 14px 18px;
-  border: 1px dashed rgba(246, 240, 232, 0.24);
+  border: 1px dashed rgba(237, 237, 237, 0.24);
   opacity: 0.6;
   max-width: 74ch;
   line-height: 1.9;
@@ -2045,8 +2049,8 @@
   height: 7px;
   transform: translateX(-50%);
   border-radius: 0 0 4px 4px;
-  background: rgba(246, 240, 232, 0.4);
-  box-shadow: 0 2px 14px 2px rgba(246, 240, 232, 0.18);
+  background: rgba(237, 237, 237, 0.4);
+  box-shadow: 0 2px 14px 2px rgba(237, 237, 237, 0.18);
 }
 
 /* The cone. Clipped to a trapezoid so it has the hard sides of a real spot,
@@ -2064,8 +2068,8 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(246, 240, 232, 0.15) 0%,
-    rgba(246, 240, 232, 0.07) 55%,
+    rgba(237, 237, 237, 0.15) 0%,
+    rgba(237, 237, 237, 0.07) 55%,
     rgba(240, 100, 50, 0.06) 100%
   );
 }
@@ -2077,7 +2081,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(246, 240, 232, 0.55);
+  background: rgba(237, 237, 237, 0.55);
   opacity: 0;
 }
 .footer__beam i:nth-child(1) { left: 42%; animation-delay: 0s; }
@@ -2094,7 +2098,7 @@
   border-radius: 50%;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    rgba(246, 240, 232, 0.2) 0%,
+    rgba(237, 237, 237, 0.2) 0%,
     rgba(240, 100, 50, 0.08) 46%,
     transparent 72%
   );
@@ -2120,7 +2124,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(246, 240, 232, 0.34),
+    rgba(237, 237, 237, 0.34),
     transparent
   );
 }
@@ -2135,7 +2139,7 @@
   max-width: none;
   aspect-ratio: 116 / 434;
   transform: translateX(-50%);
-  color: rgba(246, 240, 232, 0.82);
+  color: rgba(237, 237, 237, 0.82);
   filter: blur(4px);
 }
 
@@ -2313,7 +2317,7 @@
   position: fixed;
   inset: 0;
   z-index: 9996;
-  background: rgba(16, 16, 16, 0.96);
+  background: rgba(10, 10, 10, 0.96);
   display: grid;
   place-items: center;
   padding: clamp(20px, 5vw, 70px);
@@ -2661,7 +2665,7 @@
      and the sticky stage below would stop sticking. The stage clips itself. */
   /* Lift the ordinary ink one step darker so the firelight has somewhere to
      fall from. */
-  background: #0c0c0c;
+  background: var(--ink);
 }
 
 /* Content rides above every environment layer. */
@@ -2711,13 +2715,22 @@
      approach; once inside, the dark and the aperture paint over it. */
   z-index: 0;
   opacity: calc(var(--enter) * 0.97);
+
+  /* This used to carry a near-opaque fill — #0c0c0c to #121212 — because the
+     page above it was cream and the descent's job was to take a lit world
+     into the dark. There is no lit world any more. The fill survived the
+     redesign as a fixed, full-screen sheet laid over the whole viewport for
+     the length of this section, which is why the contact section was the one
+     place the new ground, its texture and everything on top of it could not
+     be seen. It was also, at #121212, LIGHTER than the page it was covering.
+
+     Only the firelight is left. The dark is the page's own. */
   background: radial-gradient(
-      120% 80% at 50% 120%,
-      rgba(240, 100, 50, 0.16) 0%,
-      rgba(240, 100, 50, 0.05) 34%,
-      transparent 62%
-    ),
-    linear-gradient(180deg, #0c0c0c 0%, #121212 55%, #090909 100%);
+    120% 80% at 50% 120%,
+    rgba(240, 100, 50, 0.16) 0%,
+    rgba(240, 100, 50, 0.05) 34%,
+    transparent 62%
+  );
 }
 
 /* ---- the dark ---------------------------------------------------------- */
@@ -3710,17 +3723,17 @@
 
   background: radial-gradient(
       42% 62% at 26% 60%,
-      rgba(16, 16, 16, var(--cloud-alpha, 0.06)) 0%,
+      rgba(10, 10, 10, var(--cloud-alpha, 0.06)) 0%,
       transparent 72%
     ),
     radial-gradient(
       38% 72% at 52% 44%,
-      rgba(16, 16, 16, calc(var(--cloud-alpha, 0.06) * 1.15)) 0%,
+      rgba(10, 10, 10, calc(var(--cloud-alpha, 0.06) * 1.15)) 0%,
       transparent 74%
     ),
     radial-gradient(
       46% 56% at 76% 62%,
-      rgba(16, 16, 16, calc(var(--cloud-alpha, 0.06) * 0.85)) 0%,
+      rgba(10, 10, 10, calc(var(--cloud-alpha, 0.06) * 0.85)) 0%,
       transparent 72%
     );
 }
@@ -3828,12 +3841,12 @@
   inset: -12%;
   background: radial-gradient(
       54% 46% at 26% 18%,
-      rgba(16, 16, 16, 0.055) 0%,
+      rgba(10, 10, 10, 0.055) 0%,
       transparent 68%
     ),
     radial-gradient(
       46% 56% at 80% 72%,
-      rgba(16, 16, 16, 0.045) 0%,
+      rgba(10, 10, 10, 0.045) 0%,
       transparent 70%
     );
   transform: translate3d(
@@ -4139,8 +4152,8 @@
   height: 210%;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    rgba(246, 240, 232, 0.26) 0%,
-    rgba(246, 240, 232, 0.08) 38%,
+    rgba(237, 237, 237, 0.26) 0%,
+    rgba(237, 237, 237, 0.08) 38%,
     transparent 72%
   );
 }
@@ -4199,7 +4212,7 @@
 .signoff {
   position: fixed;
   inset: 0;
-  /* Under the grain (9999) and the cursor (9998), over everything else. */
+  /* Under the cursor (9998), over everything else. */
   z-index: 9997;
   pointer-events: none;
   display: grid;
@@ -4302,6 +4315,34 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
+
+  /* Every one of these layers is a box the width of the page. On the old
+     cream ground they were too faint to find their own edges; on one dark
+     ground a gradient that is still bright where its box ends draws a
+     straight line across the site at the section join — the break.
+
+     So each light layer is faded out at its own four edges. The light can
+     still fall anywhere inside the section, it simply can no longer arrive
+     at the boundary with anything left to show. Two masks, intersected:
+     one down the section, one across it. */
+  -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 16%,
+      #000 84%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 16%,
+      #000 84%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* Hero content must ride above the hero's own light.
@@ -4335,7 +4376,7 @@
     ),
     radial-gradient(
       70% 50% at 12% 96%,
-      rgba(16, 16, 16, 0.05) 0%,
+      rgba(10, 10, 10, 0.05) 0%,
       transparent 68%
     );
   opacity: calc(0.7 + var(--pm-glow, 0.5) * 0.3);
@@ -4347,7 +4388,7 @@
     exposure lifting and falling on the frame. */
 .showreel::before {
   background: radial-gradient(
-      60% 44% at 50% 0%,
+      60% 44% at 50% 24%,
       rgba(255, 164, 96, 0.07) 0%,
       rgba(240, 100, 50, 0.025) 42%,
       transparent 74%
@@ -4370,7 +4411,7 @@
     ),
     radial-gradient(
       50% 70% at calc(88% - var(--pm-leak, 0.4) * 40%) 74%,
-      rgba(16, 16, 16, 0.04) 0%,
+      rgba(10, 10, 10, 0.04) 0%,
       transparent 70%
     );
 }
@@ -4384,7 +4425,7 @@
     ),
     radial-gradient(
       54% 44% at 74% 88%,
-      rgba(16, 16, 16, 0.045) 0%,
+      rgba(10, 10, 10, 0.045) 0%,
       transparent 70%
     );
 }
@@ -4405,10 +4446,10 @@
 .trust::before {
   background: linear-gradient(
       180deg,
-      rgba(16, 16, 16, 0.05) 0%,
+      rgba(10, 10, 10, 0.05) 0%,
       transparent 32%,
       transparent 68%,
-      rgba(16, 16, 16, 0.05) 100%
+      rgba(10, 10, 10, 0.05) 100%
     ),
     radial-gradient(
       70% 50% at calc(var(--pm-leak, 0.4) * 100%) 50%,
@@ -4433,7 +4474,7 @@
     ),
     radial-gradient(
       60% 50% at 82% 76%,
-      rgba(246, 240, 232, 0.035) 0%,
+      rgba(237, 237, 237, 0.035) 0%,
       transparent 70%
     );
   /* Inset horizontally by more than the animation can travel. whyAir scales
@@ -4461,7 +4502,7 @@
     ),
     radial-gradient(
       58% 60% at 88% 70%,
-      rgba(246, 240, 232, 0.035) 0%,
+      rgba(237, 237, 237, 0.035) 0%,
       transparent 68%
     );
   /* --pm-drift reaches ±31px, so this plane travels ±44px. Inset by 6%
@@ -5119,4 +5160,894 @@
   .hero__cell--film {
     height: clamp(150px, 24svh, 260px);
   }
+}
+
+/* ---- the heat at the edges ---------------------------------------------- */
+/*  A wash of the brand orange down both sides of the opening, deepest against
+    the frame and gone before it reaches the type. It is what stops the black
+    reading as a flat backdrop: the film in the middle is lit, and the light
+    falls off towards the edges of the stage.
+
+    Static gradients on two elements — no animation, no blur, nothing per
+    frame. The left side carries more than the right, the way a single source
+    off to one side would actually fall.                                    */
+.hero__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(90px, 14vw, 280px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__edge--l {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(240, 100, 50, 0.3) 0%,
+    rgba(240, 100, 50, 0.1) 38%,
+    rgba(240, 100, 50, 0) 100%
+  );
+}
+
+.hero__edge--r {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(240, 100, 50, 0.16) 0%,
+    rgba(240, 100, 50, 0.05) 42%,
+    rgba(240, 100, 50, 0) 100%
+  );
+}
+
+/* ---- the band runs off both edges --------------------------------------- */
+/*  A contact sheet is a length of film, not a row of pictures placed in the
+    middle of a page: the outer frames are cut by the edge of the window, so
+    the run reads as continuing past it.                                    */
+.hero--reel {
+  overflow: hidden;
+}
+
+.hero__strip {
+  width: 100vw;
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%)
+    translate3d(calc(var(--hx, 0) * -10px), calc(var(--hy, 0) * -6px), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__strip {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- the band: size and placement ---------------------------------------- */
+/*  Measured off the reference: the frames are squarish rather than tall, they
+    sit immediately under the headline and overlap its baseline, the gaps
+    between them are hairlines, and the run is cut by both edges of the
+    window. The space opens up below the band, not around it.               */
+.hero__strip {
+  gap: clamp(4px, 0.5vw, 9px);
+  /* Up into the headline's baseline. */
+  margin-top: clamp(-54px, -3vw, -22px);
+  /* The air belongs under the film, before the line of copy. */
+  margin-bottom: clamp(18px, 3.4vh, 54px);
+  align-items: center;
+}
+
+.hero__cell,
+.hero__cell--film {
+  /* Equal heights, varied widths — a length of film, not a row of cards. */
+  height: clamp(168px, 30svh, 326px);
+  width: auto;
+  aspect-ratio: 4 / 5;
+}
+
+/* The widths vary the way frames on a contact sheet do, while every frame
+   keeps the same height. */
+.hero__cell:nth-child(odd) {
+  aspect-ratio: 5 / 6;
+}
+.hero__cell:nth-child(3n) {
+  aspect-ratio: 1 / 1;
+}
+
+/* The showreel still leads: wider than the stills either side of it. */
+.hero__cell--film {
+  aspect-ratio: 5 / 4;
+}
+
+.hero__cell .media,
+.hero__cell--film .media {
+  width: 100%;
+  height: 100%;
+}
+
+/* The copy sits well below the film, with the calls to action further down
+   again — the reference leaves the lower half of the frame almost empty. */
+.hero--reel .hero__sub {
+  margin-top: clamp(4px, 1.2vh, 18px);
+}
+.hero--reel .hero__actions {
+  margin-top: clamp(16px, 3vh, 44px);
+}
+
+@media (max-width: 900px) {
+  .hero__cell,
+  .hero__cell--film {
+    height: clamp(140px, 22svh, 220px);
+  }
+}
+
+/* ---- the band is curved -------------------------------------------------- */
+/*  In the reference the run of film is not a straight row: it bows. The
+    middle frame sits highest and squarest, and each frame out from there
+    drops a little, tilts a little and loses a little height — the look of a
+    strip of film wrapped round a cylinder and lit from the front.
+
+    Done with a transform per frame rather than a 3D scene: seven small
+    rotations cost the compositor nothing, where a perspective container would
+    put every frame on its own layer and re-raster them as they move.      */
+.hero__strip {
+  align-items: center;
+  /* Room for the outer frames to fall without clipping the band. */
+  padding-block: clamp(10px, 1.6vw, 26px);
+}
+
+.hero__cell {
+  transform-origin: center bottom;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* Out from the middle: lower, tilted, slightly shorter. */
+.hero__cell:nth-child(4) {
+  transform: translateY(0) rotate(0deg);
+}
+.hero__cell:nth-child(3),
+.hero__cell:nth-child(5) {
+  transform: translateY(clamp(6px, 0.8vw, 14px)) scale(0.97);
+}
+.hero__cell:nth-child(3) {
+  transform: translateY(clamp(6px, 0.8vw, 14px)) rotate(-1.1deg) scale(0.97);
+}
+.hero__cell:nth-child(5) {
+  transform: translateY(clamp(6px, 0.8vw, 14px)) rotate(1.1deg) scale(0.97);
+}
+.hero__cell:nth-child(2) {
+  transform: translateY(clamp(16px, 2.2vw, 36px)) rotate(-2.3deg) scale(0.93);
+}
+.hero__cell:nth-child(6) {
+  transform: translateY(clamp(16px, 2.2vw, 36px)) rotate(2.3deg) scale(0.93);
+}
+.hero__cell:nth-child(1) {
+  transform: translateY(clamp(30px, 4vw, 64px)) rotate(-3.6deg) scale(0.88);
+}
+.hero__cell:nth-child(7) {
+  transform: translateY(clamp(30px, 4vw, 64px)) rotate(3.6deg) scale(0.88);
+}
+
+/* An empty frame, while the still it will hold is still coming. */
+.hero__plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, var(--charcoal), #141414);
+  box-shadow: inset 0 0 0 1px var(--ink-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__cell {
+    transition: none;
+  }
+}
+
+/* The arc only reads as an arc if the frames either side of the middle are
+   the same size: varied widths on top of the ladder of rotations turned the
+   bow into a diagonal. One ratio for the stills, a wider one for the middle
+   frame, and the curve does the rest. */
+.hero__cell,
+.hero__cell:nth-child(odd),
+.hero__cell:nth-child(3n) {
+  aspect-ratio: 4 / 5;
+}
+.hero__cell--film {
+  aspect-ratio: 1 / 1;
+}
+
+/* Legible while the stills are still coming. Brought down a step with the
+   ground: against #050505 the old greys read as a row of light slabs rather
+   than as empty frames. */
+.hero__plate {
+  background: linear-gradient(160deg, #141414, #0d0d0d);
+  box-shadow: inset 0 0 0 1px rgba(237, 237, 237, 0.08);
+}
+
+/* The opening is centred on the window, not on the column: the section's left
+   padding carries the rail's width, so a band positioned at 50% of the
+   content box sat left of centre and the arc read as a diagonal. */
+.hero--reel {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Full bleed that does not depend on how wide the parent happens to be:
+   half a viewport back from the parent's centre line. The previous version
+   (margin-left: 50% with a counter-translate) measured its 50% against the
+   padded column, which put the middle frame 420px left of the window's
+   centre and tipped the whole arc into a diagonal. */
+.hero__strip {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  transform: translate3d(
+    calc(var(--hx, 0) * -10px),
+    calc(var(--hy, 0) * -6px),
+    0
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__strip {
+    transform: none;
+  }
+}
+
+/* ---- the wash fades out, it does not stop ------------------------------- */
+/*  The heat at the edges ran the full height of the opening and ended at its
+    bottom edge, which drew a line straight across the page — the break in the
+    middle of the screen. It now lives in the upper part of the frame, where
+    the headline and the film are, and is gone well before the section ends.
+
+    Masked rather than shortened: a gradient that fades to nothing has no
+    edge to see, where a shorter element would simply put the line higher. */
+.hero__edge {
+  bottom: auto;
+  height: 76%;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, 0.55) 68%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, 0.55) 68%,
+    transparent 100%
+  );
+}
+
+/* The opening carries no ground of its own now that the page has one, so
+   there is no join between it and what follows. */
+.hero--reel {
+  background: transparent;
+}
+
+/* ---- the band on a phone ------------------------------------------------- */
+/*  The band was a strip you scrolled sideways before it was a curve, and the
+    rules for that are still in the file: flex-start, a gutter of padding, and
+    a horizontal scroller. A curve that starts at the left edge of the screen
+    is not a curve, it is a slope — which is why the middle frame sat off to
+    the right on a phone.
+
+    The phone now gets the same run as the window does: centred on the screen,
+    the middle frame highest, the outer ones cut by both edges. Only smaller,
+    so about three frames are in view instead of two. */
+@media (max-width: 900px) {
+  .hero__strip {
+    justify-content: center;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-inline: 0;
+    margin-inline: 0;
+    /* Re-stated after margin-inline, which would otherwise undo the bleed. */
+    margin-left: -50vw;
+  }
+
+  .hero__cell {
+    /* Height drives the size; the widths come from the ratios. */
+    width: auto;
+    scroll-snap-align: none;
+  }
+
+  .hero__cell,
+  .hero__cell--film {
+    height: clamp(118px, 17svh, 176px);
+  }
+}
+
+/* ==========================================================================
+   THE SHUTTER
+   The reference site has one motion idea and repeats it everywhere: nothing
+   fades in, everything arrives through a set of vertical slats — the loading
+   screen, the photographs, the panels. It reads as a camera opening rather
+   than as a web page animating.
+
+   Ours is six bars of the page's own ground, laid across a frame and lifted
+   in sequence. Each bar carries a hairline of the brand orange on its lower
+   edge, so the opening throws a thread of heat up across the picture.
+
+   Cost: six solid bars moved by transform only. No blending, no masks, no
+   per-frame raster — the compositor moves them and nothing repaints.
+   ========================================================================== */
+.media__shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  pointer-events: none;
+}
+
+.media__shutter > span {
+  position: relative;
+  background: var(--ink);
+  /* Open: lifted clear of the frame. A hundredth over the full height so no
+     sliver of a bar is left sitting on the top edge at fractional scales. */
+  transform: translate3d(0, -101%, 0);
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: calc(var(--i, 0) * 52ms);
+}
+
+/* The leading edge, lit. */
+.media__shutter > span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--orange);
+  opacity: 0.5;
+}
+
+/* Shut — but only while something is still waiting to be revealed. */
+.reveal:not(.is-in) .media__shutter > span,
+.line-mask:not(.is-in) .media__shutter > span {
+  transform: none;
+}
+
+/* Motion off: no shutter at all. The reveal system already shows everything
+   at once in this mode, so a shutter would only be a bar that never lifts. */
+@media (prefers-reduced-motion: reduce) {
+  .media__shutter {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   THE GROUND
+   One texture, painted once, for the whole document.
+
+   The sections used to each paint their own ink. That is what made the
+   hero/showreel break possible, and it is also why a texture cannot live on
+   them: a repeating pattern restarts at the top-left of every element it is
+   given to, so eleven sections would mean eleven places where the stone
+   suddenly begins again. `background-attachment: fixed` would hide that, at
+   the cost of a full repaint on every scrolled frame.
+
+   So the ground belongs to <body> and nothing else: one surface the length
+   of the document, continuous by construction. The sections keep their light
+   layers and give up their fill.
+
+   The texture itself is a turbulence render rather than a photograph — the
+   same marbled stone, but seamless at any size, sharp at any pixel density,
+   and about a kilobyte of CSS instead of an image request. `opacity` on the
+   rect is what keeps it a whisper over the ink underneath; the filter runs
+   in sRGB so those numbers mean what they say.
+   ========================================================================== */
+:root {
+  --ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.16' numOctaves='6' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.1' intercept='-0.06'/%3E%3CfeFuncG type='linear' slope='1.1' intercept='-0.06'/%3E%3CfeFuncB type='linear' slope='1.1' intercept='-0.06'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23t)' opacity='0.085'/%3E%3C/svg%3E");
+
+  /* The film grain, the second layer of the same ground. Fine where the
+     stone is broad, and faint enough that it is felt rather than seen. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.1' intercept='-0.95'/%3E%3CfeFuncG type='linear' slope='3.1' intercept='-0.95'/%3E%3CfeFuncB type='linear' slope='3.1' intercept='-0.95'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+body {
+  background-color: var(--ink);
+  /* Grain over stone, both underneath every word and every photograph on
+     the page. */
+  background-image: var(--grain), var(--ground);
+  background-size: 300px 300px, 400px 400px;
+  background-repeat: repeat, repeat;
+}
+
+/* Every section is now a window onto that one ground. */
+.section,
+.on-ink,
+.story,
+.case,
+.hero,
+.hero--reel,
+.industries,
+.contact,
+.showreel {
+  background-color: transparent;
+}
+
+/* ---- the opening on a short screen -------------------------------------- */
+/*  A laptop is wide but not tall, and the opening has to say everything on
+    the first screen. The frames themselves are capped in "THE BAND RUNS"
+    below; this is the air around them. */
+@media (min-width: 901px) and (max-height: 900px) {
+  .hero__strip {
+    margin-bottom: clamp(14px, 2.2vh, 32px);
+  }
+}
+
+
+/* ==========================================================================
+   THE BAND IS HELD
+   In the reference the run of film is not loose on the page. It sits inside
+   a panel: a wide slab, inset from the window, bowed like a cylinder, and
+   the photographs are cut off by its edges rather than by the edge of the
+   browser. That panel is what makes the strip read as something the page is
+   looking at, instead of something passing behind it.
+
+   The bow is a border-radius with a horizontal radius of half the width:
+   the two corner curves meet in the middle, so the top edge becomes one
+   continuous arc peaking at the centre and the bottom edge its mirror. The
+   left and right ends keep a straight vertical edge, which is what gives it
+   a barrel rather than a lens.
+
+   The same radius clips the run, so the moment a frame wraps is hidden by
+   the panel and no longer depends on the length of the path alone.
+   ========================================================================== */
+.hero__band {
+  position: relative;
+  /* The stack is a centred column, and centring a flex item whose margin-box
+     has been pulled 46vw wide negative lands it 44px right of where the
+     arithmetic says. Opting out of the cross-axis centring is what makes the
+     half-a-viewport step below mean what it says. */
+  align-self: flex-start;
+  left: 50%;
+  width: 92vw;
+  margin-left: -46vw;
+  /* Up into the headline's baseline, as the strip used to be. */
+  margin-top: clamp(-54px, -3vw, -22px);
+  margin-bottom: clamp(18px, 3.4vh, 54px);
+  overflow: hidden;
+  border-radius: 50% / 14%;
+  /* A face, barely lighter than the ground: the slab catches a little of the
+     light the rest of the opening does not. */
+  background: linear-gradient(
+    180deg,
+    rgba(237, 237, 237, 0.05),
+    rgba(237, 237, 237, 0.012) 62%,
+    rgba(237, 237, 237, 0.03)
+  );
+}
+
+/* Inside the panel the strip is just a full-width stage. Its own full-bleed
+   — it used to be the thing that reached the window edges — is handed over
+   to the panel. */
+.hero__band .hero__strip {
+  left: auto;
+  width: 100%;
+  margin: 0;
+  transform: none;
+}
+
+/* The pointer parallax moves the panel now, so the whole slab drifts rather
+   than the film sliding about inside its own frame. */
+.hero__band {
+  transform: translate3d(
+    calc(var(--hx, 0) * -10px),
+    calc(var(--hy, 0) * -6px),
+    0
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__band {
+    transform: none;
+  }
+}
+
+/* A phone has no room to inset a panel and still show three frames. */
+@media (max-width: 900px) {
+  .hero__band {
+    width: 100vw;
+    margin-left: -50vw;
+    border-radius: 50% / 9%;
+  }
+}
+
+/* ==========================================================================
+   THE BAND IS A CYLINDER
+   Read off the reference properly this time.
+
+   What it is NOT: a fan. The frames are not different sizes and they are not
+   each tilted a little more than the last. That was the first attempt, and
+   it reads as a hand of cards.
+
+   What it is: every frame the same size, upright, evenly spaced — and the
+   whole run wrapped around the inside of a cylinder. The middle of the band
+   is the far wall, the ends come forward towards you, and the frames out at
+   the ends turn to face the centre. That is why, in the reference, the
+   outermost photographs are slightly the LARGEST and visibly angled while
+   the middle ones sit flat and square: they are nearer the camera, not
+   bigger.
+
+   Standing inside the cylinder rather than outside it is the whole trick,
+   and it is one line of transform:
+
+     translateZ(R) rotateY(a) translateZ(-R)
+
+   — move out to the axis, turn, come back in. The frame lands on the wall
+   at angle a, facing the axis. The band then turns by animating one more
+   rotateY on the stage, so the cylinder revolves and the frames ride round
+   it: continuous, seamless, and with no jump to hide, because there is no
+   end to the run. A cylinder has no end.
+
+   Frames on the far side face away and are dropped by backface-visibility,
+   so only the front half is ever drawn — which also keeps every frame well
+   behind the camera.
+   ========================================================================== */
+.hero__band {
+  /* The radius follows from the spacing: a chord of --step subtending one
+     segment of the circle. The perspective then follows from the radius, so
+     the whole thing scales with the window and keeps its proportions. */
+  --count: 32; /* === SLOTS in Hero.jsx */
+  --step: 15.5vw;
+  --seg: calc(360deg / var(--count));
+  --radius: calc(var(--step) / 2 / sin(180deg / var(--count)));
+  --persp: calc(var(--radius) * 3.5);
+  --cellgap: clamp(5px, 0.6vw, 11px);
+  --cellw: calc(var(--step) - var(--cellgap));
+  --cellh: min(26svh, calc(var(--cellw) * 1.25));
+  --run: 60s;
+
+  perspective: var(--persp);
+  perspective-origin: 50% 50%;
+}
+
+/* The stage is the cylinder. Its transform moves the origin out to the axis;
+   the animation turns it. */
+.hero__band .hero__strip {
+  position: relative;
+  left: auto;
+  width: 100%;
+  height: calc(var(--cellh) * 1.24);
+  margin: 0;
+  transform-style: preserve-3d;
+  animation: bandTurn var(--run) linear infinite;
+}
+
+@keyframes bandTurn {
+  from {
+    transform: translateZ(var(--radius)) rotateY(0deg);
+  }
+  to {
+    transform: translateZ(var(--radius)) rotateY(-360deg);
+  }
+}
+
+/* Each frame is a panel on the cylinder wall, all of them identical. */
+.hero__band .hero__cell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cellw);
+  height: var(--cellh);
+  margin-left: calc(var(--cellw) / -2);
+  margin-top: calc(var(--cellh) / -2);
+  opacity: 1;
+  transition: none;
+  animation: none;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--i, 0) * var(--seg))) translateZ(
+      calc(var(--radius) * -1)
+    );
+}
+
+.hero__band .hero__cell .media,
+.hero__band .hero__cell .hero__plate {
+  width: 100%;
+  height: 100%;
+}
+
+/* A phone sees a much narrower slice of the same wall, so the frames have to
+   take a bigger share of it or they arrive postage-stamp sized. A wider step
+   means a wider cylinder, so the slice in view is flatter — about three
+   frames, barely turned. That is the right answer on a phone anyway. */
+@media (max-width: 900px) {
+  .hero__band {
+    --step: 34vw;
+    --run: 44s;
+  }
+}
+
+/* A laptop is wide but not tall: the frames stop growing so the opening
+   still fits above the fold. */
+@media (min-width: 901px) and (max-height: 900px) {
+  .hero__band {
+    --cellh: min(21svh, calc(var(--cellw) * 1.25));
+  }
+}
+
+/* Motion off: the cylinder stops where it stands. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__band .hero__strip {
+    animation-duration: var(--run) !important;
+    animation-iteration-count: infinite !important;
+    animation-play-state: paused;
+  }
+}
+
+/* ==========================================================================
+   THE CLIENT WALL
+   Every one of these marks was drawn for a white sheet and supplied with its
+   white flood-filled to transparency, which was right while the page was
+   cream. On one near-black ground it means the dark half of the wall is
+   simply not there: black wordmarks on black, navy badges on black, pale
+   pink on black.
+
+   Nothing can be done to the files that would fix all of them at once — a
+   mark's colours are the client's, not ours. So each gets back the sheet it
+   was drawn on: a cream plate, sized by the logo inside it.
+
+   The plates also give the row a rhythm it did not have. Logos of wildly
+   different proportions floating on a dark field read as debris; the same
+   logos on identical plates read as a wall.
+   ========================================================================== */
+.trust__logo {
+  /* The height now comes from the logo plus its padding. */
+  height: auto;
+  padding: clamp(11px, 1.2vw, 17px) clamp(15px, 1.7vw, 26px);
+  background: var(--cream);
+  border-radius: 3px;
+  /* Sat on the dark rather than cut into it. */
+  box-shadow: 0 1px 0 rgba(237, 237, 237, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* A placeholder slot keeps the dashed outline — it is not a logo, and a cream
+   plate would announce a client that is not there yet. */
+.trust__logo:has(.trust__slot) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .trust__logo {
+    padding: clamp(8px, 2.4vw, 12px) clamp(11px, 3.2vw, 16px);
+  }
+}
+
+
+/* ---- the heat at the edges, deeper -------------------------------------- */
+/*  The wash was the brand orange at low alpha. Orange is a light colour: on
+    a #050505 ground, thinned to 0.3, it had nothing left to show — it read as
+    a faint warm smudge rather than as light falling off the stage.
+
+    The reference does it with a deep red, and that is the lesson: at the
+    edge of a dark frame you want a colour that is already dark, carried at
+    a high alpha, not a bright one carried at a low one. So the wash now runs
+    from a burnt red at the very edge through the brand orange as it comes
+    inboard — the heat cools towards the middle of the room rather than just
+    fading out.
+
+    Both sides carry it now. The old right-hand side was half the strength of
+    the left for no reason the composition asks for; the band is symmetrical,
+    so the light on it should be too.
+    ========================================================================= */
+.hero__edge {
+  width: clamp(110px, 17vw, 340px);
+}
+
+.hero__edge--l {
+  background: linear-gradient(
+    90deg,
+    rgba(122, 22, 8, 0.92) 0%,
+    rgba(146, 38, 14, 0.6) 22%,
+    rgba(176, 62, 24, 0.26) 48%,
+    rgba(240, 100, 50, 0.08) 74%,
+    rgba(240, 100, 50, 0) 100%
+  );
+}
+
+.hero__edge--r {
+  background: linear-gradient(
+    270deg,
+    rgba(122, 22, 8, 0.82) 0%,
+    rgba(146, 38, 14, 0.52) 22%,
+    rgba(176, 62, 24, 0.22) 48%,
+    rgba(240, 100, 50, 0.07) 74%,
+    rgba(240, 100, 50, 0) 100%
+  );
+}
+
+/* ==========================================================================
+   THE VIEWFINDER
+   Four corner marks standing just inside the glass, the way a camera's
+   finder brackets the frame. The reference carries them on every screen and
+   they are most of what makes it read as something being looked at through
+   a lens rather than a page being scrolled.
+
+   Fixed, so they hold the window rather than any one section; under the nav
+   and the cursor, over everything else; and desktop only — on a phone the
+   whole gutter is 20px and the marks would be sitting on the content.
+   ========================================================================== */
+.viewfinder {
+  position: fixed;
+  inset: clamp(14px, 1.5vw, 28px);
+  z-index: 97;
+  pointer-events: none;
+}
+
+.viewfinder span {
+  position: absolute;
+  width: clamp(22px, 2.1vw, 42px);
+  height: clamp(22px, 2.1vw, 42px);
+  border: 1px solid rgba(237, 237, 237, 0.26);
+}
+
+.viewfinder span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+.viewfinder span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+.viewfinder span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+.viewfinder span:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+@media (max-width: 900px) {
+  .viewfinder {
+    display: none;
+  }
+}
+
+/* ---- the wash is an even band, edge to edge ----------------------------- */
+/*  Two corrections, both read off the reference.
+
+    FULL HEIGHT. The wash used to run the top 76% of the opening and was
+    masked to nothing below that — a hangover from when it ended in a hard
+    line across the page and the fix was to fade it out. With the corner
+    marks now holding the window, that fade reads as the light giving up
+    before it reaches the bottom of the frame. In the reference the band is
+    the same from the top mark to the bottom one. So: no mask, no 76%, top
+    to bottom, even all the way down.
+
+    NARROWER. At 17vw it was a broad glow washing a third of the screen. The
+    reference is a band of about a sixteenth of the window hugging each edge
+    — thin and saturated rather than wide and thin. Both sides identical.
+    ========================================================================= */
+.hero__edge {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: clamp(58px, 6.4vw, 132px);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ==========================================================================
+   THE WORK COMES FORWARD
+   Each reel starts set back behind the page and tipped slightly away, swings
+   up to face you square-on as it reaches the middle of the window, then
+   settles back as it leaves. Scrolling the grid feels like walking past a
+   rack of screens rather than panning a flat wall.
+
+   TIED TO THE SCROLL, NOT TO A TRIGGER. `animation-timeline: view()` maps
+   the animation to the card's own travel through the viewport, so the depth
+   tracks the scroll exactly — forwards and backwards, at whatever speed the
+   reader moves. A JavaScript reveal could only fire it once, on the way in,
+   and scrolling back up would show nothing.
+
+   ON .work__card, NOT .work__item. The item carries .reveal, whose own
+   transform brings it up on first sight; putting a second transform on the
+   same element would mean the two fight over one property. The card is the
+   item's only child and has no transform of its own, so it is free.
+
+   The perspective lives inside the card's own transform rather than on the
+   grid. A `perspective` on the grid would only project its direct children
+   and would need preserve-3d threaded through the item to reach the card —
+   three elements changed to do what one function does here.
+   ========================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .work__card {
+      animation: workForward linear both;
+      animation-timeline: view();
+      /* Full travel: in at the bottom edge, out at the top. */
+      animation-range: cover 0% cover 100%;
+    }
+
+    @keyframes workForward {
+      0% {
+        transform: perspective(1100px) translate3d(0, 24px, -170px)
+          rotateX(6.5deg);
+        opacity: 0.62;
+      }
+      /* Square-on and nearest while it is the thing being looked at. The
+         pause between 44% and 56% is what stops the middle of the pass
+         feeling like a swing through rather than an arrival. */
+      44%,
+      56% {
+        transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: perspective(1100px) translate3d(0, -18px, -110px)
+          rotateX(-4.5deg);
+        opacity: 0.74;
+      }
+    }
+
+    /* A phone shows one card at a time and it fills the screen, so the same
+       swing reads as the whole page lurching. Depth only, no tilt. */
+    @media (max-width: 900px) {
+      @keyframes workForward {
+        0% {
+          transform: perspective(900px) translate3d(0, 14px, -70px);
+          opacity: 0.74;
+        }
+        44%,
+        56% {
+          transform: perspective(900px) translate3d(0, 0, 0);
+          opacity: 1;
+        }
+        100% {
+          transform: perspective(900px) translate3d(0, -10px, -50px);
+          opacity: 0.85;
+        }
+      }
+    }
+  }
+}
+
+/* ---- the reel cards are capped by the window's HEIGHT too ----------------
+   The reel layout sizes every card from the width of the row and lets the
+   aspect ratio decide the height — which is right, because the whole point
+   of it is that neither shape gets cropped. But width is only half the
+   window. On a wide, short laptop the sums ran away: at 937x797 the film
+   came out 806x453 and each Short 259x461, so one card was 86% of the width
+   and well over half the height. Scrolling the section meant meeting them
+   one screen at a time.
+
+   The fix caps the WIDTH, not the height — capping the height of a frame
+   whose ratio is fixed would either crop the picture or letterbox it. Work
+   back from a height budget through each ratio and you get the widest a
+   card may be before it grows taller than its share of the screen.
+
+   Phones are untouched: two 9:16 cards to a row are already narrower than
+   this cap, so the sum never binds there.
+   ========================================================================= */
+.work__grid.work__grid--reel {
+  /* The tallest any one card may stand. */
+  --reel-maxh: 46svh;
+}
+
+.work__grid--reel .work__item--film {
+  /* 16:9 — width is height x 16/9. */
+  max-width: calc(var(--reel-maxh) * 16 / 9);
+}
+
+.work__grid--reel .work__item--short {
+  /* 9:16 — width is height x 9/16. */
+  max-width: calc(var(--reel-maxh) * 9 / 16);
 }

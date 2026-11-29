@@ -1,0 +1,294 @@
+/* ==========================================================================
+   /agreement — a reading page
+
+   Built on the site's tokens and nothing else, so it follows whichever skin
+   is on without knowing either exists.
+
+   The one rule that shapes everything here: this is a document, not a
+   section of the home page. Contract type wants a narrow measure, a lot of
+   leading, and no motion whatsoever — so the display face carries the
+   headings only, and the body is set in the text face at a size people can
+   actually read a page of.
+   ========================================================================== */
+
+.agr {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--gutter);
+}
+
+/* ---- top bar ------------------------------------------------------------ */
+.agr__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(18px, 2.4vw, 34px);
+}
+
+.agr__home {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.agr__back {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  opacity: 0.68;
+  text-decoration: none;
+  transition: opacity 0.3s var(--ease-out);
+}
+.agr__back:hover {
+  opacity: 1;
+  color: var(--orange);
+}
+
+/* ---- the column --------------------------------------------------------- */
+/*  66 characters, which is where a line of prose stops being work to read.
+    The whole page hangs off this one measure. */
+.agr__main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 66ch;
+  margin-inline: auto;
+  padding-block: clamp(26px, 4vw, 64px) clamp(60px, 8vw, 120px);
+}
+
+.agr__title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(30px, 4.6vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin: clamp(10px, 1.4vw, 18px) 0 clamp(16px, 2vw, 26px);
+}
+
+.agr__standfirst {
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.62;
+  opacity: 0.74;
+  max-width: 54ch;
+}
+
+/* ---- contents ----------------------------------------------------------- */
+/*  Twenty-two clauses in five parts. Without this the page is a scroll; with
+    it, it is a reference. */
+.agr__toc {
+  margin: clamp(34px, 5vw, 64px) 0 clamp(20px, 3vw, 40px);
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--ink-line);
+  display: grid;
+  gap: clamp(18px, 2.4vw, 30px);
+}
+
+.agr__tocnum {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+
+.agr__toctitle {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(15px, 1.3vw, 19px);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+
+.agr__toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.agr__toc a {
+  display: grid;
+  grid-template-columns: 2.6ch 1fr;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--cream);
+  opacity: 0.72;
+  text-decoration: none;
+  transition: opacity 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+.agr__toc a:hover {
+  opacity: 1;
+  color: var(--orange);
+}
+
+.agr__tocn {
+  font-size: 11px;
+  opacity: 0.6;
+  text-align: right;
+}
+
+/* ---- parts and clauses -------------------------------------------------- */
+.agr__part {
+  margin-top: clamp(44px, 6vw, 86px);
+}
+
+.agr__parthead {
+  display: grid;
+  gap: 6px;
+  padding-bottom: clamp(12px, 1.4vw, 18px);
+  border-bottom: 1px solid var(--ink-line);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(20px, 2.2vw, 30px);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+
+.agr__partnum {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  text-transform: none;
+}
+
+.agr__clause {
+  margin-top: clamp(28px, 3.4vw, 46px);
+  /* An anchored jump should not land the heading under the top edge. */
+  scroll-margin-top: 28px;
+}
+
+.agr__clausehead {
+  display: grid;
+  grid-template-columns: 3.2ch 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(17px, 1.6vw, 23px);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  margin-bottom: clamp(10px, 1.2vw, 16px);
+}
+
+/* The clause's own number from the signed document. Out of sequence on the
+   page by design — see the note at the top of data/agreement.js. */
+.agr__n {
+  font-size: 12px;
+  color: var(--orange);
+  opacity: 0.9;
+}
+
+.agr__sub {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(14px, 1.15vw, 17px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.86;
+  margin: clamp(18px, 2vw, 26px) 0 8px;
+}
+
+.agr__p {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.68;
+  opacity: 0.84;
+  margin: 0 0 0.95em;
+}
+
+.agr__lead {
+  margin-bottom: 0.5em;
+}
+
+.agr__list {
+  list-style: none;
+  margin: 0 0 1em;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.agr__list li {
+  position: relative;
+  padding-left: 1.6em;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.6;
+  opacity: 0.84;
+}
+
+/* A marigold tick of a bullet, so a list of twelve reads as a list. */
+.agr__list li::before {
+  content: "";
+  position: absolute;
+  left: 0.25em;
+  top: 0.66em;
+  width: 6px;
+  height: 1px;
+  background: var(--orange);
+  opacity: 0.8;
+}
+
+/* ---- sign-off ----------------------------------------------------------- */
+.agr__sign {
+  margin-top: clamp(44px, 6vw, 86px);
+  padding-top: clamp(22px, 2.6vw, 34px);
+  border-top: 1px solid var(--ink-line);
+}
+
+.agr__regards {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  line-height: 1.9;
+  opacity: 0.6;
+  margin-top: clamp(16px, 2vw, 26px);
+}
+
+.agr__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: clamp(18px, 2.2vw, 30px);
+  border-top: 1px solid var(--ink-line);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  opacity: 0.5;
+}
+
+/* ---- print -------------------------------------------------------------- */
+/*  A contract gets printed. On paper the dark ground is a waste of ink and
+    the contents list is dead weight, so both go. */
+@media print {
+  .agr {
+    padding-inline: 0;
+  }
+  .agr__toc,
+  .agr__back,
+  .agr__foot {
+    display: none;
+  }
+  .agr__main {
+    max-width: none;
+    padding-block: 0;
+  }
+  .agr__p,
+  .agr__list li,
+  .agr__standfirst {
+    opacity: 1;
+  }
+  .agr__clause {
+    break-inside: avoid;
+  }
+}
+
+/* The one link to this page from the rest of the site. */
+.footer__legal {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: color 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+.footer__legal:hover {
+  color: var(--orange);
+  opacity: 1;
+}

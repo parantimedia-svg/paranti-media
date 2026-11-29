@@ -1,30 +1,40 @@
 /* ==========================================================================
    PARANTI MEDIA — GLOBAL STYLES
-   Brand: CREAM #f6f0e8 · INK #101010 · ORANGE #f06432
+   Brand: CREAM #ededed · INK #050505 · ORANGE #f06432
    Type:  Space Grotesk (display) · Inter (body/UI) · IBM Plex Mono (labels)
    ========================================================================== */
 
 /* --------------------------------------------------- 1. TOKENS ----------- */
 :root {
-  --cream: #f6f0e8;
-  --ink: #101010;
+  --cream: #ededed;
+  --ink: #050505;
   --orange: #f06432;
   /* The fourth colour of the palette: a step up from obsidian, for surfaces
      that need to separate from the background without becoming a border. */
   --charcoal: #242424;
 
   /* Derived tones — all sampled from the three brand colours only. */
-  --cream-deep: #e8e1d6;
-  --cream-line: rgba(16, 16, 16, 0.14);
-  --ink-line: rgba(246, 240, 232, 0.16);
-  --ink-soft: rgba(16, 16, 16, 0.55);
-  --cream-soft: rgba(246, 240, 232, 0.6);
+  --cream-deep: #d6d6d6;
+  --cream-line: rgba(10, 10, 10, 0.14);
+  --ink-line: rgba(237, 237, 237, 0.16);
+  --ink-soft: rgba(5, 5, 5, 0.55);
+  --cream-soft: rgba(237, 237, 237, 0.6);
   --orange-soft: rgba(240, 100, 50, 0.12);
 
+  /* The margin between the window and everything on the page. Measured off
+     the reference: its frame — logo, footer bar, the edge of every photo —
+     stands about a tenth of the window in from the glass, which is what
+     makes the site read as a print on a wall rather than as a page filling a
+     browser. Ours sat at a twentieth. Phones keep the narrow one: a tenth of
+     a phone is most of the screen. */
   --gutter: clamp(20px, 5vw, 88px);
   --rail: clamp(34px, 4vw, 62px);
   --maxw: 1680px;
-  --section-y: clamp(90px, 11vw, 190px);
+  /* The air above and below a section's content. Two of these stack at every
+     join, so this number is really half the gap between one section and the
+     next: at 11vw it put 316px of nothing between them on a laptop, which
+     read as the page having run out of things to say. */
+  --section-y: clamp(54px, 6.5vw, 118px);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
@@ -247,39 +257,16 @@ h3 {
 }
 
 /* --------------------------------------------------- 5. GRAIN ------------ */
-/*  Below the nav (z-index 100), not above it. A full-screen multiply layer
-    stacked over a fixed bar makes the browser re-blend that band on every
-    scrolled frame, and Chrome intermittently left half the nav unpainted —
-    the "glitch" in the closing section. The grain still covers all of the
-    page content; over a solid cream bar it was never visible anyway.        */
-.grain {
-  position: fixed;
-  /* Just enough overhang for the 2% steps of grainShift, and not a pixel
-     more. This layer is blended against everything underneath it, so its
-     cost is its area: at -10% it was 1.44 screens, at -3% it is 1.12, and
-     nothing about it is visible either way — the overhang only exists so the
-     texture never shows an edge as it shifts. On a full-page scroll that one
-     number took dropped frames from 20% to 8%. It was -50% once: a layer four
-     times the screen, blended over the whole page. */
-  inset: -3%;
-  z-index: 99;
-  pointer-events: none;
-  opacity: 0.42;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
-  will-change: transform;
-  animation: grainShift 6s steps(6) infinite;
-}
+/*  The film grain used to be a fixed, full-screen layer sitting at z-index 99
+    — above the sections, the photographs, the orange buttons, everything. On
+    a cream ground, multiplied, that was invisible enough to get away with;
+    on one dark ground it reads as a veil laid over the whole site, and the
+    work ends up looking like it was shot through dust.
 
-/* Phones and touch screens: no grain. A full-screen multiply blend over the
-   whole page is one of the most expensive things a phone can be asked to
-   composite on every scrolled frame, and at phone pixel density the texture
-   is barely visible anyway. */
-@media (max-width: 768px), (hover: none) {
-  .grain {
-    display: none;
-  }
-}
+    Grain belongs to the print, not to what is printed on it. It is now the
+    second layer of the body's own background, underneath every piece of
+    content on the page — see "THE GROUND" in components.css. No element, no
+    blend, no stacking order to get wrong.                                   */
 
 /* THE DESCENT (ContactWorld.jsx sets data-descent on <html>).
    A Chrome trace on a retina MacBook Air showed the closing section's
@@ -287,12 +274,10 @@ h3 {
    full-screen layer on the page, stacked and redrawn each frame — not
    JavaScript or layout. While the screen is solid ink from edge to edge,
    the layers beneath the sections cannot be seen, so they are not drawn.
-   Once only the dark remains, neither is the grain: multiplied over
-   near-black it changes nothing the eye can find. Nothing visible changes;
-   the GPU simply stops drawing what was already hidden. */
+   The grain is not in this list any more: it is part of the ground now, so
+   there is no layer here to hide or to pause. */
 html[data-descent] .birds,
-html[data-descent] .atmos--back,
-html[data-descent="inside"] .grain {
+html[data-descent] .atmos--back {
   visibility: hidden;
   animation-play-state: paused;
 }
@@ -319,16 +304,6 @@ html[data-descent="inside"] .atmos__light--warm {
 [data-offscreen="true"] *::before,
 [data-offscreen="true"] *::after {
   animation-play-state: paused !important;
-}
-
-@keyframes grainShift {
-  0% { transform: translate3d(0, 0, 0); }
-  16% { transform: translate3d(-2%, 1%, 0); }
-  33% { transform: translate3d(1%, -2%, 0); }
-  50% { transform: translate3d(-1%, 2%, 0); }
-  66% { transform: translate3d(2%, 1%, 0); }
-  83% { transform: translate3d(-2%, -1%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
 }
 
 /* --------------------------------------------------- 6. BUTTONS ---------- */
@@ -427,9 +402,9 @@ html[data-descent="inside"] .atmos__light--warm {
 }
 
 /* --------------------------------------------------- 7. LOGO PLATE ------- */
-/*  The supplied parantii.png has a baked-in warm-cream background (#f6f0e8).
+/*  The supplied parantii.png has a baked-in warm-cream background (#ededed).
     `mix-blend-mode: darken` over a brand-cream plate makes that background
-    resolve to exactly #f6f0e8 while leaving the ink figure and the orange
+    resolve to exactly #ededed while leaving the ink figure and the orange
     "A"s untouched. The image file itself is never modified, recoloured or
     redrawn — this is purely a compositing trick.                             */
 .logo-plate {
@@ -490,7 +465,7 @@ html[data-descent="inside"] .atmos__light--warm {
   background-image:
     repeating-linear-gradient(
       135deg,
-      rgba(246, 240, 232, 0.045) 0 2px,
+      rgba(237, 237, 237, 0.045) 0 2px,
       transparent 2px 9px
     );
   display: flex;
@@ -545,7 +520,7 @@ html[data-descent="inside"] .atmos__light--warm {
 .ph__brackets {
   position: absolute;
   inset: 14px;
-  border: 1px solid rgba(246, 240, 232, 0.18);
+  border: 1px solid rgba(237, 237, 237, 0.18);
   clip-path: polygon(
     0 0, 26px 0, 26px 1px, 1px 1px, 1px 26px, 0 26px,
     0 100%, 26px 100%, 26px calc(100% - 1px), 1px calc(100% - 1px), 1px calc(100% - 26px), 0 calc(100% - 26px),
@@ -933,10 +908,6 @@ html[data-descent="inside"] .atmos__light--warm {
     scroll-behavior: auto !important;
   }
 
-  .grain {
-    animation: none;
-  }
-
   .reveal {
     opacity: 1 !important;
     transform: none !important;
@@ -1229,5 +1200,124 @@ html[data-descent="inside"] .atmos__light--warm {
         opacity: 0;
       }
     }
+  }
+}
+
+/* ==========================================================================
+   ONE GROUND
+   --------------------------------------------------------------------------
+   The whole site sits on the same near-black as the reference. It used to
+   alternate: cream sections with ink type, ink sections with cream type, and
+   the join between them was the rhythm of the page. Now the ground never
+   changes, and the rhythm comes from the work and the type instead.
+
+   The tokens keep their names — --cream is still the light one, --ink still
+   the dark one — they have simply swapped roles as ground and figure.
+   ========================================================================== */
+body {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+/* Sections that painted their own light ground. */
+.story,
+.case {
+  background: var(--ink);
+}
+
+/* Type that was set in ink because it sat on cream. */
+.label,
+.lead,
+.rail {
+  color: var(--cream);
+}
+.on-ink .label,
+.on-ink .lead {
+  color: var(--cream);
+}
+
+/* The bar, once it has scrolled: the same black as the page with a hairline
+   under it, rather than a cream slab crossing a dark site. */
+.nav.is-scrolled {
+  background: rgba(5, 5, 5, 0.92);
+  box-shadow: 0 1px 0 var(--ink-line);
+  color: var(--cream);
+}
+.nav.is-scrolled .nav__links a,
+.nav.is-scrolled .nav__cta {
+  color: var(--cream);
+}
+.nav.is-scrolled .nav__cta {
+  border-color: var(--ink-line);
+}
+.nav.is-scrolled .nav__burger span {
+  background: var(--cream);
+}
+
+/* ==========================================================================
+   THE BLOOM
+   Type on the reference site is not drawn flat on the black: it carries a
+   faint halo, the way bright type does on a screen photographed in a dark
+   room. It is what stops white-on-black reading as a stark office document.
+
+   Three strengths, scaled to how loud the type is. Nothing here is a hard
+   shadow — the offsets are all zero, so this only ever adds light around a
+   glyph, never a second copy of it below and to the right.
+   ========================================================================== */
+:root {
+  /* Body copy, labels, navigation: barely there. */
+  --bloom: 0 0 16px rgba(237, 237, 237, 0.13);
+  /* Headlines: the light actually spreads. */
+  --bloom-lg: 0 0 10px rgba(237, 237, 237, 0.2),
+    0 0 36px rgba(237, 237, 237, 0.13);
+  /* The accent carries its own colour into the halo. */
+  --bloom-accent: 0 0 12px rgba(240, 100, 50, 0.38),
+    0 0 42px rgba(240, 100, 50, 0.2);
+}
+
+body {
+  text-shadow: var(--bloom);
+}
+
+h1,
+h2,
+h3,
+.display,
+.h-section,
+.h-lg,
+.hero__title,
+.showreel__title {
+  text-shadow: var(--bloom-lg);
+}
+
+.accent,
+.hero__title em,
+.h-section em {
+  text-shadow: var(--bloom-accent);
+}
+
+/* A cream halo on a solid orange slab only muddies the label. */
+.btn--solid,
+.btn--solid * {
+  text-shadow: none;
+}
+
+/* A line mask clips to its own box, which would cut the halo off square
+   above and below every headline line. `clip` with a margin lets the light
+   past while still holding back the line itself, which waits a full line
+   height away — well beyond this. */
+.line-mask {
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0.3em;
+}
+
+/* ---- the frame stands further off the glass ----------------------------- */
+/*  See --gutter above. A tenth of the window on anything wide enough to
+    spare it; phones and small tablets keep the narrow margin, where the same
+    proportion would eat the content. */
+@media (min-width: 1024px) {
+  :root {
+    --gutter: clamp(88px, 10vw, 190px);
   }
 }

@@ -176,6 +176,30 @@ function FrameVideo({
   );
 }
 
+/* ==========================================================================
+   THE SHUTTER
+   Six bars of the page's own ground laid across the frame, which lift in
+   sequence the moment the frame's reveal fires — the picture opens the way a
+   shutter opens rather than fading up.
+
+   Driven entirely by the `.reveal` / `.is-in` pair the rest of the site
+   already uses, and from the closed side: the bars sit *open* by default, and
+   are only held shut while an un-revealed `.reveal` is an ancestor. A frame
+   that sits outside the reveal system therefore shows its picture normally
+   instead of staying behind a shutter that nothing will ever lift.
+   ========================================================================== */
+const SHUTTER_BARS = 6;
+
+function Shutter() {
+  return (
+    <span className="media__shutter" aria-hidden="true">
+      {Array.from({ length: SHUTTER_BARS }, (_, i) => (
+        <span key={i} style={{ "--i": i }} />
+      ))}
+    </span>
+  );
+}
+
 export default function MediaFrame({
   src = null,
   video = null,
@@ -213,6 +237,7 @@ export default function MediaFrame({
           fit={fit}
           position={position}
         />
+        <Shutter />
       </div>
     );
   }
@@ -231,6 +256,7 @@ export default function MediaFrame({
           priority={priority}
           style={{ objectFit: fit, objectPosition: position }}
         />
+        <Shutter />
       </div>
     );
   }
@@ -244,6 +270,7 @@ export default function MediaFrame({
           {hint && IS_DEV && <span className="ph__hint">{hint}</span>}
         </div>
       </div>
+      <Shutter />
     </div>
   );
 }

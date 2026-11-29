@@ -288,6 +288,42 @@ export const SHOWREEL = {
 /* --------------------------------------------------------------------------
    HERO MEDIA — one still or short muted loop. Leave null for the placeholder.
    -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   THE HERO BAND — the wheel
+   The run of frames under the headline is a cylinder of 32 panels turning
+   slowly on a vertical axis; about six of them are in view at once and the
+   rest are round the back.
+
+   Drop the stills into public/media/hero/ and list them here, in the order
+   they should come past:
+
+     { src: "/media/hero/01.jpg", alt: "What the frame shows" },
+
+   HOW MANY: any number. The list is cycled to fill all 32 panels, so six
+   stills repeat five times around the wheel and nobody sees the seam — the
+   repeat is always on the far side. Twelve or more and a viewer is unlikely
+   to notice a repeat at all.
+
+   SHAPE: the panels are 4:5 portrait and the image is cropped to fill, so
+   send portrait crops or expect the sides of a landscape shot to be lost.
+
+   Left empty, the band renders as empty plates and keeps its shape, which is
+   what it is doing now.
+   -------------------------------------------------------------------------- */
+export const HERO_STRIP = [
+  { src: "/media/hero/01-office.jpg", alt: "A man lights a cigarette at his desk" },
+  { src: "/media/hero/02-porch.jpg", alt: "Two people talking on a porch, facing each other" },
+  { src: "/media/hero/03-window.jpg", alt: "A man's hand pressed to a car window at night" },
+  { src: "/media/hero/04-night.jpg", alt: "A man working over a table, lit from the side at night" },
+  { src: "/media/hero/05-leaf.jpg", alt: "Spices laid out in rows on a banana leaf" },
+  { src: "/media/hero/06-dal.jpg", alt: "Dal falling from an open hand" },
+  { src: "/media/hero/07-turmeric.jpg", alt: "Hands washing turmeric root in a steel bowl" },
+  { src: "/media/hero/08-road.jpg", alt: "A rider stopped on a village road at dusk" },
+  { src: "/media/hero/09-sofa.jpg", alt: "A man smoking on a sofa in a dim room" },
+  { src: "/media/hero/10-portrait.jpg", alt: "Close portrait of a man in a red shirt" },
+];
+
 export const HERO_MEDIA = {
   image: null, // optional still; the video below takes precedence
   /* The vertical 1080x1920 cut, used at every width. The hero frame is 9:16 to

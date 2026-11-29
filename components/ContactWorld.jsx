@@ -367,7 +367,7 @@ export default function ContactWorld() {
           ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx2d.fillStyle = p.warm
             ? `rgba(240, 100, 50, ${a})`
-            : `rgba(246, 240, 232, ${a * 0.7})`;
+            : `rgba(237, 237, 237, ${a * 0.7})`;
           ctx2d.fill();
           /* One pixel of slack around the circle for the antialiased edge. */
           const pad = p.r + 1.5;

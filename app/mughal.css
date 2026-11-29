@@ -1,0 +1,274 @@
+/* ==========================================================================
+   MUGHAL FLORAL — a heritage skin for the whole site
+   Built from paranti-mughal.pdf. Every colour below is one of the eight the
+   deck names; nothing is invented.
+
+   It is a SKIN, not a rewrite. Everything here hangs off one attribute on
+   <html>, so the cinematic site is untouched and the two can be compared
+   side by side:
+
+       localhost:3000            the cinematic site
+       localhost:3000/?mughal    the same site in Mughal Floral
+
+   That is deliberate. A re-skin of eleven sections is a decision worth
+   seeing before it is worth committing to, and this way nothing has to be
+   undone if the answer is no.
+
+   The deck's own four rules are what shape the choices here:
+
+     "Crimson + ONE metal."      Gold carries the accents; ivory carries the
+                                 type. Neither is ever loud at the same time.
+     "One motif as hero."        The tree of life leads, in the opening. The
+                                 vine and the rosette are trim only.
+     "Give it space."            The millefleur fill is held at a whisper —
+                                 the empty crimson is what makes it elegant
+                                 rather than busy.
+     "Pair with a clean font."   Space Grotesk stays exactly as it is.
+   ========================================================================== */
+
+html[data-mughal] {
+  /* ---- the deck's palette, straight across -------------------------------
+     Our three ground tokens already drive the entire site, so re-pointing
+     them is most of the skin: --ink is every ground, --cream is every piece
+     of type, --orange is every accent. */
+  --ink: #4a0e12; /* Deep Maroon — the ground */
+  --cream: #e8dcc0; /* Ivory Bloom — the type */
+  --orange: #c99a4e; /* Marigold Gold — the accent */
+
+  --crimson: #7a0c18; /* Carpet Crimson — the field */
+  --sage: #6e8060;
+  --teal: #3c5a5a;
+  --rose: #b44a52;
+  --charcoal: #1c1410;
+
+  /* Hairlines and scrims follow the metal, not the old cream. */
+  --ink-line: rgba(201, 154, 78, 0.3);
+  --cream-line: rgba(28, 20, 16, 0.18);
+  --ink-soft: rgba(74, 14, 18, 0.6);
+  --cream-soft: rgba(232, 220, 192, 0.62);
+  --orange-soft: rgba(201, 154, 78, 0.14);
+}
+
+/* ---- the ground: crimson field, millefleur over it -----------------------
+   The cinematic site's ground is a stone texture over near-black. Here it is
+   the deck's "Millefleur Spray — dense scattered blossoms filling the field.
+   Great for rich background fills behind lighter cards."
+
+   Drawn rather than photographed: a four-bloom tile that repeats seamlessly,
+   in gold at a whisper over a crimson-to-maroon field. At 0.07 it is felt
+   rather than read, which is the "give it space" rule — the old carpets are
+   dense, a screen at that density is unreadable. */
+html[data-mughal] body {
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23C99A4E' stroke-width='1.1' stroke-linecap='round' opacity='0.085'%3E%3Cg transform='translate(65 65)'%3E%3Cpath d='M0-13C5-7 5 7 0 13C-5 7-5-7 0-13Z'/%3E%3Cpath d='M-13 0C-7-5 7-5 13 0C7 5-7 5-13 0Z'/%3E%3Cpath d='M-9-9C-4-10 10 4 9 9C4 10-10-4-9-9Z'/%3E%3Cpath d='M9-9C10-4-4 10-9 9C-10 4 4-10 9-9Z'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3C/g%3E%3Cg transform='translate(195 195)'%3E%3Cpath d='M0-13C5-7 5 7 0 13C-5 7-5-7 0-13Z'/%3E%3Cpath d='M-13 0C-7-5 7-5 13 0C7 5-7 5-13 0Z'/%3E%3Cpath d='M-9-9C-4-10 10 4 9 9C4 10-10-4-9-9Z'/%3E%3Cpath d='M9-9C10-4-4 10-9 9C-10 4 4-10 9-9Z'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3C/g%3E%3Cg transform='translate(195 65)'%3E%3Cpath d='M0-7C3-4 3 4 0 7C-3 4-3-4 0-7Z'/%3E%3Cpath d='M-7 0C-4-3 4-3 7 0C4 3-4 3-7 0Z'/%3E%3C/g%3E%3Cg transform='translate(65 195)'%3E%3Cpath d='M0-7C3-4 3 4 0 7C-3 4-3-4 0-7Z'/%3E%3Cpath d='M-7 0C-4-3 4-3 7 0C4 3-4 3-7 0Z'/%3E%3C/g%3E%3Cpath d='M65 65C105 85 155 45 195 65M195 65C215 105 175 155 195 195M195 195C155 215 105 175 65 195M65 195C45 155 85 105 65 65' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(
+      120% 90% at 50% 0%,
+      var(--crimson) 0%,
+      #5f0f15 44%,
+      var(--ink) 100%
+    );
+  background-size: 260px 260px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-attachment: scroll, fixed;
+}
+
+/* The millefleur is the ground's own; the stone texture does not belong here.
+   (`--ground` and `--grain` are the cinematic skin's two texture layers.) */
+html[data-mughal] body {
+  --ground: none;
+  --grain: none;
+}
+
+/* ---- the metal is a hairline, never a slab ------------------------------
+   "Crimson + one metal" — so gold does edges, rules and small type, and the
+   solid gold button is the one place it fills. */
+html[data-mughal] .btn--solid {
+  background: var(--orange);
+  color: var(--charcoal);
+  border-color: var(--orange);
+}
+
+html[data-mughal] .btn:not(.btn--solid) {
+  border-color: rgba(201, 154, 78, 0.45);
+  color: var(--cream);
+}
+html[data-mughal] .btn:not(.btn--solid):hover {
+  border-color: var(--orange);
+  background: rgba(201, 154, 78, 0.1);
+}
+
+/* ---- scrolling vine border ----------------------------------------------
+   The deck: "Continuous floral vine running the edge. Use as page borders,
+   dividers and footer trim." It takes over from the cinematic skin's molten
+   edge and its red side wash — both of which are the same idea in a
+   different language, and all three at once would be three borders.
+
+   Fixed down both sides of the window, under the nav, over the sections. */
+html[data-mughal] .lava,
+html[data-mughal] .hero__edge {
+  display: none;
+}
+
+html[data-mughal] .vine {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: clamp(26px, 2.6vw, 54px);
+  z-index: 96;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='150' viewBox='0 0 54 150'%3E%3Cg fill='none' stroke='%23C99A4E' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M27 0C14 24 40 48 27 75C14 102 40 126 27 150'/%3E%3Cpath d='M27 18C18 14 14 6 16 0'/%3E%3Cpath d='M27 38C36 34 40 26 38 20'/%3E%3Cpath d='M27 93C18 89 14 81 16 75'/%3E%3Cpath d='M27 113C36 109 40 101 38 95'/%3E%3Cg transform='translate(27 75)'%3E%3Cpath d='M0-9C4-5 4 5 0 9C-4 5-4-5 0-9Z'/%3E%3Cpath d='M-9 0C-5-4 5-4 9 0C5 4-5 4-9 0Z'/%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3C/g%3E%3Cg transform='translate(27 0)'%3E%3Cpath d='M0-6C3-3 3 3 0 6C-3 3-3-3 0-6Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  opacity: 0.5;
+}
+
+html[data-mughal] .vine--l {
+  left: clamp(5px, 0.5vw, 11px);
+}
+html[data-mughal] .vine--r {
+  right: clamp(5px, 0.5vw, 11px);
+  transform: scaleX(-1);
+}
+
+/* The vine is the page border, so the corner marks step back to being the
+   rosettes at its ends rather than a second frame competing with it. */
+html[data-mughal] .viewfinder span {
+  border-color: rgba(201, 154, 78, 0.5);
+}
+
+/* Narrow screens have no margin to give a border. */
+@media (max-width: 900px) {
+  html[data-mughal] .vine {
+    display: none;
+  }
+}
+
+/* ---- sections sit on the field ------------------------------------------
+   Panels lift towards Carpet Crimson so there is a field inside the maroon
+   rather than one flat red, which is how the carpets are built. */
+html[data-mughal] .hero__band {
+  background: linear-gradient(
+    180deg,
+    rgba(122, 12, 24, 0.55),
+    rgba(122, 12, 24, 0.18) 62%,
+    rgba(122, 12, 24, 0.4)
+  );
+  box-shadow: inset 0 0 0 1px rgba(201, 154, 78, 0.16);
+}
+
+html[data-mughal] .hero__plate {
+  background: linear-gradient(160deg, #6c0f1a, #450c11);
+  box-shadow: inset 0 0 0 1px rgba(201, 154, 78, 0.22);
+}
+
+html[data-mughal] .media {
+  background: var(--crimson);
+}
+
+/* The section light layers were a warm lamp on black. On crimson they read
+   as a stain, so they go gold and very quiet. */
+html[data-mughal] .section::before,
+html[data-mughal] .hero::before,
+html[data-mughal] .industries::before {
+  background-image: radial-gradient(
+    60% 50% at 50% 26%,
+    rgba(201, 154, 78, 0.07) 0%,
+    transparent 72%
+  );
+}
+
+/* ---- rosette dividers ---------------------------------------------------
+   "Repeating medallions in the border band. Works as section separators."
+   One medallion on a gold rule, under each section label. */
+html[data-mughal] .label {
+  color: var(--orange);
+}
+
+html[data-mughal] .rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 154, 78, 0.4) 20%,
+    rgba(201, 154, 78, 0.4) 80%,
+    transparent
+  );
+}
+
+/* ---- the client wall ----------------------------------------------------
+   The plates were cream on black. Ivory on crimson is the same idea in this
+   language, and the logos still read. */
+html[data-mughal] .trust__logo {
+  background: #f1e8d4;
+  box-shadow: 0 1px 0 rgba(201, 154, 78, 0.3), 0 10px 26px rgba(28, 8, 10, 0.5);
+}
+
+/* ---- the accent in type -------------------------------------------------
+   Gold on crimson at headline size is the one place the metal is allowed to
+   be loud, because the deck's hero motif is gold on crimson. */
+html[data-mughal] .accent,
+html[data-mughal] .hero__title em {
+  color: var(--orange);
+  text-shadow: 0 0 14px rgba(201, 154, 78, 0.35),
+    0 0 44px rgba(201, 154, 78, 0.18);
+}
+
+html[data-mughal] body {
+  text-shadow: 0 0 16px rgba(232, 220, 192, 0.1);
+}
+
+/* The vine elements are always in the markup; without the skin they are
+   nothing at all. */
+.vine {
+  display: none;
+}
+
+/* ---- the last of the old ground ----------------------------------------
+   Three places painted a dark neutral as a literal hex rather than through
+   a token, so re-pointing --ink could not reach them and they stayed the
+   colour of the skin that is gone: a brown-black behind the services
+   frames, a near-black floor under the descent, and a near-black sign-off
+   veil. On crimson each read as a hole in the page.
+
+   Everything else that looked like a candidate was left alone on purpose:
+   the video modal's #000 is letterboxing and should stay black, the warm
+   #fff4df exposure flash is a 1% tint that works on any ground, and the
+   rgba(10,10,10,…) washes are scrims over photographs, not grounds.
+   ========================================================================= */
+html[data-mughal] .sheet__frame {
+  background: radial-gradient(130% 100% at 25% 12%, #6c0f1a 0%, #400b10 72%);
+}
+
+html[data-mughal] .cworld__floor {
+  background: linear-gradient(180deg, transparent 0%, #35090d 82%);
+}
+
+html[data-mughal] .signoff {
+  background: var(--ink);
+}
+
+/* ---- the black bar across the top -------------------------------------
+   The scrolled navigation bar was rgba(5,5,5,0.92) — the near-black of the
+   skin that is gone. Eighty-six pixels of it, fixed to the top of a crimson
+   page, with the headline passing underneath and going dark as it went.
+
+   Missed in the earlier sweep because that one searched for hex colours and
+   this is an rgba(). Three more were hiding behind the same blind spot: the
+   video modal's backdrop and the sign-off's reduced-motion variant, both
+   full-screen, and the modal in particular would have opened a black hole
+   over the whole site.
+
+   Deep Maroon at the same alpha, so the bar is still the page's own ground
+   seen through glass, and the hairline under it is marigold.
+   ========================================================================= */
+html[data-mughal] .nav.is-scrolled {
+  background: rgba(74, 14, 18, 0.93);
+  box-shadow: 0 1px 0 rgba(201, 154, 78, 0.35);
+}
+
+html[data-mughal] .vmodal {
+  background: rgba(45, 8, 11, 0.96);
+}
+
+html[data-mughal] .signoff[data-still="true"] {
+  background: rgba(45, 8, 11, 0.96);
+}

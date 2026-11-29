@@ -109,9 +109,9 @@ export default function Atmosphere() {
         SPRITE / 2, SPRITE / 2, 0,
         SPRITE / 2, SPRITE / 2, SPRITE / 2
       );
-      g.addColorStop(0, "rgba(16, 16, 16, 1)");
-      g.addColorStop(0.35, "rgba(16, 16, 16, 0.55)");
-      g.addColorStop(1, "rgba(16, 16, 16, 0)");
+      g.addColorStop(0, "rgba(10, 10, 10, 1)");
+      g.addColorStop(0.35, "rgba(10, 10, 10, 0.55)");
+      g.addColorStop(1, "rgba(10, 10, 10, 0)");
       sc.fillStyle = g;
       sc.fillRect(0, 0, SPRITE, SPRITE);
       return s;
