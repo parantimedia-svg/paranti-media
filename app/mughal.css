@@ -31,11 +31,21 @@ html[data-mughal] {
      Our three ground tokens already drive the entire site, so re-pointing
      them is most of the skin: --ink is every ground, --cream is every piece
      of type, --orange is every accent. */
-  --ink: #4a0e12; /* Deep Maroon — the ground */
+  /* The deck names Carpet Crimson #7A0C18 as the BG and Deep Maroon #4A0E12
+     as the SHADOW, and that is the right way round: the field is crimson,
+     the maroon is for what sits back from it. This had them swapped — the
+     ground was the shadow colour, which is why the page read as near-black.
+
+     #70101a rather than the deck's exact #7A0C18 for one reason: marigold
+     labels on #7A0C18 measure 4.34:1, just under the 4.5:1 that small text
+     needs. Four percent darker puts them at 4.62:1 and is indistinguishable
+     by eye. Ivory body copy is 8.7:1 either way. */
+  --ink: #70101a; /* the field */
+  --maroon: #4a0e12; /* Deep Maroon — for what sits back from it */
   --cream: #e8dcc0; /* Ivory Bloom — the type */
   --orange: #c99a4e; /* Marigold Gold — the accent */
 
-  --crimson: #7a0c18; /* Carpet Crimson — the field */
+  --crimson: #7a0c18; /* Carpet Crimson, for panels lifted off the field */
   --sage: #6e8060;
   --teal: #3c5a5a;
   --rose: #b44a52;
@@ -55,21 +65,23 @@ html[data-mughal] {
    Great for rich background fills behind lighter cards."
 
    Drawn rather than photographed: a four-bloom tile that repeats seamlessly,
-   in gold at a whisper over a crimson-to-maroon field. At 0.07 it is felt
+   in gold at a whisper over the crimson field.
+
+   THERE IS NO GRADIENT UNDER IT, and that is the fix for a real bug. There
+   used to be a radial wash here, sized 100% x 100% and set to
+   `background-attachment: fixed` — which anchors it to the WINDOW, not to
+   the page. So every screenful, all the way down, was bright crimson at the
+   top and fell away to near-black at the bottom: a vignette glued to the
+   glass that followed the reader down the site. It looked like lighting in
+   the opening and like a dark smudge everywhere else. A field should be a
+   field. At 0.07 it is felt
    rather than read, which is the "give it space" rule — the old carpets are
    dense, a screen at that density is unreadable. */
 html[data-mughal] body {
   background-color: var(--ink);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23C99A4E' stroke-width='1.1' stroke-linecap='round' opacity='0.085'%3E%3Cg transform='translate(65 65)'%3E%3Cpath d='M0-13C5-7 5 7 0 13C-5 7-5-7 0-13Z'/%3E%3Cpath d='M-13 0C-7-5 7-5 13 0C7 5-7 5-13 0Z'/%3E%3Cpath d='M-9-9C-4-10 10 4 9 9C4 10-10-4-9-9Z'/%3E%3Cpath d='M9-9C10-4-4 10-9 9C-10 4 4-10 9-9Z'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3C/g%3E%3Cg transform='translate(195 195)'%3E%3Cpath d='M0-13C5-7 5 7 0 13C-5 7-5-7 0-13Z'/%3E%3Cpath d='M-13 0C-7-5 7-5 13 0C7 5-7 5-13 0Z'/%3E%3Cpath d='M-9-9C-4-10 10 4 9 9C4 10-10-4-9-9Z'/%3E%3Cpath d='M9-9C10-4-4 10-9 9C-10 4 4-10 9-9Z'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3C/g%3E%3Cg transform='translate(195 65)'%3E%3Cpath d='M0-7C3-4 3 4 0 7C-3 4-3-4 0-7Z'/%3E%3Cpath d='M-7 0C-4-3 4-3 7 0C4 3-4 3-7 0Z'/%3E%3C/g%3E%3Cg transform='translate(65 195)'%3E%3Cpath d='M0-7C3-4 3 4 0 7C-3 4-3-4 0-7Z'/%3E%3Cpath d='M-7 0C-4-3 4-3 7 0C4 3-4 3-7 0Z'/%3E%3C/g%3E%3Cpath d='M65 65C105 85 155 45 195 65M195 65C215 105 175 155 195 195M195 195C155 215 105 175 65 195M65 195C45 155 85 105 65 65' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(
-      120% 90% at 50% 0%,
-      var(--crimson) 0%,
-      #5f0f15 44%,
-      var(--ink) 100%
-    );
-  background-size: 260px 260px, 100% 100%;
-  background-repeat: repeat, no-repeat;
-  background-attachment: scroll, fixed;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23C99A4E' stroke-width='1.1' stroke-linecap='round' opacity='0.085'%3E%3Cg transform='translate(65 65)'%3E%3Cpath d='M0-13C5-7 5 7 0 13C-5 7-5-7 0-13Z'/%3E%3Cpath d='M-13 0C-7-5 7-5 13 0C7 5-7 5-13 0Z'/%3E%3Cpath d='M-9-9C-4-10 10 4 9 9C4 10-10-4-9-9Z'/%3E%3Cpath d='M9-9C10-4-4 10-9 9C-10 4 4-10 9-9Z'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3C/g%3E%3Cg transform='translate(195 195)'%3E%3Cpath d='M0-13C5-7 5 7 0 13C-5 7-5-7 0-13Z'/%3E%3Cpath d='M-13 0C-7-5 7-5 13 0C7 5-7 5-13 0Z'/%3E%3Cpath d='M-9-9C-4-10 10 4 9 9C4 10-10-4-9-9Z'/%3E%3Cpath d='M9-9C10-4-4 10-9 9C-10 4 4-10 9-9Z'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3C/g%3E%3Cg transform='translate(195 65)'%3E%3Cpath d='M0-7C3-4 3 4 0 7C-3 4-3-4 0-7Z'/%3E%3Cpath d='M-7 0C-4-3 4-3 7 0C4 3-4 3-7 0Z'/%3E%3C/g%3E%3Cg transform='translate(65 195)'%3E%3Cpath d='M0-7C3-4 3 4 0 7C-3 4-3-4 0-7Z'/%3E%3Cpath d='M-7 0C-4-3 4-3 7 0C4 3-4 3-7 0Z'/%3E%3C/g%3E%3Cpath d='M65 65C105 85 155 45 195 65M195 65C215 105 175 155 195 195M195 195C155 215 105 175 65 195M65 195C45 155 85 105 65 65' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 260px;
+  background-repeat: repeat;
 }
 
 /* The millefleur is the ground's own; the stone texture does not belong here.
@@ -161,8 +173,9 @@ html[data-mughal] .hero__plate {
   box-shadow: inset 0 0 0 1px rgba(201, 154, 78, 0.22);
 }
 
+/* A frame is a well in the field, so it sits back from it, not level. */
 html[data-mughal] .media {
-  background: var(--crimson);
+  background: var(--maroon);
 }
 
 /* The section light layers were a warm lamp on black. On crimson they read
@@ -242,8 +255,10 @@ html[data-mughal] .cworld__floor {
   background: linear-gradient(180deg, transparent 0%, #35090d 82%);
 }
 
+/* The field is bright now, so the sign-off blackout has to name its own
+   dark rather than borrow the ground's. */
 html[data-mughal] .signoff {
-  background: var(--ink);
+  background: var(--maroon);
 }
 
 /* ---- the black bar across the top -------------------------------------
