@@ -272,11 +272,27 @@ export const getProject = (id) => PROJECTS.find((p) => p.id === id) || null;
    not committed: GitHub rejects files over 100MB.
    -------------------------------------------------------------------------- */
 export const SHOWREEL = {
+  /* The film the section plays, self-hosted: "What is Paranti Media",
+     31 seconds with sound. `full` wins over `youtube` in Showreel.jsx — the
+     YouTube link is kept, not deleted, so switching back is one field.
+
+     Three files, one film, because they do different jobs:
+       full     1920x1080 with audio — what the modal plays, 9.8MB
+       src      1280x720, silent — the muted loop in the page, 0.6MB
+       poster   one frame — covers the instant before the loop decodes
+
+     The preview matters: the loop autoplays for everyone who scrolls past,
+     so shipping the 9.8MB master as the inline frame would put ten megabytes
+     on the homepage to show a silent texture. Re-cut it with:
+       ffmpeg -i what-is-paranti-media.mp4 -an -vf scale=1280:-2 \
+              -c:v libx264 -preset slow -crf 30 -movflags +faststart \
+              what-is-paranti-media-preview.mp4                              */
+  full: "/media/what-is-paranti-media.mp4",
   youtube: "https://youtu.be/QlhymF7-sus",
   horizontal: {
-    src: "/media/showreel-preview.mp4",
-    poster: "/media/showreel-poster.jpg",
-    label: "SHOWREEL — 16:9",
+    src: "/media/what-is-paranti-media-preview.mp4",
+    poster: "/media/what-is-paranti-media-poster.jpg",
+    label: "WHAT IS PARANTI MEDIA — 16:9",
   },
   vertical: {
     src: null, // e.g. "/media/reel-vertical.mp4"
@@ -336,6 +352,30 @@ export const HERO_MEDIA = {
   poster: null, // add "/media/hero-poster.jpg" to cover the first-load moment
   label: "HERO FRAME",
 };
+
+/* --------------------------------------------------------------------------
+   ADVERTISEMENT SHOOTS
+   Commercials, kept apart from THE WORK on purpose: a brand looking for an
+   ad wants to see ads, not to hunt for one among short films and Shorts.
+
+   Thumbnails come from YouTube's CDN, so nothing is downloaded or hosted.
+   Note `hq720` rather than the usual `maxresdefault` — maxres only exists
+   when the upload was large enough to generate it, and for this one it 404s.
+   hq720 is the same 1280x720 16:9 frame and does exist. Do not reach for
+   hqdefault as the fallback: that is a 4:3 image with the video letterboxed
+   inside it, so it arrives with black bars baked in.
+   -------------------------------------------------------------------------- */
+export const ADS = [
+  {
+    id: "suchi-coconut-oil",
+    /* The video's own YouTube title, uppercased to match the section. */
+    name: "SUCHI PURE COCONUT OIL",
+    client: "SUCHI",
+    category: "COMMERCIAL",
+    youtube: "https://youtu.be/UUCAhKWFbLw",
+    thumbnail: "https://i.ytimg.com/vi/UUCAhKWFbLw/hq720.jpg",
+  },
+];
 
 /* --------------------------------------------------------------------------
    CLIENT LOGOS

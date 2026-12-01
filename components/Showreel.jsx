@@ -9,9 +9,12 @@ import { youTubeId } from "@/lib/youtube";
 export default function Showreel() {
   const [open, setOpen] = useState(false);
 
-  /* Resolved once, here, so both the button label and the modal agree on
-     whether there is a film to play at all. */
-  const yt = youTubeId(SHOWREEL.youtube);
+  /* The self-hosted film wins. It is the one the page is showing in its
+     loop, so clicking must open that film and not a different one — and it
+     plays without handing the visitor to YouTube. `youtube` stays in the
+     data as the fallback for when there is no `full`. */
+  const full = SHOWREEL.full || null;
+  const yt = full ? null : youTubeId(SHOWREEL.youtube);
 
   return (
     <section className="section on-ink showreel" id="showreel">
@@ -65,16 +68,17 @@ export default function Showreel() {
         </div>
       </div>
 
-      {/* The modal plays the full film from YouTube. Nothing self-hosted is
-          passed as a fallback: `horizontal.src` is the 14-second silent
-          preview, and quietly serving that as "the showreel" would be worse
-          than the coming-soon notice. */}
+      {/* The modal plays the full film with its sound. What it must never be
+          handed is `horizontal.src` — that is the silent preview the page
+          is already looping, and quietly serving it as "the film" would be
+          worse than the coming-soon notice. */}
       <VideoModal
         open={open}
         onClose={() => setOpen(false)}
+        src={full}
         youtubeId={yt}
         poster={SHOWREEL.horizontal.poster}
-        label="Paranti Media showreel"
+        label="What is Paranti Media"
       />
     </section>
   );
