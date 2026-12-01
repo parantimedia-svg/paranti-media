@@ -144,8 +144,11 @@ export default function Contact() {
           no journey left to make — it cost a sticky stage, a second dust
           canvas and its own scroll loop to darken a page that was dark.
 
-          components/ContactWorld.jsx and its CSS are untouched, so putting
-          it back is this one line plus the import. */}
+          The component and its ~31KB of CSS are gone too, not just the call
+          — they were 17% of the stylesheet, shipped to every visitor, and
+          reachable by nothing. To bring the descent back, restore
+          components/ContactWorld.jsx and its styles from commit 5ab077d,
+          which is the last one that still has them. */}
       <Signoff active={signoff} onDone={() => setSignoff(false)} />
       <div className="inner">
         <div className="contact__cta">

@@ -239,7 +239,7 @@ html[data-mughal] body {
    Three places painted a dark neutral as a literal hex rather than through
    a token, so re-pointing --ink could not reach them and they stayed the
    colour of the skin that is gone: a brown-black behind the services
-   frames, a near-black floor under the descent, and a near-black sign-off
+   frames and a near-black sign-off
    veil. On crimson each read as a hole in the page.
 
    Everything else that looked like a candidate was left alone on purpose:
@@ -251,9 +251,6 @@ html[data-mughal] .sheet__frame {
   background: radial-gradient(130% 100% at 25% 12%, #6c0f1a 0%, #400b10 72%);
 }
 
-html[data-mughal] .cworld__floor {
-  background: linear-gradient(180deg, transparent 0%, #35090d 82%);
-}
 
 /* The field is bright now, so the sign-off blackout has to name its own
    dark rather than borrow the ground's. */

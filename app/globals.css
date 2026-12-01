@@ -268,32 +268,9 @@ h3 {
     content on the page — see "THE GROUND" in components.css. No element, no
     blend, no stacking order to get wrong.                                   */
 
-/* THE DESCENT (ContactWorld.jsx sets data-descent on <html>).
-   A Chrome trace on a retina MacBook Air showed the closing section's
-   dropped frames were the GPU failing to finish drawing — every see-through
-   full-screen layer on the page, stacked and redrawn each frame — not
-   JavaScript or layout. While the screen is solid ink from edge to edge,
-   the layers beneath the sections cannot be seen, so they are not drawn.
-   The grain is not in this list any more: it is part of the ground now, so
-   there is no layer here to hide or to pause. */
-html[data-descent] .birds,
-html[data-descent] .atmos--back {
-  visibility: hidden;
-  animation-play-state: paused;
-}
-html[data-descent] .birds *,
-html[data-descent] .atmos--back * {
-  animation-play-state: paused;
-}
-
-/* The Paranti Light is painted twice, and the multiply copy — the one that
-   reads as a warm patch on the cream sections — cannot change a pixel of
-   near-black: multiplying by anything leaves black where black already is.
-   The screen copy, the leak, the flare and the exposure breath all still
-   play over the dark, because those add light rather than take it away. */
-html[data-descent="inside"] .atmos__light--warm {
-  visibility: hidden;
-}
+/* The descent is gone — see components/Contact.jsx. The rules that used to
+   live here hid the birds and the back atmosphere while it ran; with no
+   descent there is nothing to hide from. */
 
 /* Sections that are off screen (PauseOffscreen.jsx) pause their ambient CSS
    animations; they resume where they left off. Transitions are unaffected. */

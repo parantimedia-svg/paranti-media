@@ -389,8 +389,7 @@
   to {
     transform: scale(1);
     opacity: 1;
-  }
-}
+  }}
 
 @media (prefers-reduced-motion: reduce) {
   .hero.is-rolling .hero__panel .media {
@@ -399,14 +398,12 @@
   .hero__copy,
   .hero__panel {
     transform: none;
-  }
-}
+  }}
 
 @keyframes cueSlide {
   0% { transform: translateX(-100%); }
   55% { transform: translateX(0); }
-  100% { transform: translateX(100%); }
-}
+  100% { transform: translateX(100%); }}
 
 /* --------------------------------------------------- STORY --------------- */
 /*  Pinned, scroll-scrubbed sequence between the hero and the showreel.
@@ -502,8 +499,7 @@
 @media (max-width: 860px) {
   .story__headline {
     font-size: clamp(28px, 8.2vw, 52px);
-  }
-}
+  }}
 
 /* --------------------------------------------------- SHOWREEL ------------ */
 .showreel__title {
@@ -675,8 +671,7 @@
 @keyframes sheetDevelop {
   0% { filter: brightness(1); }
   25% { filter: brightness(1.7) contrast(0.9); }
-  100% { filter: brightness(1); }
-}
+  100% { filter: brightness(1); }}
 
 /* The still behind each frame. Undeveloped, it is a dim black-and-white
    latent image; developing brings it up to full colour. The scrim keeps the
@@ -723,8 +718,7 @@
 @media (hover: hover) and (pointer: fine) {
   .sheet:has(.is-dev) .sheet__cell:not(.is-dev) .sheet__frame {
     filter: brightness(0.62) saturate(0.8);
-  }
-}
+  }}
 
 .sheet__ghost {
   position: absolute;
@@ -890,8 +884,7 @@
     grid-column: 1 / -1;
     justify-self: center;
     width: 50%;
-  }
-}
+  }}
 
 /* ---- ENTRANCE: THE EDIT --------------------------------------------------
     This section's own reveal, replacing the site-wide fade-and-rise ONLY
@@ -956,8 +949,7 @@
   0% { transform: scaleX(0); transform-origin: left; }
   45% { transform: scaleX(1); transform-origin: left; }
   55% { transform: scaleX(1); transform-origin: right; }
-  100% { transform: scaleX(0); transform-origin: right; }
-}
+  100% { transform: scaleX(0); transform-origin: right; }}
 
 /* Intro line: a focus pull rather than a rise. */
 .services .services__head .lead.reveal {
@@ -998,8 +990,7 @@
   .services .services__head h2.reveal.is-in em::after,
   .services .sheet__cell.is-dev .sheet__frame {
     animation: none;
-  }
-}
+  }}
 
 /* No JavaScript: the shared .no-js .reveal fallback is weaker than the
    scoped selectors above, so without this the section would stay clipped
@@ -1080,16 +1071,14 @@
 @media (max-width: 1100px) {
   .work__grid.work__grid--reel {
     --reel-cols: 3;
-  }
-}
+  }}
 
 /* Phones: two to a row. A single column of full-width 9:16 frames would be
    screens and screens of scrolling. */
 @media (max-width: 860px) {
   .work__grid.work__grid--reel {
     --reel-cols: 2;
-  }
-}
+  }}
 
 .work__card {
   position: relative;
@@ -1237,8 +1226,7 @@
   .work__grid--reel .work__reveal {
     opacity: 1;
     transform: none;
-  }
-}
+  }}
 
 .work__note {
   margin-top: clamp(26px, 3vw, 44px);
@@ -1373,8 +1361,7 @@
   .about__filmplay {
     width: 52px;
     height: 52px;
-  }
-}
+  }}
 
 .about__p {
   margin-top: 20px;
@@ -1431,8 +1418,7 @@
 @media (max-width: 1024px) {
   .about__founders {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+  }}
 
 .about__founders li {
   display: flex;
@@ -1588,8 +1574,7 @@
   .trust__logo img {
     height: 46px;
     max-width: 112px;
-  }
-}
+  }}
 
 .trust__slot {
   display: grid;
@@ -2169,15 +2154,13 @@
 
 @keyframes footerBeam {
   from { opacity: 1; }
-  to { opacity: 0.72; }
-}
+  to { opacity: 0.72; }}
 
 @keyframes footerDust {
   0% { opacity: 0; transform: translate3d(0, 0, 0); }
   20% { opacity: 0.8; }
   80% { opacity: 0.5; }
-  100% { opacity: 0; transform: translate3d(6px, -150px, 0); }
-}
+  100% { opacity: 0; transform: translate3d(6px, -150px, 0); }}
 
 /* Phones: smaller, a touch dimmer, and lifted clear of the copyright line
    that runs the full width along the bottom. */
@@ -2190,8 +2173,7 @@
     right: calc(var(--gutter) - 4px);
     opacity: 0.8;
   }
-  .footer__lamp { width: 20px; height: 6px; }
-}
+  .footer__lamp { width: 20px; height: 6px; }}
 
 /* Reduced motion: the light is simply on. No fades, no dust, no breathing. */
 @media (prefers-reduced-motion: reduce) {
@@ -2204,8 +2186,7 @@
   }
   .footer__monopod {
     filter: none;
-  }
-}
+  }}
 
 /* --------------------------------------------------- CASE STUDY ---------- */
 .case {
@@ -2220,8 +2201,7 @@
 
 @keyframes caseIn {
   from { opacity: 0; transform: translateY(26px); }
-  to { opacity: 1; transform: none; }
-}
+  to { opacity: 1; transform: none; }}
 
 .case__bar {
   flex: none;
@@ -2326,8 +2306,7 @@
 
 @keyframes fadeIn {
   from { opacity: 0; }
-  to { opacity: 1; }
-}
+  to { opacity: 1; }}
 
 .vmodal__close {
   position: absolute;
@@ -2401,14 +2380,12 @@
 @keyframes vmodalOut {
   to {
     opacity: 0;
-  }
-}
+  }}
 @media (prefers-reduced-motion: reduce) {
   .vmodal[data-closing="true"] {
     animation: none;
     opacity: 0;
-  }
-}
+  }}
 
 .vmodal__empty {
   text-align: center;
@@ -2433,8 +2410,7 @@
   }
   .footer__top {
     grid-template-columns: 1fr 1fr;
-  }
-}
+  }}
 
 @media (max-width: 1024px) {
   .nav__links,
@@ -2454,8 +2430,7 @@
   .work__head {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-}
+  }}
 
 @media (max-width: 860px) {
   .hero {
@@ -2541,8 +2516,7 @@
 
   .case__bar {
     padding: 14px var(--gutter);
-  }
-}
+  }}
 
 /* --------------------------------------------------- VERTICAL HERO ------- */
 /*  The phone cut. The 9:16 frame itself is defined once on .hero__panel and
@@ -2563,8 +2537,7 @@
     font-size: 9px;
     gap: 10px;
     letter-spacing: 0.16em;
-  }
-}
+  }}
 
 @media (max-width: 520px) {
   .hero__panel {
@@ -2591,8 +2564,7 @@
      collapse a YouTube player to nothing. The embed keeps its 16:9 box. */
   .vmodal__stage--yt {
     aspect-ratio: 16 / 9;
-  }
-}
+  }}
 
 /* ==========================================================================
    MOTION FALLBACKS — content must never be trapped behind an animation.
@@ -2623,8 +2595,7 @@
   .case,
   .vmodal {
     animation: none;
-  }
-}
+  }}
 
 .no-js .hero__fade,
 .no-js .hero__cue {
@@ -2674,302 +2645,6 @@
   z-index: 3;
 }
 
-.cworld {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  /* Deliberately no `contain` and no transform here: either would make this
-     element the containing block for the fixed veil below, trapping the
-     crossing inside the section it is supposed to arrive ahead of. Overflow on
-     .contact does the clipping for the in-section layers instead. */
-}
-
-/* One viewport tall and pinned, so the dark, the aperture and the recording
-   light stay composed against the screen for the whole length of the section.
-   Clips itself, which is what lets .contact stay a non-scrolling ancestor. */
-.cworld__stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  /* Above the veil, so the atmosphere reads once the reader is inside. */
-  z-index: 1;
-}
-
-.cworld__stage > * {
-  position: absolute;
-  display: block;
-}
-
-/* ---- the crossing ------------------------------------------------------ */
-/*  Fixed, so it drains the light from whatever ordinary cream section is
-    still on screen while the reader scrolls in. Sits under the rail (45) and
-    the nav (100) so the site's own chrome is never dimmed.                  */
-.cworld__veil {
-  position: fixed;
-  inset: 0;
-  /* Under the in-section layers. While the section is still below the fold
-     those layers are clipped away and only this shows, which is exactly the
-     approach; once inside, the dark and the aperture paint over it. */
-  z-index: 0;
-  opacity: calc(var(--enter) * 0.97);
-
-  /* This used to carry a near-opaque fill — #0c0c0c to #121212 — because the
-     page above it was cream and the descent's job was to take a lit world
-     into the dark. There is no lit world any more. The fill survived the
-     redesign as a fixed, full-screen sheet laid over the whole viewport for
-     the length of this section, which is why the contact section was the one
-     place the new ground, its texture and everything on top of it could not
-     be seen. It was also, at #121212, LIGHTER than the page it was covering.
-
-     Only the firelight is left. The dark is the page's own. */
-  background: radial-gradient(
-    120% 80% at 50% 120%,
-    rgba(240, 100, 50, 0.16) 0%,
-    rgba(240, 100, 50, 0.05) 34%,
-    transparent 62%
-  );
-}
-
-/* ---- the dark ---------------------------------------------------------- */
-/*  What replaced the cave. There are no walls, no rock and no fire in here —
-    only air with the light taken out of it. Two very soft masses at the
-    edges give the frame some shape, so the dark reads as a space you are
-    inside rather than a flat fill.                                         */
-.cworld__dark {
-  inset: 0;
-  opacity: calc(0.3 + var(--enter) * 0.7);
-}
-
-/* The breathing lives on an inner layer. It used to be keyframed on the same
-   opacity as the scroll value above, with var(--enter) inside the keyframes,
-   so every scrolled frame changed the keyframes and Chrome had to rebuild
-   the running animation on the main thread. Split in two, the outer opacity
-   follows the scroll and the inner one breathes with fixed keyframes the
-   compositor can run on its own. Nested opacities multiply, so the dark is
-   exactly as deep as before. */
-.cworld__dark::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-      80% 100% at -10% 44%,
-      rgba(14, 11, 9, 0.92) 0%,
-      rgba(11, 9, 7, 0.5) 46%,
-      transparent 78%
-    ),
-    radial-gradient(
-      80% 100% at 110% 48%,
-      rgba(14, 11, 9, 0.92) 0%,
-      rgba(11, 9, 7, 0.5) 46%,
-      transparent 78%
-    ),
-    /* A last trace of warmth from below — the world the reader just left,
-       still leaking in under the frame. */
-      radial-gradient(120% 66% at 50% 118%, rgba(38, 24, 15, 0.66) 0%, transparent 72%),
-    linear-gradient(
-      180deg,
-      rgba(7, 6, 5, 0.88) 0%,
-      rgba(9, 8, 6, 0.46) 46%,
-      rgba(6, 5, 4, 0.92) 100%
-    );
-  animation: darkBreathe 13s var(--ease-inout) infinite;
-}
-
-/* ---- THE APERTURE ------------------------------------------------------
-    The frame stopping down as the reader passes behind the lens. Three soft
-    elliptical blades at 60° to one another; overlapped, the falloff arrives
-    from six directions rather than evenly from the edges, which is what
-    separates an iris from an ordinary vignette.
-
-    Every blade ends on an opaque dark but *starts* fully transparent with a
-    long, soft ramp, so there is no line anywhere for the eye to catch. The
-    closing is done entirely with `transform: scale()` — the gradients
-    themselves never change, so the browser composites rather than repaints.
-    Animating the gradient stops instead would repaint a full-screen radial
-    every frame, which is exactly the sort of thing that drops a phone to
-    30fps.                                                                  */
-.cworld__iris {
-  inset: 0;
-  /* 2.3 → 1.05. At the open end the dark is pushed well off screen; at the
-     closed end it has come in around the content. */
-  --iris: calc(2.3 - var(--deep) * 1.25);
-  opacity: var(--deep);
-}
-
-.cworld__blade {
-  position: absolute;
-  /* Twice the stage, centred: a 60° rotation must never expose a corner. */
-  left: -50%;
-  top: -50%;
-  width: 200%;
-  height: 200%;
-  transform-origin: 50% 50%;
-  background: radial-gradient(
-    42% 58% at 50% 50%,
-    transparent 0%,
-    transparent 38%,
-    rgba(6, 5, 4, 0.42) 66%,
-    rgba(4, 3, 2, 0.92) 100%
-  );
-  will-change: transform;
-}
-
-.cworld__blade:nth-child(1) {
-  transform: rotate(0deg) scale(var(--iris));
-}
-.cworld__blade:nth-child(2) {
-  transform: rotate(60deg) scale(var(--iris));
-}
-.cworld__blade:nth-child(3) {
-  transform: rotate(120deg) scale(var(--iris));
-}
-
-/* ---- the lens reflection ------------------------------------------------
-    One wide anamorphic streak and two faint ghosts down the diagonal, the
-    way a strong source smears across coated glass. It only exists while the
-    aperture is closing (--lens is a bell through that stretch), so it reads
-    as a thing that happened once rather than a decoration parked on screen.
-
-    Softness comes from the gradients themselves, never from filter: blur().
-    A blurred element that moves has to be re-blurred every frame.          */
-.cworld__lens {
-  inset: 0;
-  opacity: var(--lens);
-}
-
-.cworld__streak {
-  position: absolute;
-  left: -8%;
-  right: -8%;
-  top: 40%;
-  height: min(9vh, 84px);
-  transform: translateY(-50%);
-  background: radial-gradient(
-    54% 50% at 50% 50%,
-    rgba(255, 186, 132, 0.34) 0%,
-    rgba(240, 100, 50, 0.16) 34%,
-    rgba(240, 100, 50, 0.05) 58%,
-    transparent 78%
-  );
-}
-
-.cworld__ghost {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(
-    50% 50% at 50% 50%,
-    rgba(255, 168, 88, 0.16) 0%,
-    rgba(240, 100, 50, 0.07) 46%,
-    transparent 74%
-  );
-}
-.cworld__ghost--a {
-  left: 30%;
-  top: 52%;
-  width: min(16vw, 200px);
-  height: min(16vw, 200px);
-}
-.cworld__ghost--b {
-  left: 62%;
-  top: 28%;
-  width: min(9vw, 118px);
-  height: min(9vw, 118px);
-}
-
-/* ---- THE RECORDING LIGHT ------------------------------------------------
-    The only living thing in the dark, and the whole point of the section.
-
-    One tiny orange point a long way off. There is no ring, no border, no
-    badge and no label — everything that reads as "glow" is box-shadow bloom,
-    which has no edge to it. At 7px it is unmistakably a light on a camera
-    somewhere out in the dark rather than an element of the interface.
-
-    Placed high and well right of the left-aligned copy, so it is something
-    noticed beside the content and never something read through it.
-
-    The form puts it out: see [data-sent] below. The take is over.          */
-.cworld__rec {
-  left: 74%;
-  top: 24%;
-  width: 1px;
-  height: 1px;
-  opacity: var(--rec);
-}
-
-.cworld__recdot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
-  border-radius: 50%;
-  background: radial-gradient(
-    50% 50% at 50% 50%,
-    #ffb184 0%,
-    #f06432 44%,
-    rgba(240, 100, 50, 0.55) 72%,
-    transparent 100%
-  );
-  box-shadow: 0 0 12px 3px rgba(240, 100, 50, 0.46),
-    0 0 44px 15px rgba(240, 100, 50, 0.14);
-  animation: recBreathe 4.6s var(--ease-inout) infinite;
-}
-
-/* The enquiry landed: the camera stops. This is the first beat of the
-   sign-off, and it happens before the blackout. */
-.contact[data-sent="true"] .cworld__rec {
-  opacity: 0;
-  transition: opacity 0.42s var(--ease-out);
-}
-.contact[data-sent="true"] .cworld__recdot {
-  animation: none;
-}
-
-/* ---- dust -------------------------------------------------------------- */
-.cworld__dust {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Grounds the section so the world does not simply stop at the footer. */
-.cworld__floor {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 34%;
-  opacity: var(--enter);
-  background: linear-gradient(180deg, transparent 0%, #090909 82%);
-}
-
-@keyframes darkBreathe {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.88;
-  }
-}
-
-/* A recording light does not blink — it sits there. This is a slow swell in
-   brightness, not a flash, so it reads as bloom through air. */
-@keyframes recBreathe {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.62;
-    transform: scale(0.9);
-  }
-}
-
 /* ---- the panel --------------------------------------------------------- */
 /*  Ground for the form, so the copy is never read against moving dust. */
 .contact__grid {
@@ -3016,71 +2691,9 @@
 
 /* ---- lighter world on small screens ------------------------------------ */
 @media (max-width: 768px) {
-  /* Fewer moving parts, same atmosphere. The aperture still closes and the
-     recording light still burns — those carry the meaning. What goes is the
-     continuous repaint: the dark stops breathing and the lens ghosts drop
-     out, which are the two most expensive layers on a phone. */
-  .cworld__dark::before {
-    animation: none;
-  }
-  .cworld__ghost {
-    display: none;
-  }
-  .cworld__sun {
-    width: 86vw;
-    height: 86vw;
-  }
-  /* The blades close a little less far, so the frame never crushes the copy
-     on a narrow screen where the text already fills the width. */
-  .cworld__iris {
-    --iris: calc(2.5 - var(--deep) * 1.1);
-  }
-  /* Still tiny, still distant — just enough bigger to survive a phone
-     screen, and moved off the copy entirely. */
-  .cworld__rec {
-    left: 78%;
-    top: 17%;
-  }
-  .cworld__recdot {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-  }
-  /* One bird on a phone. Two crossing a 375px frame reads as traffic.
-
-     Selected by class, not :nth-of-type — the birds share a parent with the
-     sky, the sun and three clouds, all of them spans, so nth-of-type counts
-     those too and picks the wrong element entirely. The one kept is the
-     larger of the pair, so the bird that survives is the one you can
-     actually see. */
-  .cworld__bird:not(.cworld__bird--rtl) {
-    display: none;
-  }
   .contact__grid::before {
     inset: -16px -14px;
-  }
-}
-
-/* Reduced motion: the world is simply already there. Nothing loops, nothing
-   drifts, and the recording light holds steady rather than breathing. */
-@media (prefers-reduced-motion: reduce) {
-  .cworld__dark::before,
-  .cworld__recdot,
-  .cworld__bird,
-  .cworld__birddrift,
-  .cworld__wing,
-  .cworld__cloud {
-    animation: none !important;
-  }
-  .cworld__bird {
-    /* Parked in frame rather than mid-flight off the edge. */
-    transform: translate3d(22vw, 0, 0);
-  }
-  .cworld__bird--rtl {
-    transform: translate3d(64vw, 0, 0) scaleX(-1);
-  }
-}
-
+  }}
 
 /* --------------------------------------------------- BIRDS --------------- */
 /*  The environment layer. See components/Birds.jsx for the narrative.
@@ -3176,8 +2789,7 @@
    bird you just watched has gone before the next one arrives. */
 @keyframes birdCross {
   from { transform: translate3d(-110vw, 0, 0); }
-  to { transform: translate3d(210vw, 0, 0); }
-}
+  to { transform: translate3d(210vw, 0, 0); }}
 
 /* Rise, fall, and a few degrees of bank into each. Birds lean into a climb.
    `alternate` rather than a closed loop, so the return leg is the outbound
@@ -3186,8 +2798,7 @@
   0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
   35%  { transform: translate3d(0, calc(var(--bird-drift, 26px) * -0.55), 0) rotate(-3.5deg); }
   70%  { transform: translate3d(0, calc(var(--bird-drift, 26px) * -0.9), 0) rotate(-1deg); }
-  100% { transform: translate3d(0, calc(var(--bird-drift, 26px) * -1), 0) rotate(2.5deg); }
-}
+  100% { transform: translate3d(0, calc(var(--bird-drift, 26px) * -1), 0) rotate(2.5deg); }}
 
 /* Glide, two slow beats, glide. The wings are held for two thirds of every
    cycle — that hold is what makes it a bird rather than a machine, and the
@@ -3200,8 +2811,7 @@
   42%       { transform: scale(var(--bird-scale, 1)) scaleY(0.34); }
   50%       { transform: scale(var(--bird-scale, 1)) scaleY(1); }
   58%       { transform: scale(var(--bird-scale, 1)) scaleY(0.42); }
-  66%, 100% { transform: scale(var(--bird-scale, 1)) scaleY(1); }
-}
+  66%, 100% { transform: scale(var(--bird-scale, 1)) scaleY(1); }}
 
 /* ---- the turn ---------------------------------------------------------- */
 /*  The last bird of the site. Parked off screen until the approach, then it
@@ -3241,8 +2851,7 @@
   78%  { opacity: 0.52; transform: translate3d(50vw, -62px, 0) rotate(7deg); }
   /* and away, faster than it came */
   92%  { opacity: 0.3;  transform: translate3d(6vw, -78px, 0) rotate(2deg); }
-  100% { opacity: 0;    transform: translate3d(-18vw, -86px, 0) rotate(0deg); }
-}
+  100% { opacity: 0;    transform: translate3d(-18vw, -86px, 0) rotate(0deg); }}
 
 /* ---- lighter sky on phones -------------------------------------------- */
 /*  Thinned, not flattened. Seventeen birds drop to ten — four fewer far, two
@@ -3264,8 +2873,7 @@
   }
   .birds {
     opacity: 0.82;
-  }
-}
+  }}
 
 /* ---- reduced motion ---------------------------------------------------- */
 /*  A still sky rather than no sky: the silhouettes stay, nothing moves.      */
@@ -3284,399 +2892,31 @@
   display: none;
 }
 
-/* --------------------------------------------------- THE APPROACH -------- */
-/*  The descent: the stretch between the open world and the inside of the
-    camera. It is painted on top of the veil — the layer already draining the
-    light out of the page — so this can be a lit sky without ever putting ink
-    text on a bright ground.
-
-    Sequenced off --travel, the same 0→1 the rest of the environment runs on,
-    so the whole journey is one continuous move rather than a set of effects:
-
-      0.04 – 0.30   soft sunlight arrives; clouds and birds with it
-      0.20 – 0.60   the horizon resolves, the sun begins to sink
-      0.45 – 0.90   the shadow rises and takes the light
-      0.66 – 1.00   the interior takes over — the dark, then the aperture
-
-    Gradients and two flat silhouettes. No images, no 3D.                    */
-
-.cworld {
-  --travel: 0;
-  /* How far inside we are. Drives the handover from approach to interior. */
-  --inside: clamp(0, calc((var(--travel) - 0.66) / 0.34), 1);
-  /* How close we are. Drives every push-in. */
-  --near: clamp(0, calc((var(--travel) - 0.3) / 0.7), 1);
-  /* How much lit sky is left: up early, gone by the time the dark has it. */
-  --sky: clamp(0, calc((var(--travel) - 0.04) / 0.26), 1);
-  /* How far the light has fallen. The shadow rides this. */
-  --night: clamp(0, calc((var(--travel) - 0.42) / 0.44), 1);
-}
-
-.cworld__approach {
-  position: fixed;
-  inset: 0;
-  z-index: 0; /* above the veil (same index, later in the DOM) */
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* ---- soft sunlight ------------------------------------------------------ */
-/*  Late afternoon rather than dusk. The reader is still outside, in the lit
-    world, for the first part of the descent — that contrast is what makes
-    the dark below mean anything.
-
-    It is warm rather than bright: this is painted over ink sections, and a
-    pale sky arriving there would read as a flash rather than as light.      */
-.cworld__sky {
-  position: absolute;
-  inset: 0;
-  opacity: calc(var(--sky) * (1 - var(--night) * 0.94));
-  background: linear-gradient(
-    180deg,
-    #241a13 0%,
-    #3c2718 26%,
-    #6b3d1f 52%,
-    #a2582a 74%,
-    #c8763b 90%,
-    #d98b4a 100%
-  );
-}
-
-/* ---- the sun ------------------------------------------------------------ */
-/*  The source everything in the approach is lit by, sinking as the reader
-    descends. When it goes below the horizon the world below is genuinely
-    unlit — which is the whole reason the dark that follows is believable. */
-/*  The sun sinks by transform, never by `top`. Driving `top` moved it by
-    changing layout on every scrolled frame, and the browser reported a layout
-    shift each time — which is what made the whole closing section judder and
-    jump as you scrolled. `--sun-span` is the same 40% of the section height,
-    in pixels, measured once per resize in ContactWorld.jsx, so the descent is
-    identical and now runs on the compositor.                                */
-.cworld__sun {
-  position: absolute;
-  left: 62%;
-  top: 24%;
-  width: min(54vw, 660px);
-  height: min(54vw, 660px);
-  transform: translate(-50%, -50%)
-    translate3d(0, calc(var(--travel) * var(--sun-span, 0px)), 0);
-  will-change: transform;
-  opacity: calc(var(--sky) * (1 - var(--night) * 0.98));
-  background: radial-gradient(
-    50% 50% at 50% 50%,
-    rgba(255, 226, 182, 0.52) 0%,
-    rgba(255, 172, 96, 0.3) 20%,
-    rgba(240, 100, 50, 0.16) 42%,
-    rgba(240, 100, 50, 0.05) 62%,
-    transparent 78%
-  );
-}
-
-/* ---- weather ------------------------------------------------------------ */
-/*  Lit from beneath by the sun rather than flat grey — clouds in a sunset are
-    bright underneath and dark on top, and that asymmetry is most of what
-    makes them read as cloud rather than as smudges.                         */
-.cworld__cloud {
-  position: absolute;
-  left: -30%;
-  width: 160%;
-  border-radius: 50%;
-  opacity: calc(
-    clamp(0, calc((var(--travel) - 0.04) / 0.22), 1) * (1 - var(--night) * 0.86)
-  );
-  background: radial-gradient(
-      50% 50% at 50% 62%,
-      rgba(255, 186, 126, 0.2) 0%,
-      transparent 62%
-    ),
-    radial-gradient(
-      50% 50% at 50% 42%,
-      rgba(34, 24, 18, 0.62) 0%,
-      rgba(44, 32, 24, 0.3) 46%,
-      transparent 74%
-    );
-}
-.cworld__cloud--a {
-  top: 6%;
-  height: 34%;
-  animation: cloudRun 96s linear infinite;
-}
-.cworld__cloud--b {
-  top: 24%;
-  height: 40%;
-  opacity: calc(
-    clamp(0, calc((var(--travel) - 0.1) / 0.22), 1) * (1 - var(--night) * 0.86)
-  );
-  animation: cloudRun 132s linear infinite reverse;
-}
-.cworld__cloud--c {
-  top: 44%;
-  height: 30%;
-  animation: cloudRun 168s linear infinite;
-}
-
 @keyframes cloudRun {
   from { transform: translate3d(-14%, 0, 0); }
-  to { transform: translate3d(14%, 0, 0); }
-}
-
-/* ---- the birds ---------------------------------------------------------- */
-/*  One or two, and big enough to actually read as birds — this is the last
-    living thing in the lit world, so it has to be seen. They cross far more
-    than a screen's width, which is what keeps the count at one most of the
-    time and two occasionally, rather than a flock.
-
-    Three different speeds are at work at once: the cloud bands, these, and
-    the horizon behind them. That spread is the parallax.                    */
-.cworld__bird {
-  position: absolute;
-  left: 0;
-  color: #0a0a0a;
-  opacity: calc(
-    clamp(0, calc((var(--travel) - 0.06) / 0.18), 1) *
-      (1 - var(--night) * 0.96) * var(--cb-alpha, 0.5)
-  );
-  animation-name: cbCross;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-.cworld__bird--rtl {
-  animation-name: cbCrossRtl;
-}
-
-/* Vertical drift is a separate element from the crossing, so a bird rises and
-   falls as it travels instead of running along a ruled line. */
-.cworld__birddrift {
-  display: block;
-  animation: cbDrift 15s ease-in-out infinite alternate;
-}
-
-.cworld__wing {
-  display: block;
-  width: var(--cb-size, 80px);
-  height: calc(var(--cb-size, 80px) * 0.33);
-  animation: cbFlap 3.6s ease-in-out infinite;
-  transform-origin: 50% 60%;
-}
-
-.cworld__bird--rtl .cworld__wing {
-  transform: scaleX(-1);
-}
+  to { transform: translate3d(14%, 0, 0); }}
 
 @keyframes cbCross {
   from { transform: translate3d(-24vw, 0, 0); }
-  to { transform: translate3d(128vw, 0, 0); }
-}
+  to { transform: translate3d(128vw, 0, 0); }}
 @keyframes cbCrossRtl {
   from { transform: translate3d(128vw, 0, 0); }
-  to { transform: translate3d(-24vw, 0, 0); }
-}
+  to { transform: translate3d(-24vw, 0, 0); }}
 @keyframes cbDrift {
   from { transform: translate3d(0, -3.5vh, 0); }
-  to { transform: translate3d(0, 3.5vh, 0); }
-}
+  to { transform: translate3d(0, 3.5vh, 0); }}
 /* A wingbeat is a squash, not a rotation: the silhouette flattens as the
    wings come down through the horizontal and opens out again. */
 @keyframes cbFlap {
   0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.42); }
-}
-.cworld__bird--rtl .cworld__wing {
-  animation-name: cbFlapRtl;
-}
+  50% { transform: scaleY(0.42); }}
 @keyframes cbFlapRtl {
   0%, 100% { transform: scaleX(-1) scaleY(1); }
-  50% { transform: scaleX(-1) scaleY(0.42); }
-}
-
-/* ---- the horizon -------------------------------------------------------- */
-/*  Two lines at different speeds and darknesses. The gap between how fast
-    they rise is the entire sense of travelling toward something.            */
-.cworld__range,
-.cworld__ridge {
-  position: absolute;
-  left: -6%;
-  width: 112%;
-  /* The site-wide `svg { max-width: 100% }` was clamping both ranges to the
-     viewport width. Starting 6% off the left edge, they then stopped 6% short
-     of the right one, leaving a lit strip of sky down the right side of the
-     approach — the same clamp that cut the Build A Shot mountains short. */
-  max-width: none;
-  display: block;
-}
-
-.cworld__range {
-  bottom: 0;
-  height: 52%;
-  opacity: clamp(0, calc((var(--travel) - 0.1) / 0.22), 1);
-  transform: translate3d(0, calc((1 - var(--near)) * 10%), 0)
-    scale(calc(1 + var(--near) * 0.55));
-  transform-origin: 50% 100%;
-}
-
-.cworld__range path {
-  fill: #17130f;
-}
-
-.cworld__ridge {
-  bottom: 0;
-  height: 44%;
-  opacity: clamp(0, calc((var(--travel) - 0.18) / 0.22), 1);
-  transform: translate3d(0, calc((1 - var(--near)) * 22%), 0)
-    scale(calc(1 + var(--near) * 1.5));
-  transform-origin: 50% 100%;
-}
-.cworld__ridge path {
-  fill: #0a0a0a;
-}
-
-/* ---- the shadow --------------------------------------------------------- */
-/*  What takes the daylight away. It rises from below rather than fading in
-    over the top, so the light is lost from the ground up — the way it goes
-    when the sun drops behind something.                                     */
-.cworld__shadow {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 130%;
-  opacity: var(--night);
-  transform: translate3d(0, calc((1 - var(--night)) * 42%), 0);
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(12, 10, 8, 0.42) 26%,
-    rgba(8, 7, 6, 0.86) 58%,
-    rgba(6, 5, 4, 0.98) 100%
-  );
-}
-
-/* ---- fog ---------------------------------------------------------------- */
-/*  Sits in front of the horizon so the ridgelines never read as cut paper.  */
-.cworld__fogbank {
-  position: absolute;
-  left: -20%;
-  bottom: -6%;
-  width: 140%;
-  height: 46%;
-  opacity: clamp(0, calc((var(--travel) - 0.14) / 0.26), 1);
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(40, 30, 23, 0.42) 46%,
-    rgba(20, 16, 13, 0.78) 100%
-  );
-  animation: fogRun 74s ease-in-out infinite alternate;
-}
+  50% { transform: scaleX(-1) scaleY(0.42); }}
 
 @keyframes fogRun {
   from { transform: translate3d(-5%, 0, 0); }
-  to { transform: translate3d(5%, -3%, 0); }
-}
-
-/* ---- compositing ------------------------------------------------------- */
-/*  Every layer below changes opacity or transform on every scrolled frame,
-    driven by --enter / --travel / --deep. Without a compositor layer of its
-    own, each such change makes the browser REPAINT that element: a dozen
-    full-screen gradients plus two SVG ridges re-rasterised at each new
-    scale, every frame. At retina size (a 1677x865 window is ~5.8 million
-    pixels per layer) that far exceeds the frame budget, frames land late and
-    unevenly, and the fixed approach, the sticky stage and the normally
-    scrolling heading fall out of step — the "dancing". A small preview window
-    paints a fraction of the pixels, which is why it looked fine there.
-
-    Promoted, the same changes are re-blended by the GPU instead of repainted.
-    Only while the section is near (ContactWorld sets data-live from its
-    IntersectionObserver), so a dozen screen-sized layers are not held in GPU
-    memory for the rest of the page. Never on .cworld itself: a transform or
-    will-change there would trap the fixed veil and approach in the section. */
-.cworld[data-live="true"] .cworld__veil,
-.cworld[data-live="true"] .cworld__approach,
-.cworld[data-live="true"] .cworld__sky,
-.cworld[data-live="true"] .cworld__cloud,
-.cworld[data-live="true"] .cworld__stage,
-.cworld[data-live="true"] .cworld__dark,
-.cworld[data-live="true"] .cworld__floor,
-.cworld[data-live="true"] .cworld__iris,
-.cworld[data-live="true"] .cworld__lens,
-.cworld[data-live="true"] .cworld__rec {
-  will-change: opacity;
-}
-.cworld[data-live="true"] .cworld__range,
-.cworld[data-live="true"] .cworld__ridge,
-.cworld[data-live="true"] .cworld__shadow,
-.cworld[data-live="true"] .cworld__fogbank {
-  will-change: transform, opacity;
-}
-
-/*  Outside its own stretch of the scroll each half of the world is exactly
-    transparent, so it is taken out of rendering altogether rather than
-    composited at opacity 0. ContactWorld sets the flags at the same
-    thresholds the opacities reach zero, so nothing visible changes. Its
-    loops are paused with it: an invisible cloud still costs a style update
-    per frame. */
-.cworld[data-approach="off"] .cworld__approach,
-.cworld[data-stage="off"] .cworld__stage {
-  visibility: hidden;
-}
-.cworld[data-approach="off"] .cworld__approach *,
-.cworld[data-stage="off"] .cworld__stage *,
-.cworld[data-stage="off"] .cworld__stage *::before {
-  animation-play-state: paused;
-}
-
-/* ---- handover ----------------------------------------------------------- */
-/*  The interior only arrives once the light has properly gone; the approach
-    is on its way out by then. Without this the aperture and the sky would be
-    on screen together and neither would read.                               */
-.cworld__stage {
-  opacity: var(--inside);
-}
-
-.cworld__approach {
-  /* Fades at the very end — the crossfade IS the threshold. */
-  opacity: clamp(0, calc(1 - (var(--travel) - 0.88) / 0.12), 1);
-}
-
-/* ---- lighter approach on phones ----------------------------------------- */
-@media (max-width: 768px) {
-  /* One cloud band instead of three, and the fog stops moving. */
-  .cworld__cloud--b,
-  .cworld__cloud--c {
-    display: none;
-  }
-  .cworld__fogbank {
-    animation: none;
-  }
-  .cworld__cloud--a {
-    animation-duration: 140s;
-  }
-  .cworld__sun {
-    width: 92vw;
-    height: 92vw;
-    left: 66%;
-  }
-  /* A shallower push-in: less travel to render, same story. */
-  .cworld__ridge {
-    transform: translate3d(0, calc((1 - var(--near)) * 18%), 0)
-      scale(calc(1 + var(--near) * 0.5));
-  }
-}
-
-/* ---- reduced motion ----------------------------------------------------- */
-/*  The journey still happens — it just crossfades instead of travelling.     */
-@media (prefers-reduced-motion: reduce) {
-  .cworld__cloud,
-  .cworld__fogbank {
-    animation: none;
-  }
-  .cworld__range,
-  .cworld__ridge {
-    transform: translate(0, 0) scale(1);
-  }
-}
+  to { transform: translate3d(5%, -3%, 0); }}
 
 /* --------------------------------------------------- CLOUDS -------------- */
 /*  Atmosphere behind the flock, in the same fixed layer and painted before it,
@@ -3760,8 +3000,7 @@
   }
   to {
     transform: translate3d(170vw, 0, 0);
-  }
-}
+  }}
 
 /*  Phones: the two lighter planes only, and no blur on the largest layer —
     a big blurred surface is the one genuinely expensive thing here.         */
@@ -3777,15 +3016,13 @@
   }
   .birds__sky--mid .birds__cloud {
     filter: blur(8px);
-  }
-}
+  }}
 
 /*  Reduced motion: the sky is there, and still. */
 .birds[data-still="true"] .birds__cloud {
   animation: none;
   transform: translate3d(18vw, 0, 0);
 }
-
 
 /* ==========================================================================
    THE PARANTI ATMOSPHERE
@@ -3976,8 +3213,7 @@
   .atmos__light,
   .atmos__exposure {
     transition-duration: 0.27s;
-  }
-}
+  }}
 
 /* ---- reduced motion ----------------------------------------------------- */
 /*  The light still exists; it simply stops travelling. The dust canvas never
@@ -3993,8 +3229,7 @@
   .atmos__flare,
   .atmos__shadow {
     will-change: auto;
-  }
-}
+  }}
 
 /* ---- phones ------------------------------------------------------------- */
 /*  The mobile build is not the desktop one scaled down. The leak and the
@@ -4017,9 +3252,7 @@
       calc(var(--pm-drift, 0px) * -0.2),
       0
     );
-  }
-}
-
+  }}
 
 /* ==========================================================================
    THE FILMMAKER — recurring cameos
@@ -4135,8 +3368,7 @@
 
 @keyframes fmPass {
   from { transform: translate3d(-14vw, 0, 0); }
-  to { transform: translate3d(114vw, 0, 0); }
-}
+  to { transform: translate3d(114vw, 0, 0); }}
 
 /*  PROCESS — the edit suite. The source here is cool rather than warm: it is
     a screen, not a lamp. */
@@ -4182,16 +3414,13 @@
   .fm--far {
     --fm-w: 22px;
     right: 5%;
-  }
-}
+  }}
 
 @media (prefers-reduced-motion: reduce) {
   .fm--passing .fm__figure {
     animation: none;
     transform: translate3d(12vw, 0, 0);
-  }
-}
-
+  }}
 
 /* ==========================================================================
    THE SIGN-OFF — after the enquiry lands
@@ -4251,16 +3480,14 @@
   0% { opacity: 0; }
   7% { opacity: 1; }
   80% { opacity: 1; }
-  100% { opacity: 0; }
-}
+  100% { opacity: 0; }}
 
 @keyframes signoffCard {
   0%,
   15% { opacity: 0; transform: translate3d(0, 12px, 0); }
   32% { opacity: 1; transform: translate3d(0, 0, 0); }
   80% { opacity: 1; transform: translate3d(0, 0, 0); }
-  100% { opacity: 0; transform: translate3d(0, -6px, 0); }
-}
+  100% { opacity: 0; transform: translate3d(0, -6px, 0); }}
 
 /* Reduced motion: the mark, without the blackout, for half the time. */
 .signoff[data-still="true"] {
@@ -4274,14 +3501,11 @@
 @keyframes signoffStill {
   0% { opacity: 0; }
   10%, 82% { opacity: 1; }
-  100% { opacity: 0; }
-}
+  100% { opacity: 0; }}
 @keyframes signoffStillCard {
   0% { opacity: 0; transform: none; }
   14%, 82% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-
+  100% { opacity: 0; transform: none; }}
 
 /* ==========================================================================
    SECTION ATMOSPHERE — the camera travelling through the studio
@@ -4488,8 +3712,7 @@
 
 @keyframes whyAir {
   from { transform: translate3d(-1.1%, 0.5%, 0) scale(1.02); }
-  to { transform: translate3d(1.1%, -0.5%, 0) scale(1.045); }
-}
+  to { transform: translate3d(1.1%, -0.5%, 0) scale(1.045); }}
 
 /*  PROCESS — three focus planes at three speeds. This is the one section
     where the depth is the point, so the parallax is doubled up: the section
@@ -4580,8 +3803,7 @@
   .process::before,
   .process::after {
     transform: none;
-  }
-}
+  }}
 
 @media (prefers-reduced-motion: reduce) {
   .why::before {
@@ -4590,73 +3812,10 @@
   .process::before,
   .process::after {
     transform: none;
-  }
-}
+  }}
 
-/* ==========================================================================
-   THE DESCENT, TIED TO THE SCROLL ITSELF
-   --------------------------------------------------------------------------
-   Everything above drives this section from JavaScript: one rAF per frame
-   writes --enter/--travel/--deep/--lens/--rec and CSS reads them. That is
-   correct but fragile, because the page does not scroll on the main thread.
-   The browser scrolls the page on the compositor, so whenever the main thread
-   is late — and on a retina MacBook, in this section, it is late by 300ms to
-   900ms at a time — the page keeps moving while the sky, the mountains and
-   the dark stay on the frame they last managed. Then they snap. Recorded off
-   the compositor, one frame had the page at the top of the contact section
-   while the sky was still mid-sunset. That mismatch is what reads as the
-   section "dancing" and "jumping".
-
-   Below, the same values are expressed as scroll-linked animations. The
-   browser advances them from the scroll position itself, on the compositor,
-   so a layer can no longer show a different moment from the page it belongs
-   to, however late the main thread runs. Nothing about the look changes: each
-   keyframe is the same number the calc() above works out at that point, and
-   the ramps that were smoothstep carry a matching easing.
-
-   Three timelines, each a range of scroll (see the markers in
-   ContactWorld.jsx):
-     --cwTravel   the approach: from 1.4 screens before the section reaches
-                  the top of the window, until it does
-     --cwEnter    the crossing: the section's top from the bottom of the
-                  window to the top
-     --cwQ        the section passing the bottom of the window, top to bottom
-
-   The JavaScript stops writing the properties where this is supported, and
-   keeps only what CSS cannot do: the dust canvas, the sun's travel distance
-   in pixels, and the flags that retire invisible layers.
-   ========================================================================== */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* The markers are laid out but never painted; each one's span of scroll
-       is the range its timeline covers. */
-    .cworld__t {
-      position: absolute;
-      left: 0;
-      width: 0;
-      pointer-events: none;
-    }
-    .cworld__t--travel {
-      top: -40vh;
-      height: 40vh;
-      view-timeline: --cwTravel block;
-    }
-    .cworld__t--enter {
-      top: 0;
-      height: 0;
-      view-timeline: --cwEnter block;
-    }
-    /*  The section's own top edge travelling one section-height up the screen:
-        0 as it reaches the bottom of the window, 1 as the section's bottom
-        does. The section itself cannot stand in for this — for a subject
-        taller than the window, the browser's own "entry" range ends the moment
-        its top reaches the top of the window, which is a whole section-height
-        too early, and the recording light went out before it ever came on. */
-    .cworld__t--q {
-      top: 0;
-      height: max(1px, calc(100% - 100vh));
-      view-timeline: --cwQ block;
-    }
     .contact {
       /* The rulers are siblings of the layers they drive, not ancestors, so
          their names have to be published to the whole section — without this
@@ -4664,289 +3823,103 @@
          keyframe, and the sky never arrives. */
       timeline-scope: --cwTravel, --cwEnter, --cwQ;
     }
-
-    .cworld__sky,
-    .cworld__sun,
-    .cworld__cloud,
-    .cworld__bird,
-    .cworld__range,
-    .cworld__ridge,
-    .cworld__shadow,
-    .cworld__fogbank,
-    .cworld__approach,
-    .cworld__stage {
-      animation-timeline: --cwTravel;
-      animation-range: cover 0% cover 100%;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-      animation-duration: 1ms; /* ignored on a scroll timeline; keeps Safari happy */
-    }
-    .cworld__veil,
-    .cworld__dark,
-    .cworld__floor,
-    .contact__grid::before {
-      animation-timeline: --cwEnter;
-      animation-range: cover 0% cover 100%;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-      animation-duration: 1ms;
-    }
-    .cworld__iris,
-    .cworld__blade,
-    .cworld__lens,
-    .cworld__rec {
-      animation-timeline: --cwQ;
-      animation-range: cover 0% cover 100%;
-      animation-fill-mode: both;
-      animation-duration: 1ms;
-    }
-
-    /* ---- the approach ---------------------------------------------------- */
-    .cworld__sky { animation-name: cwSky; }
     @keyframes cwSky {
       0%, 4% { opacity: 0; }
       30%, 42% { opacity: 1; }
-      86%, 100% { opacity: 0.06; }
-    }
-
-    /* Two animations on one element: the fade and the fall, both off the same
-       timeline. The fall is linear in travel, so two keyframes say it all. */
-    .cworld__sun {
-      animation-name: cwSunFade, cwSunFall;
-      /* The transform is the animation now, so the static one must not fight
-         it: the translate(-50%,-50%) that centres the sun is folded into the
-         keyframes below. */
-      transform: translate(-50%, -50%);
-    }
+      86%, 100% { opacity: 0.06; }}
     @keyframes cwSunFade {
       0%, 4% { opacity: 0; }
       30%, 42% { opacity: 1; }
-      86%, 100% { opacity: 0.02; }
-    }
+      86%, 100% { opacity: 0.02; }}
     @keyframes cwSunFall {
       from { transform: translate(-50%, -50%) translate3d(0, 0, 0); }
-      to { transform: translate(-50%, -50%) translate3d(0, var(--sun-span, 0px), 0); }
-    }
-
-    /* The clouds and the birds already carry a time-based drift. A second
-       animation, on the scroll timeline, carries the light. */
-    .cworld__cloud {
-      animation-name: cloudRun, cwCloud;
-      animation-timeline: auto, --cwTravel;
-      animation-duration: 96s, 1ms;
-      animation-iteration-count: infinite, 1;
-      animation-timing-function: linear, linear;
-    }
-    .cworld__cloud--b {
-      animation-name: cloudRun, cwCloudB;
-      animation-duration: 132s, 1ms;
-      animation-direction: reverse, normal;
-    }
-    .cworld__cloud--c {
-      animation-name: cloudRun, cwCloud;
-      animation-duration: 168s, 1ms;
-    }
+      to { transform: translate(-50%, -50%) translate3d(0, var(--sun-span, 0px), 0); }}
     @keyframes cwCloud {
       0%, 4% { opacity: 0; }
       26%, 42% { opacity: 1; }
-      86%, 100% { opacity: 0.14; }
-    }
+      86%, 100% { opacity: 0.14; }}
     @keyframes cwCloudB {
       0%, 10% { opacity: 0; }
       32%, 42% { opacity: 1; }
-      86%, 100% { opacity: 0.14; }
-    }
-
-    .cworld__bird {
-      animation-name: cbCross, cwBird;
-      animation-timeline: auto, --cwTravel;
-      animation-iteration-count: infinite, 1;
-      animation-timing-function: linear, linear;
-    }
-    .cworld__bird--rtl { animation-name: cbCrossRtl, cwBird; }
+      86%, 100% { opacity: 0.14; }}
     @keyframes cwBird {
       0%, 6% { opacity: 0; }
       24%, 42% { opacity: var(--cb-alpha, 0.5); }
-      86%, 100% { opacity: calc(var(--cb-alpha, 0.5) * 0.04); }
-    }
-
-    .cworld__range { animation-name: cwRange; }
+      86%, 100% { opacity: calc(var(--cb-alpha, 0.5) * 0.04); }}
     @keyframes cwRange {
       0%, 10% { opacity: 0; transform: translate3d(0, 10%, 0) scale(1); }
       32% { opacity: 1; }
       30% { transform: translate3d(0, 10%, 0) scale(1); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.55); }
-    }
-
-    .cworld__ridge { animation-name: cwRidge; }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.55); }}
     @keyframes cwRidge {
       0%, 18% { opacity: 0; transform: translate3d(0, 22%, 0) scale(1); }
       30% { transform: translate3d(0, 22%, 0) scale(1); }
       40% { opacity: 1; }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(2.5); }
-    }
-
-    .cworld__shadow { animation-name: cwShadow; }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(2.5); }}
     @keyframes cwShadow {
       0%, 42% { opacity: 0; transform: translate3d(0, 42%, 0); }
-      86%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    .cworld__fogbank {
-      animation-name: fogRun, cwFog;
-      animation-timeline: auto, --cwTravel;
-      animation-duration: 74s, 1ms;
-      animation-iteration-count: infinite, 1;
-      animation-direction: alternate, normal;
-      animation-timing-function: ease-in-out, linear;
-    }
+      86%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }}
     @keyframes cwFog {
       0%, 14% { opacity: 0; }
-      40%, 100% { opacity: 1; }
-    }
-
-    /* ---- the handover ---------------------------------------------------- */
-    /*  Each half is also taken out of rendering across the stretch where it is
-        exactly transparent — the same saving the JavaScript flags make, but
-        carried by the scroll instead of by a callback. That matters more than
-        the saving: a flag only moves when the main thread runs, so a stall at
-        the wrong moment could leave the sky switched off while the reader
-        scrolled through the very place it belongs, and the screen would simply
-        be black. Off the scroll, that cannot happen. */
-    .cworld__approach { animation-name: cwApproach; }
+      40%, 100% { opacity: 1; }}
     @keyframes cwApproach {
       0%, 3.9% { opacity: 1; visibility: hidden; }
       4%, 88% { opacity: 1; visibility: visible; }
-      100% { opacity: 0; visibility: hidden; }
-    }
-
-    .cworld__stage { animation-name: cwStage; }
+      100% { opacity: 0; visibility: hidden; }}
     @keyframes cwStage {
       0%, 65.9% { opacity: 0; visibility: hidden; }
       66% { opacity: 0; visibility: visible; }
-      100% { opacity: 1; visibility: visible; }
-    }
-
-    /*  The JavaScript flags are the fallback's business only; where the scroll
-        drives visibility, ContactWorld stops setting them at all. */
-
-    /* ---- the crossing ---------------------------------------------------- */
-    .cworld__veil { animation-name: cwVeil; }
-    @keyframes cwVeil { from { opacity: 0; } to { opacity: 0.97; } }
-
-    .cworld__dark { animation-name: cwDark; }
-    @keyframes cwDark { from { opacity: 0.3; } to { opacity: 1; } }
-
-    .cworld__floor { animation-name: cwFloor; }
-    @keyframes cwFloor { from { opacity: 0; } to { opacity: 1; } }
+      100% { opacity: 1; visibility: visible; }}
+    @keyframes cwVeil { from { opacity: 0; } to { opacity: 0.97; }}
+    @keyframes cwDark { from { opacity: 0.3; } to { opacity: 1; }}
+    @keyframes cwFloor { from { opacity: 0; } to { opacity: 1; }}
 
     .contact__grid::before { animation-name: cwPanel; }
-    @keyframes cwPanel { from { opacity: 0.45; } to { opacity: 1; } }
-
-    /* ---- inside the camera ----------------------------------------------- */
-    /*  --deep was a pair of smoothsteps; the easing carries that shape. */
-    .cworld__iris {
-      animation-name: cwIris;
-      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    }
+    @keyframes cwPanel { from { opacity: 0.45; } to { opacity: 1; }}
     @keyframes cwIris {
       0%, 18% { opacity: 0; }
       42%, 86% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    /*  The blades close with --deep, so they follow the same curve. Each keeps
-        its own 60° so the falloff still arrives from six directions. */
-    .cworld__blade { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-    .cworld__blade:nth-child(1) { animation-name: cwBlade1; }
-    .cworld__blade:nth-child(2) { animation-name: cwBlade2; }
-    .cworld__blade:nth-child(3) { animation-name: cwBlade3; }
+      100% { opacity: 0; }}
     @keyframes cwBlade1 {
       0%, 18% { transform: rotate(0deg) scale(2.3); }
       42%, 86% { transform: rotate(0deg) scale(1.05); }
-      100% { transform: rotate(0deg) scale(2.3); }
-    }
+      100% { transform: rotate(0deg) scale(2.3); }}
     @keyframes cwBlade2 {
       0%, 18% { transform: rotate(60deg) scale(2.3); }
       42%, 86% { transform: rotate(60deg) scale(1.05); }
-      100% { transform: rotate(60deg) scale(2.3); }
-    }
+      100% { transform: rotate(60deg) scale(2.3); }}
     @keyframes cwBlade3 {
       0%, 18% { transform: rotate(120deg) scale(2.3); }
       42%, 86% { transform: rotate(120deg) scale(1.05); }
-      100% { transform: rotate(120deg) scale(2.3); }
-    }
-
-    .cworld__lens {
-      animation-name: cwLens;
-      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    }
+      100% { transform: rotate(120deg) scale(2.3); }}
     @keyframes cwLens {
       0%, 26% { opacity: 0; }
       44%, 50% { opacity: 1; }
-      68%, 100% { opacity: 0; }
-    }
-
-    .cworld__rec {
-      animation-name: cwRec;
-      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    }
+      68%, 100% { opacity: 0; }}
     @keyframes cwRec {
       0%, 42% { opacity: 0; }
       60%, 90% { opacity: 1; }
-      100% { opacity: 0; }
-    }
+      100% { opacity: 0; }}
 
     /* A phone closes the aperture a little less far, and pushes in less. */
     @media (max-width: 768px) {
       @keyframes cwBlade1 {
         0%, 18% { transform: rotate(0deg) scale(2.5); }
         42%, 86% { transform: rotate(0deg) scale(1.4); }
-        100% { transform: rotate(0deg) scale(2.5); }
-      }
+        100% { transform: rotate(0deg) scale(2.5); }}
       @keyframes cwBlade2 {
         0%, 18% { transform: rotate(60deg) scale(2.5); }
         42%, 86% { transform: rotate(60deg) scale(1.4); }
-        100% { transform: rotate(60deg) scale(2.5); }
-      }
+        100% { transform: rotate(60deg) scale(2.5); }}
       @keyframes cwBlade3 {
         0%, 18% { transform: rotate(120deg) scale(2.5); }
         42%, 86% { transform: rotate(120deg) scale(1.4); }
-        100% { transform: rotate(120deg) scale(2.5); }
-      }
+        100% { transform: rotate(120deg) scale(2.5); }}
       @keyframes cwRidge {
         0%, 18% { opacity: 0; transform: translate3d(0, 18%, 0) scale(1); }
         30% { transform: translate3d(0, 18%, 0) scale(1); }
         40% { opacity: 1; }
-        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.5); }
-      }
-      .cworld__cloud--a { animation-duration: 140s, 1ms; }
-      .cworld__fogbank {
-        animation-name: cwFog;
-        animation-timeline: --cwTravel;
-        animation-duration: 1ms;
-        animation-iteration-count: 1;
-        animation-direction: normal;
-      }
-    }
-
-    /*  The enquiry landed, so the camera stops — and an animation outranks the
-        declaration that puts the light out, so it has to stand aside for it. */
-    .contact[data-sent="true"] .cworld__rec {
-      animation-name: none;
-    }
-
-    /*  The off-screen pause must not reach these: the descent starts 1.4
-        screens before the section arrives, which is further out than the
-        300px margin that marks a section off screen, and a paused scroll
-        animation would hold the sky on one frame for the whole approach. */
-    [data-offscreen="true"] .cworld *,
-    [data-offscreen="true"] .cworld,
-    [data-offscreen="true"] .contact__grid::before {
-      animation-play-state: running !important;
-    }
-  }
-}
+        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.5); }}}}}
 
 /* --------------------------------------------- HERO — THE CONTACT SHEET --- */
 /*  The opening is a centred title card with a run of film under it: eyebrow,
@@ -5057,14 +4030,12 @@
   }
   .hero--reel .hero__panelmeta {
     font-size: 9px;
-  }
-}
+  }}
 
 @media (prefers-reduced-motion: reduce) {
   .hero__strip {
     transform: none;
-  }
-}
+  }}
 
 /* ---- the hero plays in the dark ----------------------------------------- */
 /*  The opening is obsidian with cream type and one orange call to action:
@@ -5159,8 +4130,7 @@
   .hero__cell,
   .hero__cell--film {
     height: clamp(150px, 24svh, 260px);
-  }
-}
+  }}
 
 /* ---- the heat at the edges ---------------------------------------------- */
 /*  A wash of the brand orange down both sides of the opening, deepest against
@@ -5219,8 +4189,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__strip {
     transform: translateX(-50%);
-  }
-}
+  }}
 
 /* ---- the band: size and placement ---------------------------------------- */
 /*  Measured off the reference: the frames are squarish rather than tall, they
@@ -5277,8 +4246,7 @@
   .hero__cell,
   .hero__cell--film {
     height: clamp(140px, 22svh, 220px);
-  }
-}
+  }}
 
 /* ---- the band is curved -------------------------------------------------- */
 /*  In the reference the run of film is not a straight row: it bows. The
@@ -5339,8 +4307,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__cell {
     transition: none;
-  }
-}
+  }}
 
 /* The arc only reads as an arc if the frames either side of the middle are
    the same size: varied widths on top of the ladder of rotations turned the
@@ -5391,8 +4358,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__strip {
     transform: none;
-  }
-}
+  }}
 
 /* ---- the wash fades out, it does not stop ------------------------------- */
 /*  The heat at the edges ran the full height of the opening and ended at its
@@ -5457,8 +4423,7 @@
   .hero__cell,
   .hero__cell--film {
     height: clamp(118px, 17svh, 176px);
-  }
-}
+  }}
 
 /* ==========================================================================
    THE SHUTTER
@@ -5517,8 +4482,7 @@
 @media (prefers-reduced-motion: reduce) {
   .media__shutter {
     display: none;
-  }
-}
+  }}
 
 /* ==========================================================================
    THE GROUND
@@ -5578,9 +4542,7 @@ body {
 @media (min-width: 901px) and (max-height: 900px) {
   .hero__strip {
     margin-bottom: clamp(14px, 2.2vh, 32px);
-  }
-}
-
+  }}
 
 /* ==========================================================================
    THE BAND IS HELD
@@ -5647,8 +4609,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero__band {
     transform: none;
-  }
-}
+  }}
 
 /* A phone has no room to inset a panel and still show three frames. */
 @media (max-width: 900px) {
@@ -5656,8 +4617,7 @@ body {
     width: 100vw;
     margin-left: -50vw;
     border-radius: 50% / 9%;
-  }
-}
+  }}
 
 /* ==========================================================================
    THE BAND IS A CYLINDER
@@ -5726,8 +4686,7 @@ body {
   }
   to {
     transform: translateZ(var(--radius)) rotateY(-360deg);
-  }
-}
+  }}
 
 /* Each frame is a panel on the cylinder wall, all of them identical. */
 .hero__band .hero__cell {
@@ -5761,16 +4720,14 @@ body {
   .hero__band {
     --step: 34vw;
     --run: 44s;
-  }
-}
+  }}
 
 /* A laptop is wide but not tall: the frames stop growing so the opening
    still fits above the fold. */
 @media (min-width: 901px) and (max-height: 900px) {
   .hero__band {
     --cellh: min(21svh, calc(var(--cellw) * 1.25));
-  }
-}
+  }}
 
 /* Motion off: the cylinder stops where it stands. */
 @media (prefers-reduced-motion: reduce) {
@@ -5778,8 +4735,7 @@ body {
     animation-duration: var(--run) !important;
     animation-iteration-count: infinite !important;
     animation-play-state: paused;
-  }
-}
+  }}
 
 /* ==========================================================================
    THE CLIENT WALL
@@ -5819,9 +4775,7 @@ body {
 @media (max-width: 768px) {
   .trust__logo {
     padding: clamp(8px, 2.4vw, 12px) clamp(11px, 3.2vw, 16px);
-  }
-}
-
+  }}
 
 /* ---- the heat at the edges, deeper -------------------------------------- */
 /*  The wash was the brand orange at low alpha. Orange is a light colour: on
@@ -5918,8 +4872,7 @@ body {
 @media (max-width: 900px) {
   .viewfinder {
     display: none;
-  }
-}
+  }}
 
 /* ---- the wash is an even band, edge to edge ----------------------------- */
 /*  Two corrections, both read off the reference.
@@ -5995,8 +4948,7 @@ body {
         transform: perspective(1100px) translate3d(0, -18px, -110px)
           rotateX(-4.5deg);
         opacity: 0.74;
-      }
-    }
+      }}
 
     /* A phone shows one card at a time and it fills the screen, so the same
        swing reads as the whole page lurching. Depth only, no tilt. */
@@ -6014,11 +4966,7 @@ body {
         100% {
           transform: perspective(900px) translate3d(0, -10px, -50px);
           opacity: 0.85;
-        }
-      }
-    }
-  }
-}
+        }}}}}
 
 /* ---- the reel cards are capped by the window's HEIGHT too ----------------
    The reel layout sizes every card from the width of the row and lets the
@@ -6196,5 +5144,4 @@ body {
 @media (max-width: 860px) {
   .ads__grid {
     grid-template-columns: 1fr;
-  }
-}
+  }}
