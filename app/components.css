@@ -6051,3 +6051,150 @@ body {
   /* 9:16 — width is height x 9/16. */
   max-width: calc(var(--reel-maxh) * 9 / 16);
 }
+
+/* ==========================================================================
+   ADVERTISEMENT SHOOTS
+   The commercials, on their own row. Built to read as a sibling of THE WORK
+   rather than a new idea: same card, same play glyph, same hover.
+
+   SIZED AGAINST THE WINDOW'S HEIGHT, not just its width — the lesson the
+   work reel taught. A 16:9 card given a whole row stands at well over half
+   the screen on a short laptop, and one card a screen is not a section.
+   The height budget is converted back through the ratio to the widest a
+   card may be, so the frame is never cropped to make it fit.
+
+   auto-fit rather than a fixed column count, so this holds its shape from
+   one commercial to six without being touched again. With one it centres;
+   with more they share the row.
+   ========================================================================== */
+.ads__head {
+  max-width: 54ch;
+  margin-bottom: clamp(26px, 3.4vw, 48px);
+}
+
+.ads__grid {
+  --ads-maxh: 44svh;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 320px), calc(var(--ads-maxh) * 16 / 9))
+  );
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 28px);
+}
+
+.ads__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* The marigold rule that draws itself under a card being looked at — the
+   same tell the work cards use. */
+.ads__card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+.ads__card:hover::after,
+.ads__card:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.ads__card .media {
+  transition: filter 0.55s var(--ease-out);
+}
+.ads__card:hover .media,
+.ads__card:focus-within .media {
+  filter: brightness(1.06) saturate(1.04);
+}
+
+.ads__index {
+  position: absolute;
+  top: clamp(10px, 1.1vw, 16px);
+  left: clamp(10px, 1.1vw, 16px);
+  z-index: 2;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--cream);
+  opacity: 0.8;
+}
+
+/* The play target: a ring, filled on hover. */
+.ads__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: clamp(46px, 4.6vw, 70px);
+  height: clamp(46px, 4.6vw, 70px);
+  margin: calc(clamp(46px, 4.6vw, 70px) / -2);
+  border: 1px solid rgba(237, 237, 237, 0.55);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+}
+.ads__play::after {
+  content: "";
+  /* A triangle, nudged right so it reads as centred in the ring. */
+  margin-left: 3px;
+  border-left: 11px solid var(--cream);
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+.ads__card:hover .ads__play,
+.ads__card:focus-visible .ads__play {
+  background: rgba(201, 154, 78, 0.22);
+  border-color: var(--orange);
+}
+
+.ads__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  padding: clamp(14px, 1.6vw, 22px);
+  /* Legible over whatever frame the thumbnail happens to be. */
+  background: linear-gradient(to top, rgba(10, 6, 6, 0.86), transparent);
+}
+
+.ads__name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(15px, 1.5vw, 22px);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.ads__cat {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.72;
+}
+
+@media (max-width: 860px) {
+  .ads__grid {
+    grid-template-columns: 1fr;
+  }
+}

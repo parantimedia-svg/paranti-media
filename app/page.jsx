@@ -14,6 +14,7 @@ import Hero from "@/components/Hero";
 import Showreel from "@/components/Showreel";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
+import Ads from "@/components/Ads";
 import BuildAShot from "@/components/BuildAShot";
 import About from "@/components/About";
 import Why from "@/components/Why";
@@ -86,6 +87,8 @@ export default function Page() {
         <Showreel />
         <Services />
         <Work />
+        {/* Commercials, straight after the work they belong beside. */}
+        <Ads />
         {/* You have seen the work; now build a frame of your own. */}
         <BuildAShot />
         <About />
