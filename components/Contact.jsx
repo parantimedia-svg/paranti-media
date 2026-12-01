@@ -9,7 +9,6 @@ import {
   isFormWired,
 } from "@/data/site";
 import { IS_DEV } from "@/lib/env";
-import ContactWorld from "./ContactWorld";
 import Signoff from "./Signoff";
 
 const FIELDS = [
@@ -138,7 +137,15 @@ export default function Contact() {
       /* The take is over: this is what puts the recording light out. */
       data-sent={status === "sent" ? "true" : "false"}
     >
-      <ContactWorld />
+      {/* The descent used to run here: the page darkened and fell into a
+          mountain world, and a camera aperture closed over it. It was built
+          for the cream design, where the whole point was travelling from a
+          lit page into the dark. On a ground that is already dark there was
+          no journey left to make — it cost a sticky stage, a second dust
+          canvas and its own scroll loop to darken a page that was dark.
+
+          components/ContactWorld.jsx and its CSS are untouched, so putting
+          it back is this one line plus the import. */}
       <Signoff active={signoff} onDone={() => setSignoff(false)} />
       <div className="inner">
         <div className="contact__cta">
