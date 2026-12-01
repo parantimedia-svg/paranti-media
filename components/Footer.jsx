@@ -84,6 +84,11 @@ export default function Footer() {
                 {l.label}
               </a>
             ))}
+            {/* A real route, so a real <Link>. The four above are anchors on
+                this page and go through scrollToHash; this one leaves it. */}
+            <Link className="link-u" href="/agreement">
+              SERVICE AGREEMENT
+            </Link>
           </nav>
 
           <div className="footer__contact mono">
@@ -106,11 +111,6 @@ export default function Footer() {
 
         <div className="footer__bottom mono">
           <span>© {year} PARANTI MEDIA. ALL RIGHTS RESERVED.</span>
-          {/* A real route, so a real <Link> — the nav links above are
-              anchors on this page and go through scrollToHash instead. */}
-          <Link className="footer__legal" href="/agreement">
-            SERVICE AGREEMENT
-          </Link>
           <span>CREATE. CAPTURE. INSPIRE.</span>
         </div>
       </div>
