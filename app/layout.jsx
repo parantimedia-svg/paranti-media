@@ -1,4 +1,4 @@
-import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE } from "@/data/site";
 import "./globals.css";
 import "./components.css";
@@ -13,25 +13,45 @@ import "./mughal.css";
 /* The service agreement page at /agreement. */
 import "./agreement.css";
 
-/* Self-hosted via next/font — same three brand faces, zero render-blocking
-   requests to Google and no layout shift. */
-const display = Space_Grotesk({
-  weight: ["500", "700"],
-  subsets: ["latin"],
+/* ==========================================================================
+   THE BRAND FACES, HELD LOCALLY
+   These were `next/font/google`, which reads well but fetches the font files
+   from Google's servers DURING THE BUILD. That makes every build depend on
+   the builder having network access to fonts.gstatic.com. Vercel does and
+   never complained; GoDaddy's builder does not, and the build died there
+   with a TypeError from next/font — a null arriving where the downloaded
+   font URL should have been. The same fetch had already failed twice on this
+   machine during ordinary local builds.
+
+   The files are in app/fonts now, so a build needs nothing but the repo.
+   Nothing changes for the visitor: next/font self-hosted these anyway, so
+   the bytes served were always ours. All three are SIL Open Font License.
+
+   Space Grotesk and Inter ship from Google as VARIABLE fonts — one file
+   covering the whole weight range, which is why each is declared once with
+   a range rather than once per weight. Downloading them per weight gets you
+   the same file four times. IBM Plex Mono is static, so it needs one file
+   per weight.
+   ========================================================================== */
+const display = localFont({
+  src: "./fonts/SpaceGrotesk-variable.woff2",
+  weight: "300 700",
   display: "swap",
   variable: "--font-display",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "./fonts/Inter-variable.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-inter",
 });
 
-const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-500.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-mono",
 });
