@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { IS_DEV } from "@/lib/env";
 import { usePrefersReducedMotion } from "@/lib/motion";
+import { onReady } from "@/lib/ready";
 
 /* ==========================================================================
    MEDIA FRAME
@@ -39,27 +40,51 @@ function FrameVideo({
      waiting one tick costs no layout shift. */
   const [src, setSrc] = useState(null);
 
-  useEffect(() => {
-    if (!videoMobile) {
-      setSrc(video);
-      return;
-    }
+  /* Chosen only once the intro has wiped away. A <video> begins fetching the
+     moment it has a src, and `preload="metadata"` is a hint the browser is
+     free to ignore — measured here, Chrome pulls a 650KB file down in full
+     whatever the hint says, because a file that small is not worth a range
+     request. So the film one and a half screens below the fold was fetching
+     all of itself through the opening, the second of the visit already
+     carrying hydration, the stills decoding and the intro's own timeline.
 
-    const mq = window.matchMedia(`(max-width: ${mobileMaxWidth}px)`);
-    const pick = () => {
-      const next = mq.matches ? videoMobile : video;
-      setSrc((prev) => {
-        if (prev !== next) {
-          setReady(false);
-          setFailed(false);
-        }
-        return next;
-      });
+     Waiting costs the visitor nothing: the frame keeps its space from
+     aspect-ratio, it is far below the fold while the stage is up, and by the
+     time it is scrolled to it has long since loaded and plays on sight. For
+     anyone who has already seen the opening, or who asked for less motion,
+     the signal fires at once and this is the old behaviour exactly. */
+  useEffect(() => {
+    let mq = null;
+    let pick = null;
+
+    const begin = () => {
+      if (!videoMobile) {
+        setSrc(video);
+        return;
+      }
+
+      mq = window.matchMedia(`(max-width: ${mobileMaxWidth}px)`);
+      pick = () => {
+        const next = mq.matches ? videoMobile : video;
+        setSrc((prev) => {
+          if (prev !== next) {
+            setReady(false);
+            setFailed(false);
+          }
+          return next;
+        });
+      };
+
+      pick();
+      mq.addEventListener("change", pick);
     };
 
-    pick();
-    mq.addEventListener("change", pick);
-    return () => mq.removeEventListener("change", pick);
+    const leaveGate = onReady(begin);
+
+    return () => {
+      leaveGate();
+      if (mq && pick) mq.removeEventListener("change", pick);
+    };
   }, [video, videoMobile, mobileMaxWidth]);
 
   useEffect(() => {
@@ -88,8 +113,8 @@ function FrameVideo({
       return;
     }
 
-    /* Play only while on screen. autoPlay alone would keep a decoder running
-       for a hero that scrolled away ten sections ago. */
+    /* Play only while on screen — and, since the element carries no
+       `autoPlay`, this is also what starts it in the first place. */
     let onScreen = true;
 
     const tryPlay = () => {
@@ -103,13 +128,17 @@ function FrameVideo({
           tryPlay();
         } else if (entry.boundingClientRect.height > 0) {
           /* Height guard: the very first observation can land before the frame
-             has been laid out, and pausing then would cancel the browser's own
-             pending autoplay and strand the hero on a still. Only pause a
-             frame that genuinely scrolled away. */
+             has been laid out, and a frame with no height yet is not a frame
+             that scrolled away. Only pause one that genuinely did. */
           el.pause();
         }
       },
-      { threshold: 0.05 }
+      /* A little ahead of the frame, so the film has begun loading by the
+         time it is actually looked at rather than resolving in under the
+         visitor's eyes. Safe to be generous now that the element does not
+         exist until the opening is over: the head start is spent on the
+         approach, not on the first second of the visit. */
+      { threshold: 0.05, rootMargin: "200px 0px" }
     );
     io.observe(el);
 
@@ -165,7 +194,15 @@ function FrameVideo({
       muted
       loop
       playsInline
-      autoPlay={!reduced}
+      /* No `autoPlay`. It is the attribute that made this expensive: the
+         browser honours an autoplaying video by fetching the whole file at
+         once, which overrides `preload` entirely — a film a section and a
+         half below the fold was pulling all of itself down during the
+         opening, the busiest second of the visit. The observer below starts
+         it instead, so `preload` is obeyed and only the first frames are
+         fetched until the frame is actually approached. A frame that is on
+         screen at load still starts immediately: the observer reports on
+         being attached, not on the next scroll. */
       preload="metadata"
       aria-label={alt || label}
       data-ready={ready ? "true" : "false"}

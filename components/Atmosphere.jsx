@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { onReady } from "@/lib/ready";
 import { usePrefersReducedMotion } from "@/lib/motion";
 
 /* ==========================================================================
@@ -281,15 +282,40 @@ export default function Atmosphere() {
       cancelAnimationFrame(raf);
     };
 
-    const onVisibility = () => (document.hidden ? stop() : start());
+    /* Held until the intro has wiped away. For the whole of the opening these
+       layers sit behind an opaque stage, so every frame the loop spends is a
+       frame nobody can see — spent in the one second of the visit that is
+       already the busiest, against hydration, the stills decoding and the
+       intro's own timeline. Nothing here animates on its own: the layers move
+       only because this loop writes their custom properties, so a loop that
+       has not started leaves them parked and costing nothing at all. The hero
+       waits on the same signal, and it fires immediately for a visitor who
+       has already seen the opening or asked for less motion.
 
-    resize();
-    start();
+       Sizing the canvas waits too — building the mote sprite and seeding the
+       dust is one-off work, but it is one-off work that was landing in the
+       same crowded moment. */
+    let gateOpen = false;
+
+    const onVisibility = () => {
+      if (!gateOpen) return;
+      if (document.hidden) stop();
+      else start();
+    };
+
+    const openGate = () => {
+      gateOpen = true;
+      resize();
+      if (!document.hidden) start();
+    };
+
+    const leaveGate = onReady(openGate);
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      leaveGate();
       stop();
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
