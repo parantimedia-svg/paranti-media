@@ -375,6 +375,19 @@ export const ADS = [
     youtube: "https://youtu.be/UUCAhKWFbLw",
     thumbnail: "https://i.ytimg.com/vi/UUCAhKWFbLw/hq720.jpg",
   },
+  {
+    id: "cheluvu",
+    /* The film is called "cheluvu Advertisment" on YouTube. Only the brand is
+       carried over: the rest is the word the section is already headed with,
+       spelled wrong, and the line below already says COMMERCIAL. No `client`
+       for the same reason — it would print CHELUVU twice on the one card.
+       If Cheluvu's product should sit in the name the way Suchi's does, it
+       goes here and the client line comes back. */
+    name: "CHELUVU",
+    category: "COMMERCIAL",
+    youtube: "https://youtu.be/fkMKWwiolLE",
+    thumbnail: "https://i.ytimg.com/vi/fkMKWwiolLE/hq720.jpg",
+  },
 ];
 
 /* --------------------------------------------------------------------------
