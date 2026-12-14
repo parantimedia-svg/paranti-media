@@ -391,6 +391,38 @@ export const ADS = [
 ];
 
 /* --------------------------------------------------------------------------
+   WEBSITES
+
+   WEBSITE DEVELOPMENT is one of the nine services, and until now the only
+   one the site claimed without showing. These are the proof.
+
+   Links, not pictures. A screenshot of a home page is a whole 16:9 card for
+   something the visitor can simply go and look at, and two of them pushed
+   the rest of the page down a screen and a half for no gain. The live site
+   is the portfolio piece; this only has to point at it.
+
+   `domain` rather than `client`: on a line like this the client's name and
+   the site's name are usually the same word, and printing it twice reads as
+   a fault. The domain says as much and is the part a visitor can check.
+   -------------------------------------------------------------------------- */
+export const WEBSITES = [
+  {
+    id: "hindu-pu-college-shirva",
+    name: "HINDU PU COLLEGE, SHIRVA",
+    category: "EDUCATION",
+    domain: "hjcshirva.com",
+    url: "https://www.hjcshirva.com/",
+  },
+  {
+    id: "grafeika",
+    name: "GRAFEIKA",
+    category: "SOFTWARE PRODUCT",
+    domain: "grafeika.com",
+    url: "https://grafeika.com/",
+  },
+];
+
+/* --------------------------------------------------------------------------
    CLIENT LOGOS
 
    Twelve real client marks, each its own file in public/media/logos/. They

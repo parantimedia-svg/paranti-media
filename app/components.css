@@ -5005,15 +5005,15 @@ body {
    The commercials, on their own row. Built to read as a sibling of THE WORK
    rather than a new idea: same card, same play glyph, same hover.
 
-   SIZED AGAINST THE WINDOW'S HEIGHT, not just its width — the lesson the
-   work reel taught. A 16:9 card given a whole row stands at well over half
-   the screen on a short laptop, and one card a screen is not a section.
-   The height budget is converted back through the ratio to the widest a
-   card may be, so the frame is never cropped to make it fit.
+   TWO TO A ROW. A 16:9 card given a whole row to itself stands at well over
+   half the screen on a short laptop, and one card a screen is not a section
+   — it was costing a screen and a half to show two commercials. Sharing the
+   row halves each card's width, and with it its height, so the pair reads as
+   one row of work rather than a slideshow to be scrolled through.
 
    auto-fit rather than a fixed column count, so this holds its shape from
    one commercial to six without being touched again. With one it centres;
-   with more they share the row.
+   with more they share the row and wrap.
    ========================================================================== */
 .ads__head {
   max-width: 54ch;
@@ -5021,15 +5021,13 @@ body {
 }
 
 .ads__grid {
-  --ads-maxh: 44svh;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 320px), calc(var(--ads-maxh) * 16 / 9))
-  );
+  /* 1fr, not a width derived from a height budget: the cards divide the row
+     between them, which is what keeps them short. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   justify-content: center;
   gap: clamp(14px, 1.8vw, 28px);
 }
@@ -5144,4 +5142,137 @@ body {
 @media (max-width: 860px) {
   .ads__grid {
     grid-template-columns: 1fr;
+  }}
+
+/* ==========================================================================
+   WEBSITES
+   An index, not a gallery. A screenshot of a home page spends a whole 16:9
+   card to show something the visitor can go and look at for themselves, and
+   two of them pushed the rest of the page down by a screen and a half. So:
+   ruled rows, in the same hand as the rest of the site, each one a link.
+   ========================================================================== */
+.web__head {
+  max-width: 54ch;
+  margin-bottom: clamp(26px, 3.4vw, 48px);
+}
+
+.web__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(232, 220, 192, 0.16);
+}
+
+.web__row {
+  border-bottom: 1px solid rgba(232, 220, 192, 0.16);
+}
+
+.web__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  padding: clamp(16px, 2.1vw, 28px) clamp(2px, 0.6vw, 10px);
+  text-decoration: none;
+  color: inherit;
+  transition: padding-left 0.45s var(--ease-out);
+}
+.web__link:hover,
+.web__link:focus-visible {
+  padding-left: clamp(10px, 1.4vw, 22px);
+}
+
+/* The marigold rule that draws itself under the row being looked at — the
+   same tell the work and advertisement cards use. Sat on the hairline
+   rather than above it, so the two never show as a double line. */
+.web__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+.web__link:hover::after,
+.web__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.web__index {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+
+.web__body {
+  display: grid;
+  gap: 5px;
+  /* The domain is the long part and must be free to shorten on a phone
+     rather than push the arrow off the row. */
+  min-width: 0;
+}
+
+.web__name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(16px, 1.9vw, 26px);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  transition: color 0.4s var(--ease-out);
+}
+.web__link:hover .web__name,
+.web__link:focus-visible .web__name {
+  color: var(--orange);
+}
+
+.web__cat {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.72;
+}
+
+/* The ring the commercials use, at the size a row can carry, holding a
+   chevron rather than a play triangle: nothing plays, it goes somewhere. */
+.web__go {
+  width: clamp(32px, 3.1vw, 44px);
+  height: clamp(32px, 3.1vw, 44px);
+  border: 1px solid rgba(232, 220, 192, 0.3);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+.web__go::after {
+  content: "";
+  width: 26%;
+  height: 26%;
+  /* Two sides of a square, turned: a chevron. Nudged left by its own
+     overhang so the point reads as centred in the ring rather than the
+     shape's bounding box being centred. */
+  margin-left: -7%;
+  border-top: 2px solid var(--cream);
+  border-right: 2px solid var(--cream);
+  transform: rotate(45deg);
+}
+.web__link:hover .web__go,
+.web__link:focus-visible .web__go {
+  background: rgba(201, 154, 78, 0.22);
+  border-color: var(--orange);
+  transform: translateX(3px);
+}
+
+@media (max-width: 560px) {
+  /* The ring is the first thing worth losing on a narrow phone: the whole
+     row is the link, so it was only ever a signpost. */
+  .web__go {
+    display: none;
+  }
+  .web__link {
+    grid-template-columns: auto 1fr;
   }}
