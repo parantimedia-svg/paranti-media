@@ -5181,6 +5181,9 @@ body {
 .web__link:hover,
 .web__link:focus-visible {
   padding-left: clamp(10px, 1.4vw, 22px);
+  /* A row that lifts under the pointer. On its own a ruled line reads as a
+     list item, not as something to press. */
+  background: rgba(201, 154, 78, 0.07);
 }
 
 /* The marigold rule that draws itself under the row being looked at — the
@@ -5236,6 +5239,28 @@ body {
   opacity: 0.72;
 }
 
+.web__action {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+/* The instruction, in words. Marigold at rest so it reads as the live part
+   of the row before anything is hovered — a phone has no hover to discover
+   it with. */
+.web__cta {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  color: var(--orange);
+  opacity: 0.85;
+  transition: opacity 0.4s var(--ease-out);
+}
+.web__link:hover .web__cta,
+.web__link:focus-visible .web__cta {
+  opacity: 1;
+}
+
 /* The ring the commercials use, at the size a row can carry, holding a
    chevron rather than a play triangle: nothing plays, it goes somewhere. */
 .web__go {
@@ -5268,11 +5293,25 @@ body {
 }
 
 @media (max-width: 560px) {
-  /* The ring is the first thing worth losing on a narrow phone: the whole
-     row is the link, so it was only ever a signpost. */
+  /* The ring is the first thing worth losing on a narrow phone. The words
+     are not: they are the whole reason the row reads as a link, so the
+     chevron goes and they stay.
+
+     They drop under the name rather than sitting beside it. Held in the
+     third column they were taking 70px out of a 290px row, which broke
+     "HINDU PU COLLEGE, SHIRVA" across two lines and its domain across two
+     more. Given its own line, the name fits on one again. */
   .web__go {
     display: none;
   }
   .web__link {
     grid-template-columns: auto 1fr;
+    row-gap: 10px;
+  }
+  .web__action {
+    grid-column: 2;
+  }
+  .web__cta {
+    font-size: 9px;
+    letter-spacing: 0.14em;
   }}

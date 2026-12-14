@@ -61,7 +61,15 @@ export default function Websites() {
                   </span>
                 </span>
 
-                <span className="web__go" aria-hidden="true" />
+                {/* Said in words, not just implied by a chevron. A ruled row
+                    does not look pressable on its own — people were reading
+                    this as a list of names rather than as links — so the row
+                    carries its own instruction, and carries it at rest
+                    rather than only on hover, where a phone never sees it. */}
+                <span className="web__action">
+                  <span className="web__cta mono">VISIT SITE</span>
+                  <span className="web__go" aria-hidden="true" />
+                </span>
               </a>
             </li>
           ))}
